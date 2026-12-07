@@ -15,10 +15,10 @@ import { LoginRequest } from '../../../api/models/login-request';
 import { Router } from '@angular/router';
 import { RegisterRequest } from '../../../api/models/register-request';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { CustomSnackbarComponent } from '../../../components/custom-snackbar/custom-snackbar.component';
+import { CustomSnackbarComponent } from '../../../components/ui/custom-snackbar/custom-snackbar.component';
 import { ConnectionService } from '../../../services/api/connection-service.service';
-import { LoadingStateComponent } from '../../../components/loading-state/loading-state.component';
-import { ErrorDisplayComponent } from '../../../components/error-display/error-display.component';
+import { LoadingStateComponent } from '../../../components/ui/loading-state/loading-state.component';
+import { ErrorDisplayComponent } from '../../../components/ui/error-display/error-display.component';
 import { HttpValidationError } from '../../../services/error-interceptor.service';
 
 @Component({

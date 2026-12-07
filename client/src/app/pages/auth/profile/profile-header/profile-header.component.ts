@@ -7,7 +7,7 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { ConfirmDialogComponent } from '../../../../components/dialogs/confirmdialog/confirm-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
-import { CustomSnackbarComponent } from '../../../../components/custom-snackbar/custom-snackbar.component';
+import { CustomSnackbarComponent } from '../../../../components/ui/custom-snackbar/custom-snackbar.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({

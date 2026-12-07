@@ -1,6 +1,6 @@
 import { Component, input, OnChanges } from '@angular/core';
 import { GrandPrixDetailDto } from '../../../../api/models/grand-prix-detail-dto';
-import { LoadingStateComponent } from '../../../../components/loading-state/loading-state.component';
+import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
 import { signal } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { GrandsPrixService } from '../../../../services/api/grands-prix.service';

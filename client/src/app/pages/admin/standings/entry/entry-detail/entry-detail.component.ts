@@ -24,14 +24,14 @@ import {
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
-import { LoadingStateComponent } from '../../../../../components/loading-state/loading-state.component';
+import { LoadingStateComponent } from '../../../../../components/ui/loading-state/loading-state.component';
 import { MatTooltip } from '@angular/material/tooltip';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { StandingsService } from '../../../../../services/api/standings.service';
 import { SessionEditDto } from '../../../../../api/models/session-edit-dto';
 import { ResultEditDto } from '../../../../../api/models/result-edit-dto';
 import { SingleResultUpdateDto } from '../../../../../api/models/single-result-update-dto';
-import { CustomSnackbarComponent } from '../../../../../components/custom-snackbar/custom-snackbar.component';
+import { CustomSnackbarComponent } from '../../../../../components/ui/custom-snackbar/custom-snackbar.component';
 import { BatchResultCreateDto } from '../../../../../api/models/batch-result-create-dto';
 import { GrandPrixChampionshipContextDto } from '../../../../../api/models/grand-prix-championship-context-dto';
 import { MatCheckbox } from '@angular/material/checkbox';

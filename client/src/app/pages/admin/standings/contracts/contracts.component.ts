@@ -1,7 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ContractListDto } from '../../../../api/models/contract-list-dto';
-import { LoadingStateComponent } from '../../../../components/loading-state/loading-state.component';
+import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
 import { MatIcon } from '@angular/material/icon';
 import { MatCard } from '@angular/material/card';
 import {

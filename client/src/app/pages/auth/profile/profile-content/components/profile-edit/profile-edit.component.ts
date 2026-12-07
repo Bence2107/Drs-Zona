@@ -15,7 +15,7 @@ import { MatError, MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { AuthService } from '../../../../../../services/api/auth.service';
 import { ChangePasswordRequest } from '../../../../../../api/models/change-password-request';
-import { CustomSnackbarComponent } from '../../../../../../components/custom-snackbar/custom-snackbar.component';
+import { CustomSnackbarComponent } from '../../../../../../components/ui/custom-snackbar/custom-snackbar.component';
 import { Router } from '@angular/router';
 import { HttpValidationError } from '../../../../../../services/error-interceptor.service';
 

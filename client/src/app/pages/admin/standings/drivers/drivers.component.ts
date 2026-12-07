@@ -2,7 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DriverService } from '../../../../services/api/driver.service';
 import { DriverListDto } from '../../../../api/models/driver-list-dto';
-import { LoadingStateComponent } from '../../../../components/loading-state/loading-state.component';
+import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
 import { MatIcon } from '@angular/material/icon';
 import {
   MatCard,

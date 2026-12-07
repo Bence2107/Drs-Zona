@@ -28,7 +28,7 @@ import { SeriesListDto } from '../../../../api/models/series-list-dto';
 import { SeriesService } from '../../../../services/api/series.service';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { CustomSnackbarComponent } from '../../../../components/custom-snackbar/custom-snackbar.component';
+import { CustomSnackbarComponent } from '../../../../components/ui/custom-snackbar/custom-snackbar.component';
 import { FormErrorService } from '../../../../services/form-error.service';
 import { HttpValidationError } from '../../../../services/error-interceptor.service';
 

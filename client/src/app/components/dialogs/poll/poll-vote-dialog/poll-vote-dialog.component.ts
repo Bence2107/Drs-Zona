@@ -8,7 +8,7 @@ import { PollService } from '../../../../services/api/poll.service';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { AuthService } from '../../../../services/api/auth.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { CustomSnackbarComponent } from '../../../custom-snackbar/custom-snackbar.component';
+import { CustomSnackbarComponent } from '../../../ui/custom-snackbar/custom-snackbar.component';
 
 export interface PollDialogData {
   poll: PollDto;

@@ -14,7 +14,7 @@ import {
 } from '@angular/material/expansion';
 import { MatIconButton } from '@angular/material/button';
 import { AuthService } from './services/api/auth.service';
-import { CustomSnackbarComponent } from './components/custom-snackbar/custom-snackbar.component';
+import { CustomSnackbarComponent } from './components/ui/custom-snackbar/custom-snackbar.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { SeriesListDto } from './api/models/series-list-dto';
 import { SeriesService } from './services/api/series.service';

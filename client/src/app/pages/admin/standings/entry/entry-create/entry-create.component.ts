@@ -16,7 +16,7 @@ import { BatchResultCreateDto } from '../../../../../api/models/batch-result-cre
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
-import { LoadingStateComponent } from '../../../../../components/loading-state/loading-state.component';
+import { LoadingStateComponent } from '../../../../../components/ui/loading-state/loading-state.component';
 import { MatTooltip } from '@angular/material/tooltip';
 import {
   MatCell,
@@ -35,7 +35,7 @@ import { MatOption } from '@angular/material/core';
 import { MatSelect } from '@angular/material/select';
 import { DriverLookUpDto } from '../../../../../api/models/driver-look-up-dto';
 import { ConstructorLookUpDto } from '../../../../../api/models/constructor-look-up-dto';
-import { CustomSnackbarComponent } from '../../../../../components/custom-snackbar/custom-snackbar.component';
+import { CustomSnackbarComponent } from '../../../../../components/ui/custom-snackbar/custom-snackbar.component';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { ChampionshipService } from '../../../../../services/api/championship.service';
 

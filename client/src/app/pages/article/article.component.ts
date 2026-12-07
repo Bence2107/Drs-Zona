@@ -3,8 +3,8 @@ import { MatCard, MatCardContent, MatCardFooter } from '@angular/material/card';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { MatButton, MatFabButton } from '@angular/material/button';
-import { LoadingStateComponent } from '../../components/loading-state/loading-state.component';
-import { ErrorDisplayComponent } from '../../components/error-display/error-display.component';
+import { LoadingStateComponent } from '../../components/ui/loading-state/loading-state.component';
+import { ErrorDisplayComponent } from '../../components/ui/error-display/error-display.component';
 import { ArticleDetailDto } from '../../api/models/article-detail-dto';
 import { ArticleService } from '../../services/api/article.service';
 import { MatDivider } from '@angular/material/list';

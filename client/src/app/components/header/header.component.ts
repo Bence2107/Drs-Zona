@@ -8,7 +8,7 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { AuthService } from '../../services/api/auth.service';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDivider } from '@angular/material/list';
-import { CustomSnackbarComponent } from '../custom-snackbar/custom-snackbar.component';
+import { CustomSnackbarComponent } from '../ui/custom-snackbar/custom-snackbar.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ConnectionService } from '../../services/api/connection-service.service';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';

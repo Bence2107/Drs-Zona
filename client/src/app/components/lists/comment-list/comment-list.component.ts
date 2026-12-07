@@ -10,7 +10,7 @@ import { CommentCreateDto } from '../../../api/models/comment-create-dto';
 import { HttpValidationError } from '../../../services/error-interceptor.service';
 import { RouterLink } from '@angular/router';
 import { ImagePreloadService } from '../../../services/image-preload.service';
-import { LoadingStateComponent } from '../../loading-state/loading-state.component';
+import { LoadingStateComponent } from '../../ui/loading-state/loading-state.component';
 
 @Component({
   selector: 'app-comment-list',

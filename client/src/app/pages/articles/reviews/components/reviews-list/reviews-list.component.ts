@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
-import { ErrorDisplayComponent } from '../../../../../components/error-display/error-display.component';
+import { ErrorDisplayComponent } from '../../../../../components/ui/error-display/error-display.component';
 import { MatCard, MatCardContent, MatCardImage } from '@angular/material/card';
-import { LoadingStateComponent } from '../../../../../components/loading-state/loading-state.component';
+import { LoadingStateComponent } from '../../../../../components/ui/loading-state/loading-state.component';
 import { RouterLink } from '@angular/router';
 import { ArticleListDto } from '../../../../../api/models/article-list-dto';
 import { ArticleService } from '../../../../../services/api/article.service';

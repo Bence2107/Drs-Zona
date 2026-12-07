@@ -4,7 +4,7 @@ import { ProfileContentComponent } from './profile-content/profile-content.compo
 import { UserProfileResponse } from '../../../api/models/user-profile-response';
 import { AuthService } from '../../../services/api/auth.service';
 import { ImagePreloadService } from '../../../services/image-preload.service';
-import { LoadingStateComponent } from '../../../components/loading-state/loading-state.component';
+import { LoadingStateComponent } from '../../../components/ui/loading-state/loading-state.component';
 
 @Component({
   selector: 'app-profile',

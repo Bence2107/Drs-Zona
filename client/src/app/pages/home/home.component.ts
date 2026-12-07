@@ -13,8 +13,8 @@ import { PollService } from '../../services/api/poll.service';
 import { forkJoin } from 'rxjs';
 import { ArticleListDto } from '../../api/models/article-list-dto';
 import { PollListDto } from '../../api/models/poll-list-dto';
-import { ErrorDisplayComponent } from '../../components/error-display/error-display.component';
-import { LoadingStateComponent } from '../../components/loading-state/loading-state.component';
+import { ErrorDisplayComponent } from '../../components/ui/error-display/error-display.component';
+import { LoadingStateComponent } from '../../components/ui/loading-state/loading-state.component';
 import { ImagePreloadService } from '../../services/image-preload.service';
 
 @Component({
