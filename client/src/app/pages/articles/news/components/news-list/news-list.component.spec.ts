@@ -63,7 +63,7 @@ describe('NewsListComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    const cards = fixture.debugElement.queryAll(By.css('.new-item'));
+    const cards = fixture.debugElement.queryAll(By.css('app-article-card'));
     expect(cards.length).toBe(1);
     expect(cards[0].nativeElement.textContent).toContain('News 1');
   });

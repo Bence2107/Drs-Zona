@@ -1,6 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { MatCard, MatCardContent, MatCardImage } from '@angular/material/card';
-import { DatePipe, NgClass } from '@angular/common';
 import { ErrorDisplayComponent } from '../../../../../components/ui/error-display/error-display.component';
 import { LoadingStateComponent } from '../../../../../components/ui/loading-state/loading-state.component';
 import { ArticleListDto } from '../../../../../api/models/article-list-dto';
@@ -18,23 +16,20 @@ import { SeriesListDto } from '../../../../../api/models/series-list-dto';
 import { SeriesService } from '../../../../../services/api/series.service';
 import { ImagePreloadService } from '../../../../../services/image-preload.service';
 import { EmptyStateComponent } from '../../../../../components/ui/empty-state/empty-state.component';
+import { ArticleCardComponent } from '../../../../../components/ui/article-card/article-card.component';
 
 @Component({
   selector: 'app-news-list',
   imports: [
+    ArticleCardComponent,
     EmptyStateComponent,
-    MatCard,
-    MatCardImage,
-    MatCardContent,
     ErrorDisplayComponent,
     LoadingStateComponent,
-    DatePipe,
     RouterLink,
     MatFabButton,
     MatIcon,
     MatTooltip,
     MatPaginator,
-    NgClass,
     MatFormField,
     MatLabel,
     MatSelect,

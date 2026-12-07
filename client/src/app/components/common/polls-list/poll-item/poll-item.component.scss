@@ -111,30 +111,3 @@
     font-size: 20px;
   }
 }
-
-.series-tag {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.75em;
-  font-weight: 800;
-  text-transform: uppercase;
-  margin-bottom: 5px;
-  color: white;
-  width: fit-content;
-  letter-spacing: 0.5px;
-
-  &.tag-f1 {
-    background-color: #ed2449;
-  }
-  &.tag-f2 {
-    background-color: #00bfff;
-  }
-  &.tag-wec {
-    background-color: #003399;
-  }
-  &.tag-nascar {
-    background-color: #ffcc00;
-    color: #1a1a1a;
-  }
-}

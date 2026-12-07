@@ -3,10 +3,8 @@
 
   <mat-card-header>
     <div class="header-container">
-      @if (poll?.tag) {
-        <span class="series-tag" [ngClass]="'tag-' + poll!.tag!.toLowerCase().trim()">
-          {{ poll!.tag }}
-        </span>
+      @if (poll?.tag; as tag) {
+        <app-series-tag [tag]="tag" />
       }
       <mat-card-title class="poll-title">
         <h3>{{ poll?.title }}</h3>

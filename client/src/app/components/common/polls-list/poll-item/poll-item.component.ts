@@ -4,11 +4,12 @@ import { PollListDto } from '../../../../api/models/poll-list-dto';
 import { MatCardModule } from '@angular/material/card';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { SeriesTagComponent } from '../../../ui/series-tag/series-tag.component';
 
 @Component({
   selector: 'app-poll-item',
   standalone: true,
-  imports: [CommonModule, MatCardModule, MatRadioModule, MatProgressBarModule],
+  imports: [SeriesTagComponent, CommonModule, MatCardModule, MatRadioModule, MatProgressBarModule],
   templateUrl: './poll-item.component.html',
   styleUrl: './poll-item.component.scss',
 })

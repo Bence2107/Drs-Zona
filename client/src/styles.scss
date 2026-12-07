@@ -55,6 +55,16 @@ body {
   --hover-bg: #2d2d3a;
 }
 
+// Series and article colours are the same in both themes.
+:root {
+  --series-f1: #ed2449;
+  --series-f2: #00bfff;
+  --series-wec: #003399;
+  --series-nascar: #ffcc00;
+  --series-nascar-text: #1a1a1a;
+  --news-accent: #ed2449;
+}
+
 app-root {
   display: flex;
   flex-direction: column;

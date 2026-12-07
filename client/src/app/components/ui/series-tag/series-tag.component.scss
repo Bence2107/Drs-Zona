@@ -1,0 +1,29 @@
+:host {
+  display: inline-block;
+  width: fit-content;
+  padding: 4px 10px;
+  margin-bottom: 5px;
+  border-radius: 6px;
+  font-size: 0.75em;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: white;
+}
+
+:host(.tag-f1) {
+  background-color: var(--series-f1);
+}
+
+:host(.tag-f2) {
+  background-color: var(--series-f2);
+}
+
+:host(.tag-wec) {
+  background-color: var(--series-wec);
+}
+
+:host(.tag-nascar) {
+  background-color: var(--series-nascar);
+  color: var(--series-nascar-text);
+}
