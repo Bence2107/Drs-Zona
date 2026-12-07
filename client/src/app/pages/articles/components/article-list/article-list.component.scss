@@ -8,7 +8,7 @@
   width: 180px;
 }
 
-.news-container {
+.article-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 30px;
@@ -21,14 +21,6 @@
   background-color: var(--secondary-bg);
   min-height: 60vh;
   animation: fadeIn 0.2s ease-out;
-}
-
-.empty-msg {
-  grid-column: 1 / -1;
-  width: 100%;
-  font-size: 1.5em;
-  text-align: center;
-  color: var(--primary-text);
 }
 
 .fab-edit {
@@ -63,15 +55,14 @@ mat-paginator {
 }
 
 @media (max-width: 1200px) {
-  .news-container,
-  .reviews-container {
+  .article-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 25px;
   }
 }
 
 @media (max-width: 768px) {
-  .news-container {
+  .article-grid {
     grid-template-columns: 1fr;
     gap: 15px;
     padding: 10px 2%;
