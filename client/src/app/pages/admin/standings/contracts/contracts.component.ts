@@ -18,8 +18,10 @@ import {
 } from '@angular/material/table';
 import { MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
-import { ContractCreateDialogComponent } from '../../../../components/dialogs/contract/contract-create-dialog/contract-create-dialog.component';
-import { ContractEditDialogComponent } from '../../../../components/dialogs/contract/contract-edit-dialog/contract-edit-dialog.component';
+import {
+  ContractDialogComponent,
+  ContractDialogData,
+} from '../../../../components/dialogs/contract/contract-dialog/contract-dialog.component';
 import { ConfirmDialogComponent } from '../../../../components/dialogs/confirmdialog/confirm-dialog.component';
 import { ContractsService } from '../../../../services/api/contracts.service';
 import { AdminPageComponent } from '../../../../components/common/admin-page/admin-page.component';
@@ -76,17 +78,20 @@ export class ContractsComponent implements OnInit {
   }
 
   openCreateDialog() {
-    const ref = this.dialog.open(ContractCreateDialogComponent, { width: '480px' });
+    const ref = this.dialog.open(ContractDialogComponent, { width: '480px' });
     ref.afterClosed().subscribe((result) => {
       if (result) this.loadContracts();
     });
   }
 
   openEditDialog(contract: ContractListDto) {
-    const ref = this.dialog.open(ContractEditDialogComponent, {
-      width: '480px',
-      data: { contract },
-    });
+    const ref = this.dialog.open<ContractDialogComponent, ContractDialogData>(
+      ContractDialogComponent,
+      {
+        width: '480px',
+        data: { contract },
+      },
+    );
     ref.afterClosed().subscribe((result) => {
       if (result) this.loadContracts();
     });

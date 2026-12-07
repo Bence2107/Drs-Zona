@@ -1,7 +1,7 @@
-<h2 mat-dialog-title>Új szerződés</h2>
+<h2 mat-dialog-title>{{ isEdit ? 'Szerződés szerkesztése' : 'Új szerződés' }}</h2>
 
 <mat-dialog-content>
-  <form [formGroup]="form" class="dialog-form">
+  <form [formGroup]="form" class="dialog-form" [class.edit]="isEdit">
     <mat-form-field appearance="outline">
       <mat-label>Versenyző</mat-label>
       <mat-select formControlName="driverId">
@@ -23,8 +23,8 @@
 </mat-dialog-content>
 
 <app-dialog-actions
-  submitLabel="Létrehozás"
-  submitIcon="add"
+  [submitLabel]="isEdit ? 'Mentés' : 'Létrehozás'"
+  [submitIcon]="isEdit ? 'save' : 'add'"
   [submitting]="isSubmitting"
   (submitted)="submit()"
   (cancelled)="cancel()"
