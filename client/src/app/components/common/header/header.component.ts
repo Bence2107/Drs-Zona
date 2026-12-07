@@ -10,6 +10,7 @@ import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDivider } from '@angular/material/list';
 import { ConnectionService } from '../../../services/api/connection-service.service';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { profileAvatar } from '../../../shared/avatar';
 
 @Component({
   selector: 'app-header',
@@ -128,11 +129,7 @@ export class HeaderComponent implements OnInit {
   }
 
   get avatarUrl(): string {
-    const profile = this.authService.currentProfile();
-    if (profile?.hasAvatar && profile?.avatarUrl) {
-      return profile.avatarUrl;
-    }
-    return 'img/user/avatars/avatar.jpg';
+    return profileAvatar(this.authService.currentProfile());
   }
 
   isAuthor(): boolean {

@@ -16,6 +16,7 @@ import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialogComponent } from '../../components/dialogs/confirmdialog/confirm-dialog.component';
 import { ImagePreloadService } from '../../services/image-preload.service';
+import { avatarOrDefault } from '../../shared/avatar';
 
 @Component({
   selector: 'app-article',
@@ -61,10 +62,8 @@ export class ArticleComponent implements OnInit {
     return this.authService.currentProfile()?.userId ?? null;
   }
 
-  get avatarUrl(): string | null {
-    const url = this.article.authorImageUrl;
-    if (url == null) return 'img/user/avatars/avatar.jpg';
-    return `${url}`;
+  get avatarUrl(): string {
+    return avatarOrDefault(this.article.authorImageUrl);
   }
 
   protected isTheAuthorOrAdmin(): boolean {

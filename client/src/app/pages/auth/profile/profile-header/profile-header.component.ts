@@ -8,6 +8,7 @@ import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { ConfirmDialogComponent } from '../../../../components/dialogs/confirmdialog/confirm-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { NotificationService } from '../../../../services/notification.service';
+import { DEFAULT_AVATAR } from '../../../../shared/avatar';
 
 @Component({
   selector: 'app-profile-header',
@@ -28,7 +29,7 @@ export class ProfileHeaderComponent {
   ) {}
 
   get hasAvatar(): boolean {
-    return this.avatarUrl !== 'img/user/avatars/avatar.jpg';
+    return this.avatarUrl !== DEFAULT_AVATAR;
   }
 
   updateAvatar(event: Event): void {

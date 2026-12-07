@@ -11,6 +11,7 @@ import { HttpValidationError } from '../../../services/error-interceptor.service
 import { RouterLink } from '@angular/router';
 import { ImagePreloadService } from '../../../services/image-preload.service';
 import { LoadingStateComponent } from '../../ui/loading-state/loading-state.component';
+import { profileAvatar } from '../../../shared/avatar';
 
 @Component({
   selector: 'app-comment-list',
@@ -74,11 +75,7 @@ export class CommentListComponent implements OnInit {
   comments: UIComment[] = [];
 
   get avatarUrl(): string {
-    const profile = this.authService.currentProfile();
-    if (profile?.hasAvatar && profile?.avatarUrl) {
-      return profile.avatarUrl;
-    }
-    return 'img/user/avatars/avatar.jpg';
+    return profileAvatar(this.authService.currentProfile());
   }
 
   constructor(

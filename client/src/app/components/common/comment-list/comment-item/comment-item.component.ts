@@ -17,6 +17,7 @@ import { CommentContentUpdateDto } from '../../../../api/models/comment-content-
 import { CommentUpdateVoteDto } from '../../../../api/models/comment-update-vote-dto';
 import { RouterLink } from '@angular/router';
 import { HttpValidationError } from '../../../../services/error-interceptor.service';
+import { avatarOrDefault, profileAvatar } from '../../../../shared/avatar';
 
 @Component({
   selector: 'app-comment-item',
@@ -81,18 +82,12 @@ export class CommentItemComponent {
     });
   }
 
-  get avatarUrl(): string | null {
-    const url = this.comment.userAvatarUrl;
-    if (url == null) return 'img/user/avatars/avatar.jpg';
-    return `${url}`;
+  get avatarUrl(): string {
+    return avatarOrDefault(this.comment.userAvatarUrl);
   }
 
   get avatarReplierUrl(): string {
-    const profile = this.authService.currentProfile();
-    if (profile?.hasAvatar && profile?.avatarUrl) {
-      return profile.avatarUrl;
-    }
-    return 'img/user/avatars/avatar.jpg';
+    return profileAvatar(this.authService.currentProfile());
   }
 
   reloadReplies() {
