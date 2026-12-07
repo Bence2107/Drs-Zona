@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { MatCard } from '@angular/material/card';
 import { MatIcon } from '@angular/material/icon';
 import { AuthService } from '../../../../services/api/auth.service';
@@ -7,8 +7,7 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { ConfirmDialogComponent } from '../../../../components/dialogs/confirmdialog/confirm-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
-import { CustomSnackbarComponent } from '../../../../components/ui/custom-snackbar/custom-snackbar.component';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { NotificationService } from '../../../../services/notification.service';
 
 @Component({
   selector: 'app-profile-header',
@@ -21,10 +20,11 @@ export class ProfileHeaderComponent {
   @Input() userData: UserProfileResponse | null = null;
   @Input() avatarUrl: string | null = null;
 
+  private readonly notification = inject(NotificationService);
+
   constructor(
     private authService: AuthService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar,
   ) {}
 
   get hasAvatar(): boolean {
@@ -38,18 +38,10 @@ export class ProfileHeaderComponent {
 
       this.authService.updateProfilePicture(file).subscribe({
         next: () => {
-          this.snackBar.openFromComponent(CustomSnackbarComponent, {
-            data: { message: 'Profilkép sikeresen feltöltve', actionLabel: 'Rendben' },
-            duration: 3000,
-            horizontalPosition: 'center',
-          });
+          this.notification.show('Profilkép sikeresen feltöltve');
         },
         error: () => {
-          this.snackBar.openFromComponent(CustomSnackbarComponent, {
-            data: { message: 'Hiba a feltöltésnél.', actionLabel: 'Rendben' },
-            duration: 3000,
-            horizontalPosition: 'center',
-          });
+          this.notification.show('Hiba a feltöltésnél.');
         },
       });
     }
@@ -70,18 +62,10 @@ export class ProfileHeaderComponent {
       if (result) {
         this.authService.deleteProfilePicture().subscribe({
           next: () => {
-            this.snackBar.openFromComponent(CustomSnackbarComponent, {
-              data: { message: 'Profilkép sikeresen törölve', actionLabel: 'Rendben' },
-              duration: 3000,
-              horizontalPosition: 'center',
-            });
+            this.notification.show('Profilkép sikeresen törölve');
           },
           error: (err) => {
-            this.snackBar.openFromComponent(CustomSnackbarComponent, {
-              data: { message: 'Profilkép törlése sikertelen:' + err, actionLabel: 'Rendben' },
-              duration: 3000,
-              horizontalPosition: 'center',
-            });
+            this.notification.show('Profilkép törlése sikertelen:' + err);
           },
         });
       }

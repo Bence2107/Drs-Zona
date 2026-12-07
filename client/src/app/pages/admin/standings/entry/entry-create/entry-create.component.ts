@@ -1,4 +1,4 @@
-import { Component, computed, effect, OnInit, signal } from '@angular/core';
+import { Component, inject, computed, effect, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
   AbstractControl,
@@ -10,7 +10,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { StandingsService } from '../../../../../services/api/standings.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { NotificationService } from '../../../../../services/notification.service';
 import { GrandPrixChampionshipContextDto } from '../../../../../api/models/grand-prix-championship-context-dto';
 import { BatchResultCreateDto } from '../../../../../api/models/batch-result-create-dto';
 import { MatButton, MatIconButton } from '@angular/material/button';
@@ -35,7 +35,6 @@ import { MatOption } from '@angular/material/core';
 import { MatSelect } from '@angular/material/select';
 import { DriverLookUpDto } from '../../../../../api/models/driver-look-up-dto';
 import { ConstructorLookUpDto } from '../../../../../api/models/constructor-look-up-dto';
-import { CustomSnackbarComponent } from '../../../../../components/ui/custom-snackbar/custom-snackbar.component';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { ChampionshipService } from '../../../../../services/api/championship.service';
 
@@ -71,11 +70,12 @@ import { ChampionshipService } from '../../../../../services/api/championship.se
   styleUrl: './entry-create.component.scss',
 })
 export class EntryCreateComponent implements OnInit {
+  private readonly notification = inject(NotificationService);
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private fb: FormBuilder,
-    private snackBar: MatSnackBar,
     private championshipService: ChampionshipService,
     private standingsService: StandingsService,
   ) {
@@ -160,11 +160,7 @@ export class EntryCreateComponent implements OnInit {
       },
       error: () => {
         this.isLoadingContext.set(false);
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Nem sikerült betölteni az eredményeket!', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Nem sikerült betölteni az eredményeket!');
       },
     });
   }
@@ -249,20 +245,12 @@ export class EntryCreateComponent implements OnInit {
     this.standingsService.insertResults(dto).subscribe({
       next: () => {
         this.isSaving.set(false);
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Eredmények mentve!', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Eredmények mentve!');
         this.router.navigate(['/admin/results/entry', this.gpId()]);
       },
       error: () => {
         this.isSaving.set(false);
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Hiba mentés során', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Hiba mentés során');
       },
     });
   }

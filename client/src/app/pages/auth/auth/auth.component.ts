@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { MatTab, MatTabGroup } from '@angular/material/tabs';
 import {
   FormBuilder,
@@ -14,8 +14,7 @@ import { AuthService } from '../../../services/api/auth.service';
 import { LoginRequest } from '../../../api/models/login-request';
 import { Router } from '@angular/router';
 import { RegisterRequest } from '../../../api/models/register-request';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { CustomSnackbarComponent } from '../../../components/ui/custom-snackbar/custom-snackbar.component';
+import { NotificationService } from '../../../services/notification.service';
 import { ConnectionService } from '../../../services/api/connection-service.service';
 import { LoadingStateComponent } from '../../../components/ui/loading-state/loading-state.component';
 import { ErrorDisplayComponent } from '../../../components/ui/error-display/error-display.component';
@@ -46,11 +45,12 @@ export class AuthComponent implements OnInit {
   isServerLoading = true;
   isServerDown = false;
 
+  private readonly notification = inject(NotificationService);
+
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
     private router: Router,
-    private snackBar: MatSnackBar,
     private connectionService: ConnectionService,
   ) {}
 
@@ -104,11 +104,7 @@ export class AuthComponent implements OnInit {
     this.authService.login(request).subscribe({
       next: () => {
         this.router.navigate(['/home']);
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Sikeres Bejelentkezés', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Sikeres Bejelentkezés');
       },
       error: (err: HttpValidationError) => {
         this.applyServerErrors(this.loginForm, err);
@@ -129,11 +125,7 @@ export class AuthComponent implements OnInit {
     this.authService.register(request).subscribe({
       next: () => {
         this.router.navigate(['/home']);
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Sikeres Regisztráció', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Sikeres Regisztráció');
       },
       error: (err: HttpValidationError) => this.applyServerErrors(this.registerForm, err),
     });

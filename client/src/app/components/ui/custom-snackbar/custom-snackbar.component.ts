@@ -1,6 +1,11 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatSnackBarRef, MAT_SNACK_BAR_DATA } from '@angular/material/snack-bar';
 import { MatButton } from '@angular/material/button';
+
+export interface SnackbarData {
+  message: string;
+  actionLabel: string;
+}
 
 @Component({
   selector: 'app-custom-snackbar',
@@ -9,10 +14,8 @@ import { MatButton } from '@angular/material/button';
   styleUrl: './custom-snackbar.component.scss',
 })
 export class CustomSnackbarComponent {
-  constructor(
-    public snackBarRef: MatSnackBarRef<CustomSnackbarComponent>,
-    @Inject(MAT_SNACK_BAR_DATA) public data: { message: string; actionLabel: string },
-  ) {}
+  private readonly snackBarRef = inject<MatSnackBarRef<CustomSnackbarComponent>>(MatSnackBarRef);
+  readonly data = inject<SnackbarData>(MAT_SNACK_BAR_DATA);
 
   dismiss() {
     this.snackBarRef.dismiss();

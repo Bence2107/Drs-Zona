@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { MatCard, MatCardContent } from '@angular/material/card';
 import {
   FormBuilder,
@@ -27,8 +27,7 @@ import { ArticleDetailDto } from '../../../../api/models/article-detail-dto';
 import { SeriesListDto } from '../../../../api/models/series-list-dto';
 import { SeriesService } from '../../../../services/api/series.service';
 import { MatOption, MatSelect } from '@angular/material/select';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { CustomSnackbarComponent } from '../../../../components/ui/custom-snackbar/custom-snackbar.component';
+import { NotificationService } from '../../../../services/notification.service';
 import { FormErrorService } from '../../../../services/form-error.service';
 import { HttpValidationError } from '../../../../services/error-interceptor.service';
 
@@ -104,6 +103,8 @@ export class ArticleManageComponent implements OnInit, OnDestroy {
   isUploading: Record<string, boolean> = {};
   series: SeriesListDto[] = [];
 
+  private readonly notification = inject(NotificationService);
+
   constructor(
     private fb: FormBuilder,
     private router: Router,
@@ -113,7 +114,6 @@ export class ArticleManageComponent implements OnInit, OnDestroy {
     private authService: AuthService,
     private articleService: ArticleService,
     private seriesService: SeriesService,
-    private snackBar: MatSnackBar,
     private formErrorService: FormErrorService,
   ) {}
 
@@ -341,18 +341,10 @@ export class ArticleManageComponent implements OnInit, OnDestroy {
       next: (url: string) => {
         this.imagePreviews[slot] = `${url}?t=${new Date().getTime()}`;
         this.isUploading[slot] = false;
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Kép sikeresen feltöltve', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Kép sikeresen feltöltve');
       },
       error: () => {
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Hiba a feltöltés során!', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Hiba a feltöltés során!');
         this.isUploading[slot] = false;
       },
     });
@@ -374,11 +366,7 @@ export class ArticleManageComponent implements OnInit, OnDestroy {
         next: () => {
           this.isSubmitted = true;
           const version = new Date().getTime();
-          this.snackBar.openFromComponent(CustomSnackbarComponent, {
-            data: { message: 'Profilkép sikeresen feltöltve', actionLabel: 'Rendben' },
-            duration: 3000,
-            horizontalPosition: 'center',
-          });
+          this.notification.show('Profilkép sikeresen feltöltve');
           window.location.href = `/article/${payload.slug}?v=${version}`;
         },
         error: (err: HttpValidationError) => {

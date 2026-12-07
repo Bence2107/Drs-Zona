@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, inject, EventEmitter, OnInit, Output } from '@angular/core';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatButton, MatIconButton } from '@angular/material/button';
 
@@ -8,8 +8,7 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { AuthService } from '../../../services/api/auth.service';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDivider } from '@angular/material/list';
-import { CustomSnackbarComponent } from '../../ui/custom-snackbar/custom-snackbar.component';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { NotificationService } from '../../../services/notification.service';
 import { ConnectionService } from '../../../services/api/connection-service.service';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
@@ -41,10 +40,11 @@ export class HeaderComponent implements OnInit {
   isServerAlive = false;
   isAvatarLoading = true;
 
+  private readonly notification = inject(NotificationService);
+
   constructor(
     private breakpointObserver: BreakpointObserver,
     private authService: AuthService,
-    private snackBar: MatSnackBar,
     private connectionService: ConnectionService,
   ) {
     this.breakpointObserver.observe(['(max-width: 990px)']).subscribe((result) => {
@@ -119,11 +119,7 @@ export class HeaderComponent implements OnInit {
   }
 
   logout() {
-    this.snackBar.openFromComponent(CustomSnackbarComponent, {
-      data: { message: 'Kijelentkezve', actionLabel: 'Rendben' },
-      duration: 3000,
-      horizontalPosition: 'center',
-    });
+    this.notification.show('Kijelentkezve');
     return this.authService.logout();
   }
 

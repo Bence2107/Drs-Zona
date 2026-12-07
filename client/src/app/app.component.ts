@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './components/common/header/header.component';
 import { MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
@@ -14,8 +14,7 @@ import {
 } from '@angular/material/expansion';
 import { MatIconButton } from '@angular/material/button';
 import { AuthService } from './services/api/auth.service';
-import { CustomSnackbarComponent } from './components/ui/custom-snackbar/custom-snackbar.component';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { NotificationService } from './services/notification.service';
 import { SeriesListDto } from './api/models/series-list-dto';
 import { SeriesService } from './services/api/series.service';
 
@@ -47,9 +46,10 @@ export class AppComponent implements OnInit {
 
   seriesList: SeriesListDto[] | null = null;
 
+  private readonly notification = inject(NotificationService);
+
   constructor(
     private breakpointObserver: BreakpointObserver,
-    private snackBar: MatSnackBar,
     private authService: AuthService,
     private seriesService: SeriesService,
   ) {
@@ -83,11 +83,7 @@ export class AppComponent implements OnInit {
   }
 
   logout() {
-    this.snackBar.openFromComponent(CustomSnackbarComponent, {
-      data: { message: 'Kijelentkezve', actionLabel: 'Rendben' },
-      duration: 3000,
-      horizontalPosition: 'center',
-    });
+    this.notification.show('Kijelentkezve');
     return this.authService.logout();
   }
 }

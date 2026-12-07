@@ -1,4 +1,4 @@
-import { Component, computed, OnInit, signal } from '@angular/core';
+import { Component, inject, computed, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
   FormBuilder,
@@ -26,12 +26,11 @@ import { MatInput } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { LoadingStateComponent } from '../../../../../components/ui/loading-state/loading-state.component';
 import { MatTooltip } from '@angular/material/tooltip';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { NotificationService } from '../../../../../services/notification.service';
 import { StandingsService } from '../../../../../services/api/standings.service';
 import { SessionEditDto } from '../../../../../api/models/session-edit-dto';
 import { ResultEditDto } from '../../../../../api/models/result-edit-dto';
 import { SingleResultUpdateDto } from '../../../../../api/models/single-result-update-dto';
-import { CustomSnackbarComponent } from '../../../../../components/ui/custom-snackbar/custom-snackbar.component';
 import { BatchResultCreateDto } from '../../../../../api/models/batch-result-create-dto';
 import { GrandPrixChampionshipContextDto } from '../../../../../api/models/grand-prix-championship-context-dto';
 import { MatCheckbox } from '@angular/material/checkbox';
@@ -72,12 +71,13 @@ import { GrandsPrixService } from '../../../../../services/api/grands-prix.servi
   styleUrl: './entry-detail.component.scss',
 })
 export class EntryDetailComponent implements OnInit {
+  private readonly notification = inject(NotificationService);
+
   constructor(
     private dialog: MatDialog,
     private fb: FormBuilder,
     private route: ActivatedRoute,
     private router: Router,
-    private snackBar: MatSnackBar,
     private grandPrixService: GrandsPrixService,
     private standingsService: StandingsService,
   ) {}
@@ -179,11 +179,7 @@ export class EntryDetailComponent implements OnInit {
         });
       },
       error: () => {
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Hiba a nagydíj betöltésekor', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Hiba a nagydíj betöltésekor');
       },
     });
   }
@@ -263,20 +259,12 @@ export class EntryDetailComponent implements OnInit {
     this.standingsService.updateSingleResult(dto).subscribe({
       next: () => {
         this.isSaving.set(false);
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Eredmény frissítve', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Eredmény frissítve');
         this.onSessionChange(this.selectedSession());
       },
       error: () => {
         this.isSaving.set(false);
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Hiba történt', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Hiba történt');
       },
     });
   }
@@ -288,11 +276,7 @@ export class EntryDetailComponent implements OnInit {
 
     const isAnyInvalid = forms.some((f) => f.invalid);
     if (isAnyInvalid || !currentData) {
-      this.snackBar.openFromComponent(CustomSnackbarComponent, {
-        data: { message: 'Kérlek javítsd a hibákat a mentés előtt!', actionLabel: 'Rendben' },
-        duration: 3000,
-        horizontalPosition: 'center',
-      });
+      this.notification.show('Kérlek javítsd a hibákat a mentés előtt!');
       return;
     }
 
@@ -325,19 +309,12 @@ export class EntryDetailComponent implements OnInit {
     this.standingsService.saveSessionResults(dto).subscribe({
       next: () => {
         this.isSaving.set(false);
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Minden módosítás mentve és újraszámolva!', actionLabel: 'Rendben' },
-          duration: 3000,
-        });
+        this.notification.show('Minden módosítás mentve és újraszámolva!');
         this.onSessionChange(this.selectedSession());
       },
       error: () => {
         this.isSaving.set(false);
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Hiba a mentés után!', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Hiba a mentés után!');
       },
     });
   }
@@ -347,20 +324,12 @@ export class EntryDetailComponent implements OnInit {
     this.standingsService.recalculateSession(this.gpId(), this.selectedSession()).subscribe({
       next: () => {
         this.isSaving.set(false);
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Eredmény újraszámolva', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Eredmény újraszámolva');
         this.onSessionChange(this.selectedSession());
       },
       error: () => {
         this.isSaving.set(false);
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Hiba történt!', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Hiba történt!');
       },
     });
   }
@@ -383,11 +352,7 @@ export class EntryDetailComponent implements OnInit {
       },
       error: () => {
         this.loadSessions();
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Hiba a kontextus betöltésekor', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Hiba a kontextus betöltésekor');
       },
     });
   }
