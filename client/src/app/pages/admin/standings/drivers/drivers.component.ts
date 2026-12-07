@@ -13,8 +13,10 @@ import {
 } from '@angular/material/card';
 import { MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
-import { DriverCreateDialogComponent } from '../../../../components/dialogs/driver/driver-create-dialog/driver-create-dialog.component';
-import { DriverEditDialogComponent } from '../../../../components/dialogs/driver/driver-edit-dialog/driver-edit-dialog.component';
+import {
+  DriverDialogComponent,
+  DriverDialogData,
+} from '../../../../components/dialogs/driver/driver-dialog/driver-dialog.component';
 import { AdminPageComponent } from '../../../../components/common/admin-page/admin-page.component';
 import { AdminFabComponent } from '../../../../components/common/admin-fab/admin-fab.component';
 
@@ -61,7 +63,7 @@ export class DriversComponent implements OnInit {
   }
 
   openCreateDialog() {
-    const ref = this.dialog.open(DriverCreateDialogComponent, { width: '560px' });
+    const ref = this.dialog.open(DriverDialogComponent, { width: '560px' });
     ref.afterClosed().subscribe((result) => {
       if (result) this.loadDrivers();
     });
@@ -69,7 +71,7 @@ export class DriversComponent implements OnInit {
 
   openEditDialog(driver: DriverListDto) {
     this.driverService.getDriverById(driver.id!).subscribe((detail) => {
-      const ref = this.dialog.open(DriverEditDialogComponent, {
+      const ref = this.dialog.open<DriverDialogComponent, DriverDialogData>(DriverDialogComponent, {
         width: '560px',
         data: { driver: detail },
       });

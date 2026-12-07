@@ -1,4 +1,4 @@
-<h2 mat-dialog-title>Versenyző szerkesztése</h2>
+<h2 mat-dialog-title>{{ isEdit ? 'Versenyző szerkesztése' : 'Új versenyző hozzáadása' }}</h2>
 
 <mat-dialog-content>
   <form [formGroup]="form" class="dialog-form dialog-form--spaced">
@@ -129,8 +129,8 @@
 </mat-dialog-content>
 
 <app-dialog-actions
-  submitLabel="Mentés"
-  submitIcon="save"
+  [submitLabel]="isEdit ? 'Mentés' : 'Hozzáadás'"
+  [submitIcon]="isEdit ? 'save' : 'person_add'"
   [submitting]="isSubmitting"
   [disabled]="form.invalid"
   (submitted)="submit()"
