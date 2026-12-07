@@ -1,0 +1,107 @@
+<ul class="nav-list">
+  @if (mobileOverlay()) {
+    @for (link of navLinks; track link.path) {
+      <li [routerLink]="link.path" routerLinkActive="activeLink" (click)="navigated.emit()">
+        <mat-icon>{{ link.icon }}</mat-icon>
+        <a>{{ link.label }}</a>
+      </li>
+    }
+  }
+
+  @if (smallScreen()) {
+    @if (isLoggedIn()) {
+      <mat-accordion multi="true" class="menu-accordion">
+        <mat-expansion-panel expanded="false" class="nav-panel">
+          <mat-expansion-panel-header>
+            <mat-panel-title class="nav-panel-title">
+              <mat-icon>person</mat-icon>
+              <span>Felhasználó</span>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <ul class="profile-nav-list inner-list">
+            <li
+              [routerLink]="['/profile', username]"
+              routerLinkActive="activeLink"
+              (click)="navigated.emit()"
+            >
+              <mat-icon>manage_accounts</mat-icon>
+              <a>Profilom</a>
+            </li>
+
+            @if (isAuthor()) {
+              <li
+                routerLink="/my-articles"
+                routerLinkActive="activeLink"
+                (click)="navigated.emit()"
+              >
+                <mat-icon>article</mat-icon>
+                <a>Cikkeim</a>
+              </li>
+            }
+
+            <mat-divider style="margin: 5px 0"></mat-divider>
+
+            <li (click)="logout(); navigated.emit()" class="logout-item">
+              <mat-icon class="warn-icon">logout</mat-icon>
+              <a>Kijelentkezés</a>
+            </li>
+          </ul>
+        </mat-expansion-panel>
+      </mat-accordion>
+    } @else {
+      <li routerLink="auth" routerLinkActive="activeLink">
+        <mat-icon>person</mat-icon>
+        <a>Bejelentkezés</a>
+      </li>
+    }
+  }
+  @if (mobileOverlay()) {
+    <mat-divider></mat-divider>
+  }
+
+  <mat-accordion multi="true" class="menu-accordion">
+    <mat-expansion-panel expanded="true" class="menu-panel">
+      <mat-expansion-panel-header>
+        <mat-panel-title class="panel-title">KATEGÓRIÁK</mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <ul class="nav-list inner-list">
+        @for (serie of seriesList; track serie) {
+          <li
+            [routerLink]="['serie', serie.shortName]"
+            routerLinkActive="activeLink"
+            (click)="navigated.emit()"
+          >
+            <img
+              [src]="'img/header/icons/' + serie.shortName?.toLowerCase() + '.png'"
+              class="sidenav_icon"
+              [alt]="serie.shortName?.toLowerCase()"
+            />
+            <a>{{ serie.shortName }}</a>
+          </li>
+        }
+      </ul>
+    </mat-expansion-panel>
+    <mat-expansion-panel expanded="true" class="menu-panel">
+      <mat-expansion-panel-header>
+        <mat-panel-title class="panel-title">HIVATALOS OLDALAK</mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <ul class="nav-list inner-list">
+        <li (click)="navigated.emit()">
+          <a href="https://www.formula1.com/" target="_blank">F1&reg;</a>
+        </li>
+        <li (click)="navigated.emit()">
+          <a href="https://www.fiaformula2.com/" target="_blank">F2&reg;</a>
+        </li>
+        <li (click)="navigated.emit()">
+          <a href="https://www.fiawec.com/" target="_blank">WEC&reg;</a>
+        </li>
+        <li (click)="navigated.emit()">
+          <a href="https://www.nascar.com/" target="_blank">NASCAR&reg;</a>
+        </li>
+      </ul>
+    </mat-expansion-panel>
+  </mat-accordion>
+</ul>

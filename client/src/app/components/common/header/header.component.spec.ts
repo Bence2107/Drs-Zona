@@ -64,3 +64,20 @@ describe('HeaderComponent - US-05: Dark/Light Mode Toggle', () => {
     expect(currentTheme()).toBe('dark');
   });
 });
+
+describe('HeaderComponent - main links', () => {
+  it('shows the shared main links on wide screens', async () => {
+    TestBed.configureTestingModule({
+      imports: [HeaderComponent, BrowserAnimationsModule],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+    });
+    const fixture = TestBed.createComponent(HeaderComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const labels = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('.nav_links li a'),
+    ).map((a) => a.textContent?.trim());
+    expect(labels).toEqual(['Főoldal', 'Hírek', 'Összefoglalók', 'Eredmények']);
+  });
+});
