@@ -10,18 +10,16 @@ import { SeriesDetailDto } from '../../api/models/series-detail-dto';
 import { catchError, forkJoin, from, map, of, Subject, switchMap } from 'rxjs';
 import { LoadingStateComponent } from '../../components/ui/loading-state/loading-state.component';
 import { ErrorDisplayComponent } from '../../components/ui/error-display/error-display.component';
-import { PollListComponent } from '../../components/common/polls-list/polls-list.component';
-import { RecentNewsComponent } from '../../components/common/recent-news-list/recent-news.component';
 import { MatCard, MatCardContent, MatCardImage } from '@angular/material/card';
 import { ImagePreloadService } from '../../services/image-preload.service';
+import { FeedOverviewComponent } from '../../components/common/feed-overview/feed-overview.component';
 
 @Component({
   selector: 'app-serie',
   imports: [
+    FeedOverviewComponent,
     LoadingStateComponent,
     ErrorDisplayComponent,
-    PollListComponent,
-    RecentNewsComponent,
     MatCard,
     MatCardContent,
     MatCardImage,

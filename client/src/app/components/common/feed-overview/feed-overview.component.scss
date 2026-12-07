@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+h2 {
+  // Home and serie space their headings differently.
+  margin: var(--feed-heading-margin, 10px);
+  color: var(--text-main);
+}

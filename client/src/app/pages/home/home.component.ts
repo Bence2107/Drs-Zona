@@ -6,8 +6,6 @@ import {
   MatCardImage,
   MatCardTitle,
 } from '@angular/material/card';
-import { RecentNewsComponent } from '../../components/common/recent-news-list/recent-news.component';
-import { PollListComponent } from '../../components/common/polls-list/polls-list.component';
 import { ArticleService } from '../../services/api/article.service';
 import { PollService } from '../../services/api/poll.service';
 import { forkJoin } from 'rxjs';
@@ -16,17 +14,17 @@ import { PollListDto } from '../../api/models/poll-list-dto';
 import { ErrorDisplayComponent } from '../../components/ui/error-display/error-display.component';
 import { LoadingStateComponent } from '../../components/ui/loading-state/loading-state.component';
 import { ImagePreloadService } from '../../services/image-preload.service';
+import { FeedOverviewComponent } from '../../components/common/feed-overview/feed-overview.component';
 
 @Component({
   selector: 'app-home',
   imports: [
+    FeedOverviewComponent,
     MatCard,
     MatCardHeader,
     MatCardImage,
     MatCardTitle,
     MatCardContent,
-    RecentNewsComponent,
-    PollListComponent,
     ErrorDisplayComponent,
     LoadingStateComponent,
   ],
