@@ -9,70 +9,62 @@
           <mat-option [value]="series.id">{{ series.name }}</mat-option>
         }
       </mat-select>
-      @if (form.get('seriesId')?.hasError('required') && form.get('seriesId')?.touched) {
-        <mat-error>A széria kiválasztása kötelező</mat-error>
-      }
-      @if (form.get('seriesId')?.hasError('serverError')) {
-        <mat-error>{{ form.get('seriesId')?.getError('serverError') }}</mat-error>
-      }
+      <app-field-errors
+        matError
+        [control]="form.get('seriesId')"
+        [messages]="{ required: 'A széria kiválasztása kötelező' }"
+      />
     </mat-form-field>
 
     <mat-form-field appearance="outline">
       <mat-label>Szezon (év)</mat-label>
       <input matInput formControlName="season" placeholder="pl. 2025 vagy 2024/2025" />
-      @if (form.get('season')?.hasError('required') && form.get('season')?.touched) {
-        <mat-error>A szezon megadása kötelező</mat-error>
-      }
-      @if (form.get('season')?.hasError('pattern')) {
-        <mat-error>A szezon formátuma: 2025 vagy 2024/2025</mat-error>
-      }
-      @if (form.get('season')?.hasError('serverError')) {
-        <mat-error>{{ form.get('season')?.getError('serverError') }}</mat-error>
-      }
+      <app-field-errors
+        matError
+        [control]="form.get('season')"
+        [messages]="{
+          required: 'A szezon megadása kötelező',
+          pattern: 'A szezon formátuma: 2025 vagy 2024/2025',
+        }"
+      />
     </mat-form-field>
 
     <mat-form-field appearance="outline">
       <mat-label>Egyéni bajnokság neve</mat-label>
       <input matInput formControlName="driversName" />
-      @if (form.get('driversName')?.hasError('required') && form.get('driversName')?.touched) {
-        <mat-error>A név megadása kötelező</mat-error>
-      }
-      @if (
-        form.get('driversName')?.hasError('minlength') ||
-        form.get('driversName')?.hasError('maxlength')
-      ) {
-        <mat-error>A név hossza 3 és 100 karakter között lehet</mat-error>
-      }
-      @if (form.get('driversName')?.hasError('serverError')) {
-        <mat-error>{{ form.get('driversName')?.getError('serverError') }}</mat-error>
-      }
+      <app-field-errors
+        matError
+        [control]="form.get('driversName')"
+        [messages]="{
+          required: 'A név megadása kötelező',
+          minlength: 'A név hossza 3 és 100 karakter között lehet',
+          maxlength: 'A név hossza 3 és 100 karakter között lehet',
+        }"
+      />
     </mat-form-field>
 
     <mat-form-field appearance="outline">
       <mat-label>Konstruktőri bajnokság neve</mat-label>
       <input matInput formControlName="constructorsName" />
-      @if (
-        form.get('constructorsName')?.hasError('required') && form.get('constructorsName')?.touched
-      ) {
-        <mat-error>A név megadása kötelező</mat-error>
-      }
-      @if (
-        form.get('constructorsName')?.hasError('minlength') ||
-        form.get('constructorsName')?.hasError('maxlength')
-      ) {
-        <mat-error>A név hossza 3 és 100 karakter között lehet</mat-error>
-      }
-      @if (form.get('constructorsName')?.hasError('serverError')) {
-        <mat-error>{{ form.get('constructorsName')?.getError('serverError') }}</mat-error>
-      }
+      <app-field-errors
+        matError
+        [control]="form.get('constructorsName')"
+        [messages]="{
+          required: 'A név megadása kötelező',
+          minlength: 'A név hossza 3 és 100 karakter között lehet',
+          maxlength: 'A név hossza 3 és 100 karakter között lehet',
+        }"
+      />
     </mat-form-field>
   </form>
 </mat-dialog-content>
 
-<mat-dialog-actions align="end">
-  <button mat-button (click)="cancel()">Mégse</button>
-  <button mat-flat-button (click)="submit()" [disabled]="form.invalid || isSubmitting">
-    <mat-icon>add_circle</mat-icon>
-    {{ isSubmitting ? 'Létrehozás...' : 'Létrehozás' }}
-  </button>
-</mat-dialog-actions>
+<app-dialog-actions
+  submitLabel="Létrehozás"
+  submitIcon="add_circle"
+  busyLabel="Létrehozás..."
+  [submitting]="isSubmitting"
+  [disabled]="form.invalid"
+  (submitted)="submit()"
+  (cancelled)="cancel()"
+/>

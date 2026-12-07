@@ -1,14 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   MAT_DIALOG_DATA,
-  MatDialogActions,
   MatDialogContent,
   MatDialogRef,
   MatDialogTitle,
@@ -22,14 +15,16 @@ import {
   MatDatepickerInput,
   MatDatepickerToggle,
 } from '@angular/material/datepicker';
-import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
 import { FormErrorService } from '../../../../services/form-error.service';
 import { HttpValidationError } from '../../../../services/error-interceptor.service';
+import { DialogActionsComponent } from '../../../ui/dialog-actions/dialog-actions.component';
+import { FieldErrorsComponent } from '../../../ui/field-errors/field-errors.component';
 
 @Component({
   selector: 'app-driver-edit-dialog',
   imports: [
+    DialogActionsComponent,
+    FieldErrorsComponent,
     MatDialogTitle,
     MatDialogContent,
     ReactiveFormsModule,
@@ -40,9 +35,6 @@ import { HttpValidationError } from '../../../../services/error-interceptor.serv
     MatDatepickerInput,
     MatDatepickerToggle,
     MatDatepicker,
-    MatDialogActions,
-    MatButton,
-    MatIcon,
   ],
   templateUrl: './driver-edit-dialog.component.html',
 })
@@ -84,17 +76,7 @@ export class DriverEditDialogComponent implements OnInit {
       seasons: [d.seasons, [Validators.required, Validators.min(0)]],
     });
 
-    this.formErrorService.clearServerErrorOnChange([
-      this.form.get('name') as FormControl,
-      this.form.get('nationality') as FormControl,
-      this.form.get('birthDate') as FormControl,
-      this.form.get('totalRaces') as FormControl,
-      this.form.get('totalWins') as FormControl,
-      this.form.get('totalPodiums') as FormControl,
-      this.form.get('championships') as FormControl,
-      this.form.get('polePositions') as FormControl,
-      this.form.get('seasons') as FormControl,
-    ]);
+    this.formErrorService.clearServerErrorOnChange(this.form);
   }
 
   submit() {

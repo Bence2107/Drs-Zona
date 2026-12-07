@@ -1,14 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   MAT_DIALOG_DATA,
-  MatDialogActions,
   MatDialogContent,
   MatDialogRef,
   MatDialogTitle,
@@ -19,15 +12,17 @@ import { BrandListDto } from '../../../../api/models/brand-list-dto';
 import { ConstructorUpdateDto } from '../../../../api/models/constructor-update-dto';
 import { MatError, MatFormField, MatInput, MatLabel } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
-import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
 import { FormErrorService } from '../../../../services/form-error.service';
 import { HttpValidationError } from '../../../../services/error-interceptor.service';
 import { BrandsService } from '../../../../services/api/brands.service';
+import { DialogActionsComponent } from '../../../ui/dialog-actions/dialog-actions.component';
+import { FieldErrorsComponent } from '../../../ui/field-errors/field-errors.component';
 
 @Component({
   selector: 'app-constructor-edit-dialog',
   imports: [
+    DialogActionsComponent,
+    FieldErrorsComponent,
     MatDialogTitle,
     MatDialogContent,
     ReactiveFormsModule,
@@ -37,9 +32,6 @@ import { BrandsService } from '../../../../services/api/brands.service';
     MatOption,
     MatInput,
     MatError,
-    MatDialogActions,
-    MatButton,
-    MatIcon,
   ],
   templateUrl: './constructor-edit-dialog.component.html',
 })
@@ -92,19 +84,7 @@ export class ConstructorEditDialogComponent implements OnInit {
 
     this.brandsService.getAllBrands().subscribe((res) => this.brands.set(res));
 
-    this.formErrorService.clearServerErrorOnChange([
-      this.form.get('brandId') as FormControl,
-      this.form.get('name') as FormControl,
-      this.form.get('nickname') as FormControl,
-      this.form.get('foundedYear') as FormControl,
-      this.form.get('headQuarters') as FormControl,
-      this.form.get('teamChief') as FormControl,
-      this.form.get('technicalChief') as FormControl,
-      this.form.get('championships') as FormControl,
-      this.form.get('wins') as FormControl,
-      this.form.get('podiums') as FormControl,
-      this.form.get('seasons') as FormControl,
-    ]);
+    this.formErrorService.clearServerErrorOnChange(this.form);
   }
 
   submit() {

@@ -9,41 +9,35 @@
           <mat-option [value]="brand.id">{{ brand.name }}</mat-option>
         }
       </mat-select>
-      @if (form.get('brandId')?.hasError('required') && form.get('brandId')?.touched) {
-        <mat-error>A márka kiválasztása kötelező</mat-error>
-      }
-      @if (form.get('brandId')?.hasError('serverError')) {
-        <mat-error>{{ form.get('brandId')?.getError('serverError') }}</mat-error>
-      }
+      <app-field-errors
+        matError
+        [control]="form.get('brandId')"
+        [messages]="{ required: 'A márka kiválasztása kötelező' }"
+      />
     </mat-form-field>
 
     <div class="form-row">
       <mat-form-field appearance="outline">
         <mat-label>Teljes név</mat-label>
         <input matInput formControlName="name" placeholder="pl. Oracle Red Bull Racing" />
-        @if (form.get('name')?.hasError('required') && form.get('name')?.touched) {
-          <mat-error>A név megadása kötelező</mat-error>
-        }
-        @if (form.get('name')?.hasError('maxlength')) {
-          <mat-error>A név max 100 karakter</mat-error>
-        }
-        @if (form.get('name')?.hasError('serverError')) {
-          <mat-error>{{ form.get('name')?.getError('serverError') }}</mat-error>
-        }
+        <app-field-errors
+          matError
+          [control]="form.get('name')"
+          [messages]="{ required: 'A név megadása kötelező', maxlength: 'A név max 100 karakter' }"
+        />
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>Rövid név</mat-label>
         <input matInput formControlName="nickname" placeholder="pl. Red Bull" />
-        @if (form.get('nickname')?.hasError('required') && form.get('nickname')?.touched) {
-          <mat-error>A rövid név megadása kötelező</mat-error>
-        }
-        @if (form.get('nickname')?.hasError('maxlength')) {
-          <mat-error>A rövid név max 100 karakter</mat-error>
-        }
-        @if (form.get('nickname')?.hasError('serverError')) {
-          <mat-error>{{ form.get('nickname')?.getError('serverError') }}</mat-error>
-        }
+        <app-field-errors
+          matError
+          [control]="form.get('nickname')"
+          [messages]="{
+            required: 'A rövid név megadása kötelező',
+            maxlength: 'A rövid név max 100 karakter',
+          }"
+        />
       </mat-form-field>
     </div>
 
@@ -51,26 +45,25 @@
       <mat-form-field appearance="outline">
         <mat-label>Alapítás éve</mat-label>
         <input matInput type="number" formControlName="foundedYear" />
-        @if (form.get('foundedYear')?.hasError('required') && form.get('foundedYear')?.touched) {
-          <mat-error>Az alapítás éve kötelező</mat-error>
-        }
-        @if (form.get('foundedYear')?.hasError('min') || form.get('foundedYear')?.hasError('max')) {
-          <mat-error>Az alapítás éve 1900 és 2100 között kell legyen</mat-error>
-        }
-        @if (form.get('foundedYear')?.hasError('serverError')) {
-          <mat-error>{{ form.get('foundedYear')?.getError('serverError') }}</mat-error>
-        }
+        <app-field-errors
+          matError
+          [control]="form.get('foundedYear')"
+          [messages]="{
+            required: 'Az alapítás éve kötelező',
+            min: 'Az alapítás éve 1900 és 2100 között kell legyen',
+            max: 'Az alapítás éve 1900 és 2100 között kell legyen',
+          }"
+        />
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>Székhely</mat-label>
         <input matInput formControlName="headQuarters" placeholder="pl. Milton Keynes, UK" />
-        @if (form.get('headQuarters')?.hasError('required') && form.get('headQuarters')?.touched) {
-          <mat-error>A székhely megadása kötelező</mat-error>
-        }
-        @if (form.get('headQuarters')?.hasError('serverError')) {
-          <mat-error>{{ form.get('headQuarters')?.getError('serverError') }}</mat-error>
-        }
+        <app-field-errors
+          matError
+          [control]="form.get('headQuarters')"
+          [messages]="{ required: 'A székhely megadása kötelező' }"
+        />
       </mat-form-field>
     </div>
 
@@ -78,25 +71,21 @@
       <mat-form-field appearance="outline">
         <mat-label>Csapatvezető</mat-label>
         <input matInput formControlName="teamChief" />
-        @if (form.get('teamChief')?.hasError('required') && form.get('teamChief')?.touched) {
-          <mat-error>A csapatvezető megadása kötelező</mat-error>
-        }
-        @if (form.get('teamChief')?.hasError('serverError')) {
-          <mat-error>{{ form.get('teamChief')?.getError('serverError') }}</mat-error>
-        }
+        <app-field-errors
+          matError
+          [control]="form.get('teamChief')"
+          [messages]="{ required: 'A csapatvezető megadása kötelező' }"
+        />
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>Technikai vezető</mat-label>
         <input matInput formControlName="technicalChief" />
-        @if (
-          form.get('technicalChief')?.hasError('required') && form.get('technicalChief')?.touched
-        ) {
-          <mat-error>A technikai vezető megadása kötelező</mat-error>
-        }
-        @if (form.get('technicalChief')?.hasError('serverError')) {
-          <mat-error>{{ form.get('technicalChief')?.getError('serverError') }}</mat-error>
-        }
+        <app-field-errors
+          matError
+          [control]="form.get('technicalChief')"
+          [messages]="{ required: 'A technikai vezető megadása kötelező' }"
+        />
       </mat-form-field>
     </div>
 
@@ -106,25 +95,27 @@
       <mat-form-field appearance="outline">
         <mat-label>Bajnoki címek</mat-label>
         <input matInput type="number" formControlName="championships" />
-        @if (
-          form.get('championships')?.hasError('min') || form.get('championships')?.hasError('max')
-        ) {
-          <mat-error>Érvénytelen bajnoki cím szám (0-300)</mat-error>
-        }
-        @if (form.get('championships')?.hasError('serverError')) {
-          <mat-error>{{ form.get('championships')?.getError('serverError') }}</mat-error>
-        }
+        <app-field-errors
+          matError
+          [control]="form.get('championships')"
+          [messages]="{
+            min: 'Érvénytelen bajnoki cím szám (0-300)',
+            max: 'Érvénytelen bajnoki cím szám (0-300)',
+          }"
+        />
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>Győzelmek</mat-label>
         <input matInput type="number" formControlName="wins" />
-        @if (form.get('wins')?.hasError('min') || form.get('wins')?.hasError('max')) {
-          <mat-error>Érvénytelen győzelem szám (0-500)</mat-error>
-        }
-        @if (form.get('wins')?.hasError('serverError')) {
-          <mat-error>{{ form.get('wins')?.getError('serverError') }}</mat-error>
-        }
+        <app-field-errors
+          matError
+          [control]="form.get('wins')"
+          [messages]="{
+            min: 'Érvénytelen győzelem szám (0-500)',
+            max: 'Érvénytelen győzelem szám (0-500)',
+          }"
+        />
       </mat-form-field>
     </div>
 
@@ -132,32 +123,34 @@
       <mat-form-field appearance="outline">
         <mat-label>Dobogók</mat-label>
         <input matInput type="number" formControlName="podiums" />
-        @if (form.get('podiums')?.hasError('min') || form.get('podiums')?.hasError('max')) {
-          <mat-error>Érvénytelen dobogó szám (0-1000)</mat-error>
-        }
-        @if (form.get('podiums')?.hasError('serverError')) {
-          <mat-error>{{ form.get('podiums')?.getError('serverError') }}</mat-error>
-        }
+        <app-field-errors
+          matError
+          [control]="form.get('podiums')"
+          [messages]="{
+            min: 'Érvénytelen dobogó szám (0-1000)',
+            max: 'Érvénytelen dobogó szám (0-1000)',
+          }"
+        />
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>Szezonok száma</mat-label>
         <input matInput type="number" formControlName="seasons" />
-        @if (form.get('seasons')?.hasError('min') || form.get('seasons')?.hasError('max')) {
-          <mat-error>A szezonok száma 1-99 lehet</mat-error>
-        }
-        @if (form.get('seasons')?.hasError('serverError')) {
-          <mat-error>{{ form.get('seasons')?.getError('serverError') }}</mat-error>
-        }
+        <app-field-errors
+          matError
+          [control]="form.get('seasons')"
+          [messages]="{ min: 'A szezonok száma 1-99 lehet', max: 'A szezonok száma 1-99 lehet' }"
+        />
       </mat-form-field>
     </div>
   </form>
 </mat-dialog-content>
 
-<mat-dialog-actions align="end">
-  <button mat-button (click)="cancel()">Mégse</button>
-  <button mat-flat-button (click)="submit()" [disabled]="form.invalid || isSubmitting">
-    <mat-icon>save</mat-icon>
-    {{ isSubmitting ? 'Mentés...' : 'Mentés' }}
-  </button>
-</mat-dialog-actions>
+<app-dialog-actions
+  submitLabel="Mentés"
+  submitIcon="save"
+  [submitting]="isSubmitting"
+  [disabled]="form.invalid"
+  (submitted)="submit()"
+  (cancelled)="cancel()"
+/>

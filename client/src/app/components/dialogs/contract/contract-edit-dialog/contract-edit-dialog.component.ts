@@ -2,7 +2,6 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import {
   MAT_DIALOG_DATA,
-  MatDialogActions,
   MatDialogContent,
   MatDialogRef,
   MatDialogTitle,
@@ -12,13 +11,13 @@ import { ConstructorsService } from '../../../../services/api/constructors.servi
 import { ConstructorListDto, ContractListDto, DriverListDto } from '../../../../api/models';
 import { MatFormField, MatLabel } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
-import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
 import { ContractsService } from '../../../../services/api/contracts.service';
+import { DialogActionsComponent } from '../../../ui/dialog-actions/dialog-actions.component';
 
 @Component({
   selector: 'app-contract-edit-dialog',
   imports: [
+    DialogActionsComponent,
     MatDialogTitle,
     MatDialogContent,
     ReactiveFormsModule,
@@ -26,9 +25,6 @@ import { ContractsService } from '../../../../services/api/contracts.service';
     MatLabel,
     MatSelect,
     MatOption,
-    MatDialogActions,
-    MatButton,
-    MatIcon,
   ],
   templateUrl: './contract-edit-dialog.component.html',
   styleUrl: './contract-edit-dialog.component.scss',

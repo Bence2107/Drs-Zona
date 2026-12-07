@@ -1,11 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -23,6 +17,8 @@ import { GrandPrixDetailDto } from '../../../../api/models/grand-prix-detail-dto
 import { FormErrorService } from '../../../../services/form-error.service';
 import { HttpValidationError } from '../../../../services/error-interceptor.service';
 import { GrandsPrixService } from '../../../../services/api/grands-prix.service';
+import { DialogActionsComponent } from '../../../ui/dialog-actions/dialog-actions.component';
+import { FieldErrorsComponent } from '../../../ui/field-errors/field-errors.component';
 
 export interface GrandPrixDialogData {
   seriesList: SeriesLookupDto[];
@@ -35,6 +31,8 @@ export interface GrandPrixDialogData {
   selector: 'app-grandprix-create-dialog',
   standalone: true,
   imports: [
+    DialogActionsComponent,
+    FieldErrorsComponent,
     ReactiveFormsModule,
     MatDialogModule,
     MatFormFieldModule,
@@ -113,18 +111,7 @@ export class GrandPixManageDialogComponent implements OnInit {
         this.form.patchValue({ seasonYear: this.data.preselectedYear });
     }
 
-    this.formErrorService.clearServerErrorOnChange([
-      this.form.get('seriesId') as FormControl,
-      this.form.get('circuitId') as FormControl,
-      this.form.get('name') as FormControl,
-      this.form.get('shortName') as FormControl,
-      this.form.get('roundNumber') as FormControl,
-      this.form.get('seasonYear') as FormControl,
-      this.form.get('startTime') as FormControl,
-      this.form.get('endTime') as FormControl,
-      this.form.get('raceDistance') as FormControl,
-      this.form.get('lapsCompleted') as FormControl,
-    ]);
+    this.formErrorService.clearServerErrorOnChange(this.form);
   }
 
   private loadEditData(data: GrandPrixDetailDto) {

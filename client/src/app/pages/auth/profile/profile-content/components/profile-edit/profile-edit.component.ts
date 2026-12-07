@@ -17,10 +17,12 @@ import { AuthService } from '../../../../../../services/api/auth.service';
 import { ChangePasswordRequest } from '../../../../../../api/models/change-password-request';
 import { Router } from '@angular/router';
 import { HttpValidationError } from '../../../../../../services/error-interceptor.service';
+import { FieldErrorsComponent } from '../../../../../../components/ui/field-errors/field-errors.component';
 
 @Component({
   selector: 'app-profile-edit',
   imports: [
+    FieldErrorsComponent,
     MatIcon,
     MatCard,
     MatTabGroup,

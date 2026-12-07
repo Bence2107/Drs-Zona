@@ -14,11 +14,13 @@ import { DriverService } from '../../../../services/api/driver.service';
 import { ConstructorsService } from '../../../../services/api/constructors.service';
 import { MatTooltip } from '@angular/material/tooltip';
 import { ChampionshipService } from '../../../../services/api/championship.service';
+import { DialogActionsComponent } from '../../../ui/dialog-actions/dialog-actions.component';
 
 @Component({
   selector: 'app-participation-add-dialog',
   standalone: true,
   imports: [
+    DialogActionsComponent,
     ReactiveFormsModule,
     MatDialogModule,
     MatFormFieldModule,

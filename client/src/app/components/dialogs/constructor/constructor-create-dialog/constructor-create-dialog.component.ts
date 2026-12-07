@@ -1,11 +1,5 @@
 import { Component, OnInit, signal } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -18,11 +12,15 @@ import { ConstructorCreateDto } from '../../../../api/models/constructor-create-
 import { FormErrorService } from '../../../../services/form-error.service';
 import { HttpValidationError } from '../../../../services/error-interceptor.service';
 import { BrandsService } from '../../../../services/api/brands.service';
+import { DialogActionsComponent } from '../../../ui/dialog-actions/dialog-actions.component';
+import { FieldErrorsComponent } from '../../../ui/field-errors/field-errors.component';
 
 @Component({
   selector: 'app-constructor-create-dialog',
   standalone: true,
   imports: [
+    DialogActionsComponent,
+    FieldErrorsComponent,
     ReactiveFormsModule,
     MatDialogModule,
     MatFormFieldModule,
@@ -77,19 +75,7 @@ export class ConstructorCreateDialogComponent implements OnInit {
 
     this.brandsService.getAllBrands().subscribe((res) => this.brands.set(res));
 
-    this.formErrorService.clearServerErrorOnChange([
-      this.form.get('brandId') as FormControl,
-      this.form.get('name') as FormControl,
-      this.form.get('nickname') as FormControl,
-      this.form.get('foundedYear') as FormControl,
-      this.form.get('headQuarters') as FormControl,
-      this.form.get('teamChief') as FormControl,
-      this.form.get('technicalChief') as FormControl,
-      this.form.get('championships') as FormControl,
-      this.form.get('wins') as FormControl,
-      this.form.get('podiums') as FormControl,
-      this.form.get('seasons') as FormControl,
-    ]);
+    this.formErrorService.clearServerErrorOnChange(this.form);
   }
 
   submit() {

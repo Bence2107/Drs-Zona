@@ -1,17 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import {
-  MatDialogActions,
-  MatDialogContent,
-  MatDialogRef,
-  MatDialogTitle,
-} from '@angular/material/dialog';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { DriverService } from '../../../../services/api/driver.service';
 import { DriverCreateDto } from '../../../../api/models/driver-create-dto';
 import { MatError, MatFormField, MatInput, MatLabel } from '@angular/material/input';
@@ -20,14 +9,16 @@ import {
   MatDatepickerInput,
   MatDatepickerToggle,
 } from '@angular/material/datepicker';
-import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
 import { FormErrorService } from '../../../../services/form-error.service';
 import { HttpValidationError } from '../../../../services/error-interceptor.service';
+import { DialogActionsComponent } from '../../../ui/dialog-actions/dialog-actions.component';
+import { FieldErrorsComponent } from '../../../ui/field-errors/field-errors.component';
 
 @Component({
   selector: 'app-driver-create-dialog',
   imports: [
+    DialogActionsComponent,
+    FieldErrorsComponent,
     MatDialogTitle,
     MatDialogContent,
     ReactiveFormsModule,
@@ -38,9 +29,6 @@ import { HttpValidationError } from '../../../../services/error-interceptor.serv
     MatDatepickerToggle,
     MatDatepickerInput,
     MatDatepicker,
-    MatDialogActions,
-    MatButton,
-    MatIcon,
   ],
   templateUrl: './driver-create-dialog.component.html',
 })
@@ -80,17 +68,7 @@ export class DriverCreateDialogComponent implements OnInit {
       seasons: [1, [Validators.required, Validators.min(1), Validators.max(30)]],
     });
 
-    this.formErrorService.clearServerErrorOnChange([
-      this.form.get('name') as FormControl,
-      this.form.get('nationality') as FormControl,
-      this.form.get('birthDate') as FormControl,
-      this.form.get('totalRaces') as FormControl,
-      this.form.get('totalWins') as FormControl,
-      this.form.get('totalPodiums') as FormControl,
-      this.form.get('championships') as FormControl,
-      this.form.get('polePositions') as FormControl,
-      this.form.get('seasons') as FormControl,
-    ]);
+    this.formErrorService.clearServerErrorOnChange(this.form);
   }
 
   submit() {

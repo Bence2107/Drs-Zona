@@ -19,10 +19,12 @@ import { ConnectionService } from '../../../services/api/connection-service.serv
 import { LoadingStateComponent } from '../../../components/ui/loading-state/loading-state.component';
 import { ErrorDisplayComponent } from '../../../components/ui/error-display/error-display.component';
 import { HttpValidationError } from '../../../services/error-interceptor.service';
+import { FieldErrorsComponent } from '../../../components/ui/field-errors/field-errors.component';
 
 @Component({
   selector: 'app-auth',
   imports: [
+    FieldErrorsComponent,
     MatTabGroup,
     MatTab,
     ReactiveFormsModule,

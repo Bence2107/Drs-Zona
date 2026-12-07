@@ -22,10 +22,10 @@
   </form>
 </mat-dialog-content>
 
-<mat-dialog-actions align="end">
-  <button mat-button (click)="cancel()">Mégse</button>
-  <button mat-flat-button (click)="submit()" [disabled]="isSubmitting">
-    <mat-icon>add</mat-icon>
-    {{ isSubmitting ? 'Mentés...' : 'Létrehozás' }}
-  </button>
-</mat-dialog-actions>
+<app-dialog-actions
+  submitLabel="Létrehozás"
+  submitIcon="add"
+  [submitting]="isSubmitting"
+  (submitted)="submit()"
+  (cancelled)="cancel()"
+/>
