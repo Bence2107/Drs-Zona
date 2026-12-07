@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { MatCard } from '@angular/material/card';
 import { CommentService } from '../../../services/api/comment.service';
 import { UIComment } from '../../../models/ui-comment';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 import { CommentItemComponent } from './comment-item/comment-item.component';
 import { MatIcon } from '@angular/material/icon';
 import { AuthService } from '../../../services/api/auth.service';
@@ -12,6 +12,7 @@ import { RouterLink } from '@angular/router';
 import { ImagePreloadService } from '../../../services/image-preload.service';
 import { LoadingStateComponent } from '../../ui/loading-state/loading-state.component';
 import { profileAvatar } from '../../../shared/avatar';
+import { CommentComposerComponent } from '../comment-composer/comment-composer.component';
 
 @Component({
   selector: 'app-comment-list',
@@ -20,7 +21,7 @@ import { profileAvatar } from '../../../shared/avatar';
     ReactiveFormsModule,
     CommentItemComponent,
     MatIcon,
-    FormsModule,
+    CommentComposerComponent,
     RouterLink,
     LoadingStateComponent,
   ],
@@ -64,12 +65,6 @@ export class CommentListComponent implements OnInit {
 
   isLoogedIn(): boolean {
     return this.authService.isLoggedIn();
-  }
-
-  autoResize(event: Event) {
-    const el = event.target as HTMLTextAreaElement;
-    el.style.height = 'auto';
-    el.style.height = el.scrollHeight + 'px';
   }
 
   comments: UIComment[] = [];

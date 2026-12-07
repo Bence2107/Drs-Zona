@@ -21,9 +21,10 @@
           <div class="edit-container">
             <div class="edit-input-wrapper">
               <textarea
+                appAutoResize
                 class="reply-textarea edit-textarea"
                 [(ngModel)]="editText"
-                (input)="autoResize($event); editError = ''"
+                (input)="editError = ''"
                 rows="1"
                 placeholder="Módosítsd a hozzászólásod..."
               ></textarea>
@@ -110,27 +111,16 @@
     </mat-menu>
 
     @if (replyFormVisible) {
-      <div class="reply-form-container">
-        <img [src]="avatarReplierUrl" class="form-avatar" alt="avatar" />
-        <div class="reply-input-wrapper">
-          <textarea
-            class="reply-textarea"
-            [(ngModel)]="replyText"
-            placeholder="Írj választ..."
-            rows="1"
-            (input)="autoResize($event)"
-          ></textarea>
-          @if (replyError) {
-            <span class="comment-error">{{ replyError }}</span>
-          }
-          <div class="reply-form-actions">
-            <button class="cancel-btn" (click)="toggleReplyForm()">Mégse</button>
-            <button class="submit-btn" (click)="submitReply()" [disabled]="!replyText.trim()">
-              <mat-icon>send</mat-icon>
-            </button>
-          </div>
-        </div>
-      </div>
+      <app-comment-composer
+        class="reply-form-container"
+        [(text)]="replyText"
+        [avatarUrl]="avatarReplierUrl"
+        placeholder="Írj választ..."
+        [error]="replyError"
+        [actionsWhenEmpty]="true"
+        (submitted)="submitReply()"
+        (cancelled)="toggleReplyForm()"
+      />
     }
 
     @if (comment.replyCount) {

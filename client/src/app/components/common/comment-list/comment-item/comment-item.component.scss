@@ -196,40 +196,11 @@
   }
 }
 
-.main-comment-form,
-.reply-form-container {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 12px 0;
-}
-
-.main-comment-form {
-  border-bottom: 1px solid var(--border-color);
-  margin-bottom: 16px;
-}
-
 .reply-form-container {
   margin-top: 8px;
 }
 
-.form-avatar {
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.input-wrapper,
-.reply-input-wrapper {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.comment-textarea,
+// The edit form still uses this; new comments and replies use app-comment-composer.
 .reply-textarea {
   width: 100%;
   box-sizing: border-box;
@@ -250,59 +221,6 @@
   }
   &::placeholder {
     color: #818384;
-  }
-}
-
-.form-actions,
-.reply-form-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.cancel-btn {
-  padding: 6px 12px;
-  border: none;
-  border-radius: 20px;
-  background: none;
-  color: #818384;
-  font-family: 'Kanit', sans-serif;
-  font-size: 13px;
-  cursor: pointer;
-
-  &:hover {
-    background-color: var(--hover-bg);
-    color: var(--text-main);
-  }
-}
-
-.submit-btn {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 16px;
-  border: none;
-  border-radius: 20px;
-  background-color: var(--accent-color);
-  color: white;
-  font-family: 'Kanit', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-
-  mat-icon {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
-  }
-
-  &:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-  &:hover:not(:disabled) {
-    filter: brightness(1.1);
   }
 }
 

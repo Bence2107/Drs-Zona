@@ -18,10 +18,14 @@ import { CommentUpdateVoteDto } from '../../../../api/models/comment-update-vote
 import { RouterLink } from '@angular/router';
 import { HttpValidationError } from '../../../../services/error-interceptor.service';
 import { avatarOrDefault, profileAvatar } from '../../../../shared/avatar';
+import { CommentComposerComponent } from '../../comment-composer/comment-composer.component';
+import { AutoResizeDirective } from '../../../../directives/auto-resize.directive';
 
 @Component({
   selector: 'app-comment-item',
   imports: [
+    CommentComposerComponent,
+    AutoResizeDirective,
     DatePipe,
     MatIconButton,
     MatIcon,
@@ -107,12 +111,6 @@ export class CommentItemComponent {
       },
       error: () => (this.comment.loadingReplies = false),
     });
-  }
-
-  autoResize(event: Event) {
-    const el = event.target as HTMLTextAreaElement;
-    el.style.height = 'auto';
-    el.style.height = el.scrollHeight + 'px';
   }
 
   editComment() {
