@@ -161,17 +161,6 @@ mat-paginator {
   }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0.3;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (max-width: 1200px) {
   .news-container,
   .reviews-container {

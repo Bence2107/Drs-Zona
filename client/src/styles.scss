@@ -66,6 +66,20 @@ app-root {
   position: relative;
 }
 
+// Shared entrance animation for page and section content. Defined here once: Angular only scopes
+// keyframes declared in a component's own stylesheet, so `animation: fadeIn` in any component
+// resolves to this one.
+@keyframes fadeIn {
+  from {
+    opacity: 0.3;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @include mat.button-overrides(
   (
     filled-container-color: #f8274f,

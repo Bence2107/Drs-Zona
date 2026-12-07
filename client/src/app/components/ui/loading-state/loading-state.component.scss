@@ -6,7 +6,7 @@
 
 // Space is reserved immediately, the indicator only fades in when the request is not instant.
 .loading-state > * {
-  animation: fadeIn 0.2s ease-out 0.2s both;
+  animation: loadingFadeIn 0.2s ease-out 0.2s both;
 }
 
 .loading-state {
@@ -44,7 +44,7 @@
   z-index: 5;
   border-radius: inherit;
   background-color: color-mix(in srgb, var(--primary-bg) 60%, transparent);
-  animation: fadeIn 0.2s ease-out 0.2s both;
+  animation: loadingFadeIn 0.2s ease-out 0.2s both;
 
   .loading-state {
     position: sticky;
@@ -57,7 +57,7 @@
   }
 }
 
-@keyframes fadeIn {
+@keyframes loadingFadeIn {
   from {
     opacity: 0;
   }
