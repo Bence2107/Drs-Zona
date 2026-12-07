@@ -1,0 +1,27 @@
+:host {
+  display: block;
+  // Some admin pages centre their children in a flex column; the filter still spans the page.
+  width: 100%;
+}
+
+.series-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.series-select {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .series-section {
+    display: none;
+  }
+
+  .series-select {
+    display: flex;
+    width: 100%;
+    margin: 0 auto 1.5rem;
+  }
+}

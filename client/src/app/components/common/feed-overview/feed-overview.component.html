@@ -1,0 +1,14 @@
+@let series = seriesShortName();
+<h2>{{ series ? 'Aktuális ' + series + ' szavazások:' : 'Aktuális Szavazások:' }}</h2>
+<app-poll-list
+  [polls]="polls()"
+  [currentSeriesShortName]="series"
+  (pollChanged)="pollChanged.emit()"
+></app-poll-list>
+
+<h2>{{ series ? 'Friss hírek (' + series + '):' : 'Friss hírek:' }}</h2>
+<app-recent-news-list [articles]="articles()"></app-recent-news-list>
+
+@if (refreshing()) {
+  <app-loading-state overlay></app-loading-state>
+}

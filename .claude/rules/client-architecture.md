@@ -43,7 +43,17 @@ These patterns apply to new code and to files the ticket already changes. Do not
 | `takeUntilDestroyed()` or `toSignal` for subscriptions | Unmanaged `subscribe()` calls |
 
 - Selector prefix `app`, kebab-case elements; component styles in `.scss`.
-- Shared UI goes in `components/`, routed screens in `pages/`, page-only parts in `pages/<page>/components/`, page state services next to the page (see `pages/standings/components/standings-state.service.ts`).
+- Where components go:
+
+  | Folder | What belongs there |
+  | --- | --- |
+  | `components/ui/` | Presentational building blocks used in more than one place (empty state, page header, avatar, card, dialog actions). Inputs, outputs and content projection only; never inject a service from `services/api/`. Each owns its styles. |
+  | `components/common/` | App components reused across pages (header, sidenav, comment list, poll list, article list). They may inject services. |
+  | `components/dialogs/<area>/` | `MatDialog` components. One dialog per entity handles both create and edit through optional `MAT_DIALOG_DATA` (see `grand-prix-manage-dialog`). |
+  | `pages/` | Routed screens. |
+  | `pages/<page>/components/` | Parts used by one page only. Page state services sit next to the page (see `pages/standings/components/standings-state.service.ts`). |
+
+- Before writing markup or styles that look like something already on another page, check `components/ui/` and `components/common/` and reuse or extend what is there. When a part becomes needed by a second page, move it into `ui/` or `common/` instead of copying it.
 - Angular Material is the UI kit. Do not add another component library, CSS framework or icon set.
 - Light and dark theme colours are CSS variables in `src/styles.scss`. Use them; do not hard-code colours. The inline script in `src/index.html` applies the saved theme before the first paint to avoid a white flash; keep it.
 

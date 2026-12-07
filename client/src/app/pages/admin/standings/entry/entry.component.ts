@@ -1,9 +1,8 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatLabel } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
-import { LoadingStateComponent } from '../../../../components/loading-state/loading-state.component';
+import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
 import { MatIcon } from '@angular/material/icon';
 import {
   MatCard,
@@ -13,25 +12,29 @@ import {
   MatCardSubtitle,
   MatCardTitle,
 } from '@angular/material/card';
-import { MatButton, MatFabButton, MatIconButton } from '@angular/material/button';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { MatButton } from '@angular/material/button';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { SeriesLookupDto } from '../../../../api/models/series-lookup-dto';
 import { CountryFlagPipe } from '../../../../pipes/country-flag.pipe';
 import { StandingsService } from '../../../../services/api/standings.service';
 import { YearLookupDto } from '../../../../api/models/year-lookup-dto';
 import { GrandPrixLookupDto } from '../../../../api/models/grand-prix-lookup-dto';
-import { MatTooltip } from '@angular/material/tooltip';
 import { GrandPixManageDialogComponent } from '../../../../components/dialogs/grand-prix/grand-prix-creation-dialog/grand-prix-manage-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { ChampionshipService } from '../../../../services/api/championship.service';
+import { filterSupportedSeries } from '../../../../shared/supported-series';
+import { AdminPageComponent } from '../../../../components/common/admin-page/admin-page.component';
+import { AdminFabComponent } from '../../../../components/common/admin-fab/admin-fab.component';
+import { SeriesFilterComponent } from '../../../../components/common/series-filter/series-filter.component';
 
 @Component({
   selector: 'app-entry',
   imports: [
-    MatButtonToggleGroup,
+    AdminPageComponent,
+    AdminFabComponent,
+    SeriesFilterComponent,
     FormsModule,
-    MatButtonToggle,
     MatFormField,
     MatLabel,
     MatSelect,
@@ -48,9 +51,6 @@ import { ChampionshipService } from '../../../../services/api/championship.servi
     RouterLink,
     DatePipe,
     CountryFlagPipe,
-    MatFabButton,
-    MatTooltip,
-    MatIconButton,
   ],
   templateUrl: './entry.component.html',
   styleUrl: './entry.component.scss',
@@ -69,7 +69,6 @@ export class EntryComponent implements OnInit {
   constructor(
     private dialog: MatDialog,
     private route: ActivatedRoute,
-    private router: Router,
     private championshipService: ChampionshipService,
     private standingsService: StandingsService,
   ) {}
@@ -80,10 +79,7 @@ export class EntryComponent implements OnInit {
 
     this.standingsService.getAllSeries().subscribe({
       next: (res) => {
-        const filtered = res.filter((s) => {
-          const name = s.name?.toLowerCase() ?? '';
-          return !name.includes('wec') && !name.includes('nascar');
-        });
+        const filtered = filterSupportedSeries(res);
         this.seriesList.set(filtered);
         if (filtered.length === 0) {
           this.isLoading.set(false);
@@ -205,9 +201,5 @@ export class EntryComponent implements OnInit {
     ref.afterClosed().subscribe((result) => {
       if (result) this.loadGrandsPrix(this.selectedChampionship()!);
     });
-  }
-
-  protected goBack() {
-    this.router.navigate(['/results']);
   }
 }

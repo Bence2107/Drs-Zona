@@ -1,44 +1,21 @@
 <div class="create-container">
-  <div class="page-header">
-    <button mat-icon-button (click)="goBack()" matTooltip="Vissza">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <div class="header-text">
-      <h2 class="page-title">Új session felvitele</h2>
-      @if (context()) {
-        <span class="page-subtitle">{{ context()!.pointSystem }}</span>
-      }
-    </div>
-  </div>
+  <app-page-header
+    title="Új session felvitele"
+    [subtitle]="context()?.pointSystem"
+    [backLink]="['/admin/results/entry', gpId()]"
+  />
 
   @if (isLoadingContext()) {
     <app-loading-state label="Adatok betöltése..."></app-loading-state>
   }
 
   @if (!isLoadingContext() && context()) {
-    <div class="session-bar">
-      <span class="session-label">Session:</span>
-      <div class="session-chips">
-        @for (sess of context()!.availableSessions; track sess) {
-          <button
-            mat-flat-button
-            [class.active-session]="selectedSession() === sess"
-            (click)="selectedSession.set(sess)"
-          >
-            {{ sess }}
-          </button>
-        }
-      </div>
-    </div>
-
-    <mat-form-field appearance="outline" class="series-select">
-      <mat-label>Session</mat-label>
-      <mat-select [ngModel]="selectedSession()" (ngModelChange)="selectedSession.set($event)">
-        @for (sess of context()!.availableSessions; track sess) {
-          <mat-option [value]="sess">{{ sess }}</mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
+    <app-session-picker
+      label="Session:"
+      [sessions]="context()!.availableSessions"
+      [selected]="selectedSession()"
+      (selectedChange)="selectedSession.set($event)"
+    />
 
     <form [formGroup]="form">
       <div class="table-wrapper">

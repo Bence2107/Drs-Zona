@@ -2,7 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DriverService } from '../../../../services/api/driver.service';
 import { DriverListDto } from '../../../../api/models/driver-list-dto';
-import { LoadingStateComponent } from '../../../../components/loading-state/loading-state.component';
+import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
 import { MatIcon } from '@angular/material/icon';
 import {
   MatCard,
@@ -11,15 +11,20 @@ import {
   MatCardSubtitle,
   MatCardTitle,
 } from '@angular/material/card';
-import { MatFabButton, MatIconButton } from '@angular/material/button';
+import { MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
-import { DriverCreateDialogComponent } from '../../../../components/dialogs/driver/driver-create-dialog/driver-create-dialog.component';
-import { DriverEditDialogComponent } from '../../../../components/dialogs/driver/driver-edit-dialog/driver-edit-dialog.component';
-import { Router } from '@angular/router';
+import {
+  DriverDialogComponent,
+  DriverDialogData,
+} from '../../../../components/dialogs/driver/driver-dialog/driver-dialog.component';
+import { AdminPageComponent } from '../../../../components/common/admin-page/admin-page.component';
+import { AdminFabComponent } from '../../../../components/common/admin-fab/admin-fab.component';
 
 @Component({
   selector: 'app-drivers',
   imports: [
+    AdminPageComponent,
+    AdminFabComponent,
     LoadingStateComponent,
     MatIcon,
     MatCard,
@@ -28,7 +33,6 @@ import { Router } from '@angular/router';
     MatCardSubtitle,
     MatIconButton,
     MatTooltip,
-    MatFabButton,
     MatCardContent,
   ],
   templateUrl: './drivers.component.html',
@@ -40,7 +44,6 @@ export class DriversComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private router: Router,
     private driverService: DriverService,
   ) {}
 
@@ -60,7 +63,7 @@ export class DriversComponent implements OnInit {
   }
 
   openCreateDialog() {
-    const ref = this.dialog.open(DriverCreateDialogComponent, { width: '560px' });
+    const ref = this.dialog.open(DriverDialogComponent, { width: '560px' });
     ref.afterClosed().subscribe((result) => {
       if (result) this.loadDrivers();
     });
@@ -68,7 +71,7 @@ export class DriversComponent implements OnInit {
 
   openEditDialog(driver: DriverListDto) {
     this.driverService.getDriverById(driver.id!).subscribe((detail) => {
-      const ref = this.dialog.open(DriverEditDialogComponent, {
+      const ref = this.dialog.open<DriverDialogComponent, DriverDialogData>(DriverDialogComponent, {
         width: '560px',
         data: { driver: detail },
       });
@@ -76,9 +79,5 @@ export class DriversComponent implements OnInit {
         if (result) this.loadDrivers();
       });
     });
-  }
-
-  protected goBack() {
-    this.router.navigate(['results']);
   }
 }

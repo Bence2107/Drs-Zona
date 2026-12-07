@@ -99,16 +99,11 @@
   </form>
 </mat-dialog-content>
 
-<mat-dialog-actions align="end">
-  <button mat-button (click)="cancel()">Mégse</button>
-  <button
-    mat-flat-button
-    (click)="submit()"
-    [disabled]="
-      form.invalid || isSubmitting || (driverRows.length === 0 && constructorRows.length === 0)
-    "
-  >
-    <mat-icon>save</mat-icon>
-    {{ isSubmitting ? 'Mentés...' : 'Mentés' }}
-  </button>
-</mat-dialog-actions>
+<app-dialog-actions
+  submitLabel="Mentés"
+  submitIcon="save"
+  [submitting]="isSubmitting"
+  [disabled]="form.invalid || (driverRows.length === 0 && constructorRows.length === 0)"
+  (submitted)="submit()"
+  (cancelled)="cancel()"
+/>

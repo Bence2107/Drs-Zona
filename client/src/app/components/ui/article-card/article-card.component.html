@@ -1,0 +1,16 @@
+@let item = article();
+<mat-card class="card" [routerLink]="['/article', item.slug]">
+  @if (item.primaryImageUrl) {
+    <img mat-card-image [src]="item.primaryImageUrl" [alt]="item.title" />
+  } @else {
+    <img mat-card-image src="img/articles/image-not-found.png" alt="No image" />
+  }
+  <mat-card-content class="text-content">
+    @if (item.tag) {
+      <app-series-tag [tag]="item.tag" />
+    }
+    <h2 class="news-label">{{ item.title }}</h2>
+    <p class="news-desc">{{ item.lead }}</p>
+    <p class="news-date">{{ item.datePublished | date: 'yyyy. MMMM d. – HH:mm' }}</p>
+  </mat-card-content>
+</mat-card>

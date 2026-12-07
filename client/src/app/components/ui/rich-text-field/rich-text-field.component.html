@@ -1,0 +1,13 @@
+<label class="editor-label">{{ label() }}</label>
+<angular-editor
+  [formControlName]="controlName()"
+  [config]="config"
+  (blur)="onBlur()"
+></angular-editor>
+@let field = control;
+@if (requiredMessage() && field?.hasError('required') && field?.touched) {
+  <span class="comment-error">{{ requiredMessage() }}</span>
+}
+@if (field?.hasError('serverError')) {
+  <span class="comment-error">{{ field?.getError('serverError') }}</span>
+}

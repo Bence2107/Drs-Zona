@@ -8,29 +8,16 @@
       <mat-card-content>
         <form [formGroup]="articleForm" (ngSubmit)="onSubmit()">
           <section class="form-section">
-            <div class="image-upload-section">
-              <label class="editor-label">Fő borítókép</label>
-              <div
-                class="upload-placeholder"
-                [class.has-image]="imagePreviews['primary']"
-                (click)="primaryInput.click()"
-              >
-                @if (isUploading['primary']) {
-                  <mat-progress-spinner diameter="40" mode="indeterminate"></mat-progress-spinner>
-                } @else if (imagePreviews['primary']) {
-                  <img [src]="imagePreviews['primary']" alt="Primary Image" />
-                  <div class="change-overlay"><mat-icon>edit</mat-icon></div>
-                } @else {
-                  <mat-icon>cloud_upload</mat-icon> <span>Fő kép feltöltése</span>
-                }
-              </div>
-              <input
-                #primaryInput
-                type="file"
-                (change)="onFileSelected($event, 'primary')"
-                hidden
-              />
-            </div>
+            <app-image-upload-slot
+              label="Fő borítókép"
+              alt="Primary Image"
+              emptyIcon="cloud_upload"
+              emptyText="Fő kép feltöltése"
+              [previewUrl]="imagePreviews['primary']"
+              [uploading]="isUploading['primary']"
+              [changeHint]="true"
+              (fileSelected)="onFileSelected($event, 'primary')"
+            />
           </section>
 
           <section class="form-section">
@@ -52,39 +39,29 @@
             <mat-form-field appearance="outline" class="full-width">
               <mat-label>Cikk címe</mat-label>
               <input matInput formControlName="title" />
-              @if (
-                articleForm.get('title')?.hasError('required') && articleForm.get('title')?.touched
-              ) {
-                <mat-error>A cím kitöltése kötelező</mat-error>
-              }
-              @if (
-                articleForm.get('title')?.hasError('minlength') ||
-                articleForm.get('title')?.hasError('maxlength')
-              ) {
-                <mat-error>A cím hossza nem megfelelő (5-200 karakter)</mat-error>
-              }
-              @if (articleForm.get('title')?.hasError('serverError')) {
-                <mat-error>{{ articleForm.get('title')?.getError('serverError') }}</mat-error>
-              }
+              <app-field-errors
+                matError
+                [control]="articleForm.get('title')"
+                [messages]="{
+                  required: 'A cím kitöltése kötelező',
+                  minlength: 'A cím hossza nem megfelelő (5-200 karakter)',
+                  maxlength: 'A cím hossza nem megfelelő (5-200 karakter)',
+                }"
+              />
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="full-width">
               <mat-label>Lead (Bevezető)</mat-label>
               <textarea matInput formControlName="lead" rows="3"></textarea>
-              @if (
-                articleForm.get('lead')?.hasError('required') && articleForm.get('lead')?.touched
-              ) {
-                <mat-error>A Lead mező kitöltése kötelező</mat-error>
-              }
-              @if (
-                articleForm.get('lead')?.hasError('minlength') ||
-                articleForm.get('lead')?.hasError('maxlength')
-              ) {
-                <mat-error>A Lead hossza nem megfelelő (20-500 karakter)</mat-error>
-              }
-              @if (articleForm.get('lead')?.hasError('serverError')) {
-                <mat-error>{{ articleForm.get('lead')?.getError('serverError') }}</mat-error>
-              }
+              <app-field-errors
+                matError
+                [control]="articleForm.get('lead')"
+                [messages]="{
+                  required: 'A Lead mező kitöltése kötelező',
+                  minlength: 'A Lead hossza nem megfelelő (20-500 karakter)',
+                  maxlength: 'A Lead hossza nem megfelelő (20-500 karakter)',
+                }"
+              />
             </mat-form-field>
 
             @if (!articleToEdit) {
@@ -100,19 +77,7 @@
           </section>
 
           <section class="form-section">
-            <div class="editor-container full-width">
-              <label class="editor-label">Első szöveges blokk</label>
-              <angular-editor
-                formControlName="firstSection"
-                [config]="editorConfig"
-                (blur)="onEditorBlur('firstSection')"
-              ></angular-editor>
-              @if (articleForm.get('firstSection')?.hasError('serverError')) {
-                <span class="comment-error">{{
-                  articleForm.get('firstSection')?.getError('serverError')
-                }}</span>
-              }
-            </div>
+            <app-rich-text-field controlName="firstSection" label="Első szöveges blokk" />
           </section>
 
           <div class="toggle-row">
@@ -123,124 +88,53 @@
 
           @if (isReview) {
             <section class="form-section review-container" formGroupName="summary">
-              <div class="editor-container full-width">
-                <label class="editor-label">Második szöveges blokk</label>
-                <angular-editor
-                  formControlName="secondSection"
-                  [config]="editorConfig"
-                  (blur)="onEditorBlur('summary.secondSection')"
-                ></angular-editor>
-                @if (
-                  articleForm.get('summary.secondSection')?.hasError('required') &&
-                  articleForm.get('summary.secondSection')?.touched
-                ) {
-                  <span class="comment-error">A második szekció kitöltése kötelező</span>
-                }
-                @if (articleForm.get('summary.secondSection')?.hasError('serverError')) {
-                  <span class="comment-error">{{
-                    articleForm.get('summary.secondSection')?.getError('serverError')
-                  }}</span>
-                }
-              </div>
-              <div class="image-upload-section mini">
-                <label class="editor-label">Kép a második blokk után (Secondary)</label>
-                <div class="upload-placeholder" (click)="secondaryInput.click()">
-                  @if (imagePreviews['secondary']) {
-                    <img [src]="imagePreviews['secondary']" alt="Secondary Image" />
-                  } @else {
-                    <mat-icon>image</mat-icon>
-                  }
-                </div>
-                <input
-                  #secondaryInput
-                  type="file"
-                  (change)="onFileSelected($event, 'secondary')"
-                  hidden
-                />
-              </div>
+              <app-rich-text-field
+                controlName="secondSection"
+                label="Második szöveges blokk"
+                requiredMessage="A második szekció kitöltése kötelező"
+              />
+              <app-image-upload-slot
+                label="Kép a második blokk után (Secondary)"
+                alt="Secondary Image"
+                emptyIcon="image"
+                [previewUrl]="imagePreviews['secondary']"
+                (fileSelected)="onFileSelected($event, 'secondary')"
+              />
 
-              <div class="editor-container full-width">
-                <label class="editor-label">Harmadik szöveges blokk</label>
-                <angular-editor
-                  formControlName="thirdSection"
-                  [config]="editorConfig"
-                  (blur)="onEditorBlur('summary.thirdSection')"
-                ></angular-editor>
-                @if (
-                  articleForm.get('summary.thirdSection')?.hasError('required') &&
-                  articleForm.get('summary.thirdSection')?.touched
-                ) {
-                  <span class="comment-error">A harmadik szekció kitöltése kötelező</span>
-                }
-                @if (articleForm.get('summary.thirdSection')?.hasError('serverError')) {
-                  <span class="comment-error">{{
-                    articleForm.get('summary.thirdSection')?.getError('serverError')
-                  }}</span>
-                }
-              </div>
+              <app-rich-text-field
+                controlName="thirdSection"
+                label="Harmadik szöveges blokk"
+                requiredMessage="A harmadik szekció kitöltése kötelező"
+              />
 
-              <div class="image-upload-section mini">
-                <label class="editor-label">Kép a harmadik blokk után (Third)</label>
-                <div class="upload-placeholder" (click)="thirdInput.click()">
-                  @if (imagePreviews['third']) {
-                    <img [src]="imagePreviews['third']" alt="Third Image" />
-                  } @else {
-                    <mat-icon>image</mat-icon>
-                  }
-                </div>
-                <input #thirdInput type="file" (change)="onFileSelected($event, 'third')" hidden />
-              </div>
+              <app-image-upload-slot
+                label="Kép a harmadik blokk után (Third)"
+                alt="Third Image"
+                emptyIcon="image"
+                [previewUrl]="imagePreviews['third']"
+                (fileSelected)="onFileSelected($event, 'third')"
+              />
 
-              <div class="editor-container full-width">
-                <label class="editor-label">Negyedik szöveges blokk</label>
-                <angular-editor
-                  formControlName="fourthSection"
-                  [config]="editorConfig"
-                  (blur)="onEditorBlur('summary.fourthSection')"
-                ></angular-editor>
-                @if (
-                  articleForm.get('summary.fourthSection')?.hasError('required') &&
-                  articleForm.get('summary.fourthSection')?.touched
-                ) {
-                  <span class="comment-error">A negyedik szekció kitöltése kötelező</span>
-                }
-                @if (articleForm.get('summary.fourthSection')?.hasError('serverError')) {
-                  <span class="comment-error">{{
-                    articleForm.get('summary.fourthSection')?.getError('serverError')
-                  }}</span>
-                }
-              </div>
+              <app-rich-text-field
+                controlName="fourthSection"
+                label="Negyedik szöveges blokk"
+                requiredMessage="A negyedik szekció kitöltése kötelező"
+              />
             </section>
           }
 
           <section class="form-section">
-            <div class="image-upload-section">
-              <label class="editor-label">Záró kép (Az utolsó szöveg felett)</label>
-              <div class="upload-placeholder" (click)="lastInput.click()">
-                @if (imagePreviews['last']) {
-                  <img [src]="imagePreviews['last']" alt="Last Image" />
-                } @else {
-                  <mat-icon>add_photo_alternate</mat-icon>
-                }
-              </div>
-              <input #lastInput type="file" (change)="onFileSelected($event, 'last')" hidden />
-            </div>
+            <app-image-upload-slot
+              label="Záró kép (Az utolsó szöveg felett)"
+              alt="Last Image"
+              emptyIcon="add_photo_alternate"
+              [previewUrl]="imagePreviews['last']"
+              (fileSelected)="onFileSelected($event, 'last')"
+            />
           </section>
 
           <section class="form-section">
-            <div class="editor-container full-width">
-              <label class="editor-label">Befejező szöveges blokk</label>
-              <angular-editor
-                formControlName="lastSection"
-                [config]="editorConfig"
-                (blur)="onEditorBlur('lastSection')"
-              ></angular-editor>
-              @if (articleForm.get('lastSection')?.hasError('serverError')) {
-                <span class="comment-error">{{
-                  articleForm.get('lastSection')?.getError('serverError')
-                }}</span>
-              }
-            </div>
+            <app-rich-text-field controlName="lastSection" label="Befejező szöveges blokk" />
           </section>
 
           <div class="form-actions">

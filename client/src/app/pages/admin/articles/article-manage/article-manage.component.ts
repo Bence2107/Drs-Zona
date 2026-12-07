@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { MatCard, MatCardContent } from '@angular/material/card';
 import {
   FormBuilder,
@@ -11,9 +11,7 @@ import { MatError, MatFormField, MatHint, MatInput, MatLabel } from '@angular/ma
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { MatIcon } from '@angular/material/icon';
 import { MatButton } from '@angular/material/button';
-import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AngularEditorConfig, AngularEditorModule } from '@kolkov/angular-editor';
 import { v4 as uuidv4 } from 'uuid';
 import { ArticleImageService } from '../../../../services/api/article-image.service';
 import { ConfirmDialogComponent } from '../../../../components/dialogs/confirmdialog/confirm-dialog.component';
@@ -27,10 +25,12 @@ import { ArticleDetailDto } from '../../../../api/models/article-detail-dto';
 import { SeriesListDto } from '../../../../api/models/series-list-dto';
 import { SeriesService } from '../../../../services/api/series.service';
 import { MatOption, MatSelect } from '@angular/material/select';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { CustomSnackbarComponent } from '../../../../components/custom-snackbar/custom-snackbar.component';
+import { NotificationService } from '../../../../services/notification.service';
 import { FormErrorService } from '../../../../services/form-error.service';
 import { HttpValidationError } from '../../../../services/error-interceptor.service';
+import { ImageUploadSlotComponent } from '../../../../components/ui/image-upload-slot/image-upload-slot.component';
+import { RichTextFieldComponent } from '../../../../components/ui/rich-text-field/rich-text-field.component';
+import { FieldErrorsComponent } from '../../../../components/ui/field-errors/field-errors.component';
 
 interface ArticleForm {
   title: FormControl<string>;
@@ -61,8 +61,9 @@ interface ArticleForm {
     MatSlideToggle,
     MatIcon,
     MatButton,
-    MatProgressSpinner,
-    AngularEditorModule,
+    ImageUploadSlotComponent,
+    RichTextFieldComponent,
+    FieldErrorsComponent,
     MatHint,
     MatSelect,
     MatOption,
@@ -75,34 +76,13 @@ export class ArticleManageComponent implements OnInit, OnDestroy {
   articleToEdit?: ArticleDetailDto | null = null;
   articleForm!: FormGroup<ArticleForm>;
   draftId = uuidv4();
-  editorConfig: AngularEditorConfig = {
-    editable: true,
-    spellcheck: true,
-    height: 'auto',
-    minHeight: '200px',
-    maxHeight: 'auto',
-    width: 'auto',
-    minWidth: '0',
-    translate: 'yes',
-    enableToolbar: true,
-    showToolbar: true,
-    placeholder: 'Írd be a szöveget ide...',
-    defaultParagraphSeparator: 'p',
-    defaultFontName: ' Roboto, Helvetica Neue, sans-serif;',
-    defaultFontSize: '',
-    fonts: [
-      { class: 'arial', name: 'Arial' },
-      { class: 'times-new-roman', name: 'Times New Roman' },
-      { class: 'calibri', name: 'Calibri' },
-    ],
-    toolbarHiddenButtons: [['insertImage', 'insertVideo']],
-  };
-
   imagePreviews: Record<string, string> = {};
   isLoading = false;
   private isSubmitted = false;
   isUploading: Record<string, boolean> = {};
   series: SeriesListDto[] = [];
+
+  private readonly notification = inject(NotificationService);
 
   constructor(
     private fb: FormBuilder,
@@ -113,7 +93,6 @@ export class ArticleManageComponent implements OnInit, OnDestroy {
     private authService: AuthService,
     private articleService: ArticleService,
     private seriesService: SeriesService,
-    private snackBar: MatSnackBar,
     private formErrorService: FormErrorService,
   ) {}
 
@@ -323,36 +302,17 @@ export class ArticleManageComponent implements OnInit, OnDestroy {
     });
   }
 
-  onEditorBlur(controlPath: string) {
-    const control = this.articleForm.get(controlPath);
-    if (control) {
-      control.markAsTouched();
-      control.updateValueAndValidity();
-    }
-  }
-
-  onFileSelected(event: any, slot: string) {
-    const file: File = event.target.files[0];
-    if (!file) return;
-
+  onFileSelected(file: File, slot: string) {
     this.isUploading[slot] = true;
 
     this.imageService.uploadDraftImage(this.draftId, slot, file).subscribe({
       next: (url: string) => {
         this.imagePreviews[slot] = `${url}?t=${new Date().getTime()}`;
         this.isUploading[slot] = false;
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Kép sikeresen feltöltve', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Kép sikeresen feltöltve');
       },
       error: () => {
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Hiba a feltöltés során!', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Hiba a feltöltés során!');
         this.isUploading[slot] = false;
       },
     });
@@ -374,11 +334,7 @@ export class ArticleManageComponent implements OnInit, OnDestroy {
         next: () => {
           this.isSubmitted = true;
           const version = new Date().getTime();
-          this.snackBar.openFromComponent(CustomSnackbarComponent, {
-            data: { message: 'Profilkép sikeresen feltöltve', actionLabel: 'Rendben' },
-            duration: 3000,
-            horizontalPosition: 'center',
-          });
+          this.notification.show('Profilkép sikeresen feltöltve');
           window.location.href = `/article/${payload.slug}?v=${version}`;
         },
         error: (err: HttpValidationError) => {

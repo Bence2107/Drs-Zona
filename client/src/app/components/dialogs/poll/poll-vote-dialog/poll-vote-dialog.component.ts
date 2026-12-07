@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,8 +7,7 @@ import { PollDto } from '../../../../api/models/poll-dto';
 import { PollService } from '../../../../services/api/poll.service';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { AuthService } from '../../../../services/api/auth.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { CustomSnackbarComponent } from '../../../custom-snackbar/custom-snackbar.component';
+import { NotificationService } from '../../../../services/notification.service';
 
 export interface PollDialogData {
   poll: PollDto;
@@ -34,12 +33,13 @@ export class PollVoteDialogComponent {
   poll: PollDto;
   userId: string | null;
 
+  private readonly notification = inject(NotificationService);
+
   constructor(
     public dialogRef: MatDialogRef<PollVoteDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: PollDialogData,
     private pollService: PollService,
     private authService: AuthService,
-    private snackBar: MatSnackBar,
   ) {
     this.poll = data.poll;
     this.userId = data.userId;
@@ -65,11 +65,7 @@ export class PollVoteDialogComponent {
     this.pollService.vote(this.poll.id!, optionId).subscribe({
       next: () => this.refreshData(),
       error: () => {
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Ön már szavazott', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Ön már szavazott');
       },
     });
   }

@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+
+.session-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  // Override hooks: the detail page spreads the chips and its new-session button apart.
+  gap: var(--session-bar-gap, 16px);
+  justify-content: var(--session-bar-justify, normal);
+  margin-bottom: 1.5rem;
+
+  .session-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .session-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    button {
+      border-radius: 20px;
+      background: var(--secondary-bg);
+      color: var(--text-main);
+
+      &.active-session {
+        background: var(--accent-color);
+        color: white;
+      }
+    }
+  }
+}
+
+.session-select {
+  display: none;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .session-bar {
+    display: none;
+  }
+
+  .session-select {
+    display: block;
+  }
+}

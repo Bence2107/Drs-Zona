@@ -55,6 +55,16 @@ body {
   --hover-bg: #2d2d3a;
 }
 
+// Series and article colours are the same in both themes.
+:root {
+  --series-f1: #ed2449;
+  --series-f2: #00bfff;
+  --series-wec: #003399;
+  --series-nascar: #ffcc00;
+  --series-nascar-text: #1a1a1a;
+  --news-accent: #ed2449;
+}
+
 app-root {
   display: flex;
   flex-direction: column;
@@ -64,6 +74,20 @@ app-root {
 // Wrapper for content that refreshes in place with <app-loading-state overlay>.
 .loading-host {
   position: relative;
+}
+
+// Shared entrance animation for page and section content. Defined here once: Angular only scopes
+// keyframes declared in a component's own stylesheet, so `animation: fadeIn` in any component
+// resolves to this one.
+@keyframes fadeIn {
+  from {
+    opacity: 0.3;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @include mat.button-overrides(
@@ -207,6 +231,48 @@ app-root {
     supporting-text-color: var(--text-secondary),
   )
 );
+
+// Form layout shared by the form dialogs in components/dialogs.
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  min-width: 0;
+  max-width: 100%;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+// Reserves room under each field so validation messages do not push the next row down.
+.dialog-form--spaced {
+  gap: 4px;
+
+  mat-form-field {
+    margin-bottom: 28px;
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin: 8px 0 2px;
+}
 
 @include mat.checkbox-overrides(
   (

@@ -33,29 +33,27 @@
                         [formControl]="loginEmail"
                         placeholder="pelda@email.com"
                       />
-                      @if (loginEmail.hasError('required')) {
-                        <mat-error>Az email cím megadása kötelező</mat-error>
-                      }
-                      @if (loginEmail.hasError('email')) {
-                        <mat-error>Hibás email formátum</mat-error>
-                      }
-                      @if (loginEmail.hasError('serverError')) {
-                        <mat-error>{{ loginEmail.getError('serverError') }}</mat-error>
-                      }
+                      <app-field-errors
+                        matError
+                        [control]="loginEmail"
+                        [messages]="{
+                          required: 'Az email cím megadása kötelező',
+                          email: 'Hibás email formátum',
+                        }"
+                      />
                     </mat-form-field>
 
                     <mat-form-field appearance="fill" class="form-field">
                       <mat-label>Jelszó</mat-label>
                       <input matInput type="password" [formControl]="loginPassword" />
-                      @if (loginPassword.hasError('required')) {
-                        <mat-error>A jelszó megadása kötelező</mat-error>
-                      }
-                      @if (loginPassword.hasError('minlength')) {
-                        <mat-error>A jelszónak legalább 8 karakternek kell lennie</mat-error>
-                      }
-                      @if (loginPassword.hasError('serverError')) {
-                        <mat-error>{{ loginPassword.getError('serverError') }}</mat-error>
-                      }
+                      <app-field-errors
+                        matError
+                        [control]="loginPassword"
+                        [messages]="{
+                          required: 'A jelszó megadása kötelező',
+                          minlength: 'A jelszónak legalább 8 karakternek kell lennie',
+                        }"
+                      />
                     </mat-form-field>
 
                     <button mat-flat-button class="submit-button" [disabled]="loginForm.invalid">
@@ -77,57 +75,53 @@
                     <mat-form-field appearance="fill">
                       <mat-label>Felhasználónév</mat-label>
                       <input matInput formControlName="username" />
-                      @if (regUsername.hasError('required')) {
-                        <mat-error>A felhasználónév megadása kötelező</mat-error>
-                      }
-                      @if (regUsername.hasError('maxlength')) {
-                        <mat-error>Maximum 50 karakter lehet</mat-error>
-                      }
-                      @if (regUsername.hasError('serverError')) {
-                        <mat-error>{{ regUsername.getError('serverError') }}</mat-error>
-                      }
+                      <app-field-errors
+                        matError
+                        [control]="regUsername"
+                        [messages]="{
+                          required: 'A felhasználónév megadása kötelező',
+                          maxlength: 'Maximum 50 karakter lehet',
+                        }"
+                      />
                     </mat-form-field>
 
                     <mat-form-field appearance="fill">
                       <mat-label>Teljes név</mat-label>
                       <input matInput formControlName="fullName" />
-                      @if (regFullName.hasError('required')) {
-                        <mat-error>A teljes név megadása kötelező</mat-error>
-                      }
-                      @if (regFullName.hasError('maxlength')) {
-                        <mat-error>Maximum 100 karakter lehet</mat-error>
-                      }
-                      @if (regFullName.hasError('serverError')) {
-                        <mat-error>{{ regFullName.getError('serverError') }}</mat-error>
-                      }
+                      <app-field-errors
+                        matError
+                        [control]="regFullName"
+                        [messages]="{
+                          required: 'A teljes név megadása kötelező',
+                          maxlength: 'Maximum 100 karakter lehet',
+                        }"
+                      />
                     </mat-form-field>
 
                     <mat-form-field appearance="fill">
                       <mat-label>Email Cím</mat-label>
                       <input matInput formControlName="email" />
-                      @if (regEmail.hasError('required')) {
-                        <mat-error>Az email cím megadása kötelező</mat-error>
-                      }
-                      @if (regEmail.hasError('email')) {
-                        <mat-error>Hibás email formátum</mat-error>
-                      }
-                      @if (regEmail.hasError('serverError')) {
-                        <mat-error>{{ regEmail.getError('serverError') }}</mat-error>
-                      }
+                      <app-field-errors
+                        matError
+                        [control]="regEmail"
+                        [messages]="{
+                          required: 'Az email cím megadása kötelező',
+                          email: 'Hibás email formátum',
+                        }"
+                      />
                     </mat-form-field>
 
                     <mat-form-field appearance="fill">
                       <mat-label>Jelszó</mat-label>
                       <input matInput type="password" formControlName="password" />
-                      @if (regPassword.hasError('required')) {
-                        <mat-error>A jelszó megadása kötelező</mat-error>
-                      }
-                      @if (regPassword.hasError('minlength')) {
-                        <mat-error>A jelszónak legalább 8 karakternek kell lennie</mat-error>
-                      }
-                      @if (regPassword.hasError('serverError')) {
-                        <mat-error>{{ regPassword.getError('serverError') }}</mat-error>
-                      }
+                      <app-field-errors
+                        matError
+                        [control]="regPassword"
+                        [messages]="{
+                          required: 'A jelszó megadása kötelező',
+                          minlength: 'A jelszónak legalább 8 karakternek kell lennie',
+                        }"
+                      />
                     </mat-form-field>
 
                     <button mat-flat-button class="submit-button" [disabled]="registerForm.invalid">

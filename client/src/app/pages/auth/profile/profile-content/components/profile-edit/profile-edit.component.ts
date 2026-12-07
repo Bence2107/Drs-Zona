@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { UserProfileResponse } from '../../../../../../api/models/user-profile-response';
 import {
   FormBuilder,
@@ -12,16 +12,17 @@ import { MatButton } from '@angular/material/button';
 import { MatCard } from '@angular/material/card';
 import { MatTab, MatTabGroup } from '@angular/material/tabs';
 import { MatError, MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { NotificationService } from '../../../../../../services/notification.service';
 import { AuthService } from '../../../../../../services/api/auth.service';
 import { ChangePasswordRequest } from '../../../../../../api/models/change-password-request';
-import { CustomSnackbarComponent } from '../../../../../../components/custom-snackbar/custom-snackbar.component';
 import { Router } from '@angular/router';
 import { HttpValidationError } from '../../../../../../services/error-interceptor.service';
+import { FieldErrorsComponent } from '../../../../../../components/ui/field-errors/field-errors.component';
 
 @Component({
   selector: 'app-profile-edit',
   imports: [
+    FieldErrorsComponent,
     MatIcon,
     MatCard,
     MatTabGroup,
@@ -44,10 +45,11 @@ export class ProfileEditComponent implements OnInit {
   passwordForm!: FormGroup;
   isLoading = false;
 
+  private readonly notification = inject(NotificationService);
+
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
-    private snackBar: MatSnackBar,
     private router: Router,
   ) {}
 
@@ -108,11 +110,7 @@ export class ProfileEditComponent implements OnInit {
     this.authService.updateProfile(this.profileForm.value).subscribe({
       next: () => {
         this.forceRefresh();
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Profil sikeresen módosítva', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Profil sikeresen módosítva');
         this.isLoading = false;
       },
       error: (err: HttpValidationError) => {
@@ -140,11 +138,7 @@ export class ProfileEditComponent implements OnInit {
 
     this.authService.changePassword(request).subscribe({
       next: () => {
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Jelszó sikeresen módosítva', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Jelszó sikeresen módosítva');
         this.passwordForm.reset();
         this.isLoading = false;
       },

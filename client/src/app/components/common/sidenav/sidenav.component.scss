@@ -1,0 +1,203 @@
+// The list sits directly in mat-sidenav; as a block it lays out as it did there.
+:host {
+  display: block;
+}
+
+.nav-list,
+.profile-nav-list {
+  list-style: none;
+}
+
+.nav-list {
+  background-color: var(--sidebar-bg) !important;
+  padding: 10px;
+}
+
+.nav-list li,
+.profile-nav-list li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 5px;
+  transition: background 0.2s;
+  color: var(--text-main) !important;
+}
+
+.nav-list li a,
+.profile-nav-list li a {
+  font-size: 18px;
+  font-family: 'Kanit', sans-serif;
+  font-weight: 400;
+  color: var(--text-main) !important;
+  text-decoration: none;
+}
+
+.nav-list li mat-icon,
+.profile-nav-list li mat-icon {
+  font-size: 22px;
+  color: #606060;
+}
+
+.nav-list a {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 5px;
+  transition: background 0.2s;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.nav-list li a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  height: 100%;
+}
+
+.nav-list li a img,
+.nav-list li a mat-icon {
+  margin-right: 0;
+}
+
+.inner-list {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.inner-list li {
+  padding-left: 25px !important;
+
+  &:hover {
+    background-color: var(--hover-bg);
+  }
+}
+
+.sidenav_icon {
+  width: 25% !important;
+}
+
+.activeLink {
+  background-color: #d5213b !important;
+  color: #f8274f !important;
+  font-weight: bold;
+
+  mat-icon {
+    color: var(--text-main) !important;
+  }
+}
+
+.menu-panel {
+  background-color: transparent;
+  box-shadow: none !important;
+}
+
+.auth-panel {
+  background-color: transparent;
+  color: var(--text-main);
+  box-shadow: none !important;
+  margin: 10px 0;
+}
+
+.panel-title {
+  font-family: 'Kanit', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #878a8c;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+::ng-deep .menu-panel {
+  .mat-expansion-panel-body {
+    padding: 0 !important;
+  }
+
+  .mat-expansion-panel-header {
+    height: 40px !important;
+    padding: 0 15px !important;
+
+    &:hover {
+      background-color: var(--hover-bg);
+    }
+  }
+}
+
+.nav-panel {
+  background-color: transparent;
+  box-shadow: none !important;
+  margin-bottom: 16px;
+
+  .inner-list {
+    padding: 8px !important;
+    margin: 0 !important;
+  }
+}
+
+::ng-deep .nav-panel {
+  &.mat-expanded {
+    margin-bottom: 12px !important;
+  }
+
+  .mat-expansion-panel-body {
+    padding: 0 !important;
+  }
+
+  .mat-expansion-panel-header {
+    height: 48px !important;
+    padding: 0 15px !important;
+    border-radius: 8px !important;
+
+    &:hover {
+      background-color: var(--hover-bg) !important;
+    }
+  }
+
+  .mat-expansion-indicator::after {
+    color: #606060 !important;
+  }
+}
+
+.nav-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-family: 'Kanit', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text-main) !important;
+
+  mat-icon {
+    font-size: 22px;
+    color: #606060;
+  }
+}
+
+.profile-nav-list {
+  background-color: var(--secondary-bg) !important;
+  padding: 20px;
+  border-radius: 12px;
+  gap: 16px;
+  margin-bottom: 16px;
+
+  li {
+    background-color: var(--sidebar-bg) !important;
+    margin-bottom: 8px !important;
+    padding: 12px 18px !important;
+  }
+}
+
+.logout-item a,
+.logout-item mat-icon {
+  color: var(--accent-color) !important;
+}
+
+.warn-icon {
+  color: var(--accent-color) !important;
+}

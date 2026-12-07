@@ -1,0 +1,4 @@
+// Only the edit dialog has ever had a minimum width; aligning the two is a separate fix.
+.dialog-form.edit {
+  min-width: 400px;
+}

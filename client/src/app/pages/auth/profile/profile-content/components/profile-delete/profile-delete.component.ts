@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { UserProfileResponse } from '../../../../../../api/models';
 import { MatCard } from '@angular/material/card';
 import { MatButton } from '@angular/material/button';
@@ -11,8 +11,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../../../../services/api/auth.service';
-import { CustomSnackbarComponent } from '../../../../../../components/custom-snackbar/custom-snackbar.component';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { NotificationService } from '../../../../../../services/notification.service';
 
 @Component({
   selector: 'app-profile-delete',
@@ -24,10 +23,11 @@ export class ProfileDeleteComponent {
   @Input() userData: UserProfileResponse | null = null;
   isConfirmed = false;
 
+  private readonly notification = inject(NotificationService);
+
   constructor(
     private dialog: MatDialog,
     private authService: AuthService,
-    private snackBar: MatSnackBar,
   ) {}
 
   onDeleteAccount(): void {
@@ -48,11 +48,7 @@ export class ProfileDeleteComponent {
       if (result) {
         this.authService.deleteProfile().subscribe({
           next: () => {
-            this.snackBar.openFromComponent(CustomSnackbarComponent, {
-              data: { message: 'Profil sikeresen törölve', actionLabel: 'Rendben' },
-              duration: 3000,
-              horizontalPosition: 'center',
-            });
+            this.notification.show('Profil sikeresen törölve');
           },
           error: (err) => {
             console.error(err);

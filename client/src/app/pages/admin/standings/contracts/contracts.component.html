@@ -1,22 +1,12 @@
-<div class="manage-container">
-  <div class="page-header">
-    <button mat-icon-button (click)="goBack()" matTooltip="Vissza">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <h2 class="page-title">Szerződések szerkesztése</h2>
-  </div>
-
-  @if (isLoading() && contracts().length === 0) {
-    <app-loading-state label="Szerződések betöltése..."></app-loading-state>
-  }
-
-  @if (!isLoading() && contracts().length === 0) {
-    <div class="empty-state">
-      <mat-icon>description_off</mat-icon>
-      <p>Nincs szerződés az adatbázisban.</p>
-    </div>
-  }
-
+<app-admin-page
+  class="manage-container"
+  title="Szerződések szerkesztése"
+  [loading]="isLoading()"
+  [empty]="contracts().length === 0"
+  loadingLabel="Szerződések betöltése..."
+  emptyIcon="description_off"
+  emptyText="Nincs szerződés az adatbázisban."
+>
   @if (contracts().length > 0) {
     <mat-card class="table-card loading-host">
       <table mat-table [dataSource]="contracts()" class="contracts-table">
@@ -61,14 +51,6 @@
       }
     </mat-card>
   }
-</div>
+</app-admin-page>
 
-<button
-  mat-fab
-  color="primary"
-  class="fab-add"
-  (click)="openCreateDialog()"
-  matTooltip="Új szerződés"
->
-  <mat-icon>add</mat-icon>
-</button>
+<app-admin-fab tooltip="Új szerződés" (pressed)="openCreateDialog()" />

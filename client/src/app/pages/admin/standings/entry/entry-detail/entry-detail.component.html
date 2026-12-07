@@ -1,55 +1,37 @@
 <div class="detail-container">
-  <div class="page-header">
-    <button mat-icon-button (click)="goBack()" matTooltip="Vissza">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <h2 class="page-title">Eredmény szerkesztése</h2>
-
-    <button mat-icon-button (click)="openEditGrandPrixDialog()" matTooltip="Nagydíj szerkesztése">
+  <app-page-header title="Eredmény szerkesztése" backLink="/admin/results/entry">
+    <button
+      actions
+      mat-icon-button
+      (click)="openEditGrandPrixDialog()"
+      matTooltip="Nagydíj szerkesztése"
+    >
       <mat-icon>edit</mat-icon>
     </button>
-  </div>
+  </app-page-header>
 
   @if (isLoading() && sessions().length === 0) {
     <app-loading-state label="Eredmények betöltése..."></app-loading-state>
   } @else {
     <div class="loading-host">
-      <div class="session-bar">
-        <div class="session-chips">
-          @for (sess of sessions(); track sess) {
-            <button
-              mat-flat-button
-              [class.active-session]="selectedSession() === sess"
-              (click)="onSessionChange(sess)"
-            >
-              {{ sess }}
-            </button>
-          }
-        </div>
+      <app-session-picker
+        [sessions]="sessions()"
+        [selected]="selectedSession()"
+        (selectedChange)="onSessionChange($event)"
+      >
         @if (sessions().length !== 0) {
           <button mat-flat-button (click)="goToCreate()">
             <mat-icon>add</mat-icon> Új session
           </button>
         }
-      </div>
-
-      <mat-form-field appearance="outline" class="session-select">
-        <mat-label>Session</mat-label>
-        <mat-select [ngModel]="selectedSession()" (ngModelChange)="onSessionChange($event)">
-          @for (sess of sessions(); track sess) {
-            <mat-option [value]="sess">{{ sess }}</mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
+      </app-session-picker>
 
       @if (sessions().length === 0) {
-        <div class="empty-state">
-          <mat-icon>inbox</mat-icon>
-          <p>Nincs még bevitt eredmény ehhez a nagydíjhoz.</p>
+        <app-empty-state icon="inbox" text="Nincs még bevitt eredmény ehhez a nagydíjhoz.">
           <button mat-flat-button (click)="goToCreate()">
             <mat-icon>add</mat-icon> Eredmény felvitele
           </button>
-        </div>
+        </app-empty-state>
       }
 
       @if (sessionData() && (sessionData()!.results?.length ?? 0) > 0) {

@@ -1,0 +1,156 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Konstruktőr szerkesztése' : 'Új konstruktőr hozzáadása' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="dialog-form dialog-form--spaced">
+    <mat-form-field appearance="outline">
+      <mat-label>Brand</mat-label>
+      <mat-select formControlName="brandId">
+        @for (brand of brands(); track brand.id) {
+          <mat-option [value]="brand.id">{{ brand.name }}</mat-option>
+        }
+      </mat-select>
+      <app-field-errors
+        matError
+        [control]="form.get('brandId')"
+        [messages]="{ required: 'A márka kiválasztása kötelező' }"
+      />
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Teljes név</mat-label>
+        <input matInput formControlName="name" placeholder="pl. Oracle Red Bull Racing" />
+        <app-field-errors
+          matError
+          [control]="form.get('name')"
+          [messages]="{ required: 'A név megadása kötelező', maxlength: 'A név max 100 karakter' }"
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Rövid név</mat-label>
+        <input matInput formControlName="nickname" placeholder="pl. Red Bull" />
+        <app-field-errors
+          matError
+          [control]="form.get('nickname')"
+          [messages]="{
+            required: 'A rövid név megadása kötelező',
+            maxlength: 'A rövid név max 100 karakter',
+          }"
+        />
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Alapítás éve</mat-label>
+        <input matInput type="number" formControlName="foundedYear" />
+        <app-field-errors
+          matError
+          [control]="form.get('foundedYear')"
+          [messages]="{
+            required: 'Az alapítás éve kötelező',
+            min: 'Az alapítás éve 1900 és 2100 között kell legyen',
+            max: 'Az alapítás éve 1900 és 2100 között kell legyen',
+          }"
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Székhely</mat-label>
+        <input matInput formControlName="headQuarters" placeholder="pl. Milton Keynes, UK" />
+        <app-field-errors
+          matError
+          [control]="form.get('headQuarters')"
+          [messages]="{ required: 'A székhely megadása kötelező' }"
+        />
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Csapatvezető</mat-label>
+        <input matInput formControlName="teamChief" />
+        <app-field-errors
+          matError
+          [control]="form.get('teamChief')"
+          [messages]="{ required: 'A csapatvezető megadása kötelező' }"
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Technikai vezető</mat-label>
+        <input matInput formControlName="technicalChief" />
+        <app-field-errors
+          matError
+          [control]="form.get('technicalChief')"
+          [messages]="{ required: 'A technikai vezető megadása kötelező' }"
+        />
+      </mat-form-field>
+    </div>
+
+    <div class="section-label">Karrierstatisztikák</div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Bajnoki címek</mat-label>
+        <input matInput type="number" formControlName="championships" />
+        <app-field-errors
+          matError
+          [control]="form.get('championships')"
+          [messages]="{
+            min: 'Érvénytelen bajnoki cím szám (0-300)',
+            max: 'Érvénytelen bajnoki cím szám (0-300)',
+          }"
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Győzelmek</mat-label>
+        <input matInput type="number" formControlName="wins" />
+        <app-field-errors
+          matError
+          [control]="form.get('wins')"
+          [messages]="{
+            min: 'Érvénytelen győzelem szám (0-500)',
+            max: 'Érvénytelen győzelem szám (0-500)',
+          }"
+        />
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Dobogók</mat-label>
+        <input matInput type="number" formControlName="podiums" />
+        <app-field-errors
+          matError
+          [control]="form.get('podiums')"
+          [messages]="{
+            min: 'Érvénytelen dobogó szám (0-1000)',
+            max: 'Érvénytelen dobogó szám (0-1000)',
+          }"
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Szezonok száma</mat-label>
+        <input matInput type="number" formControlName="seasons" />
+        <app-field-errors
+          matError
+          [control]="form.get('seasons')"
+          [messages]="{ min: 'A szezonok száma 1-99 lehet', max: 'A szezonok száma 1-99 lehet' }"
+        />
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<app-dialog-actions
+  [submitLabel]="isEdit ? 'Mentés' : 'Hozzáadás'"
+  [submitIcon]="isEdit ? 'save' : 'add'"
+  [submitting]="isSubmitting"
+  [disabled]="form.invalid"
+  (submitted)="submit()"
+  (cancelled)="cancel()"
+/>

@@ -3,12 +3,12 @@ import { MatCard, MatCardContent, MatCardFooter } from '@angular/material/card';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { MatButton, MatFabButton } from '@angular/material/button';
-import { LoadingStateComponent } from '../../components/loading-state/loading-state.component';
-import { ErrorDisplayComponent } from '../../components/error-display/error-display.component';
+import { LoadingStateComponent } from '../../components/ui/loading-state/loading-state.component';
+import { ErrorDisplayComponent } from '../../components/ui/error-display/error-display.component';
 import { ArticleDetailDto } from '../../api/models/article-detail-dto';
 import { ArticleService } from '../../services/api/article.service';
 import { MatDivider } from '@angular/material/list';
-import { CommentListComponent } from '../../components/lists/comment-list/comment-list.component';
+import { CommentListComponent } from '../../components/common/comment-list/comment-list.component';
 import { AuthService } from '../../services/api/auth.service';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -16,6 +16,7 @@ import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialogComponent } from '../../components/dialogs/confirmdialog/confirm-dialog.component';
 import { ImagePreloadService } from '../../services/image-preload.service';
+import { avatarOrDefault } from '../../shared/avatar';
 
 @Component({
   selector: 'app-article',
@@ -61,10 +62,8 @@ export class ArticleComponent implements OnInit {
     return this.authService.currentProfile()?.userId ?? null;
   }
 
-  get avatarUrl(): string | null {
-    const url = this.article.authorImageUrl;
-    if (url == null) return 'img/user/avatars/avatar.jpg';
-    return `${url}`;
+  get avatarUrl(): string {
+    return avatarOrDefault(this.article.authorImageUrl);
   }
 
   protected isTheAuthorOrAdmin(): boolean {

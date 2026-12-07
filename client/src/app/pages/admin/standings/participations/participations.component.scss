@@ -6,32 +6,7 @@
   flex-direction: column;
   align-items: center;
   animation: fadeIn 0.2s ease-out;
-}
-
-.page-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 1.5rem;
-  width: 100%;
-
-  .page-title {
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--text-main);
-    margin: 0;
-  }
-}
-
-.series-section {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  margin-bottom: 1.5rem;
-}
-
-.series-select {
-  display: none;
+  --admin-page-header-gap: 1.5rem;
 }
 
 .season-section {
@@ -164,52 +139,7 @@
   font-size: 13px;
 }
 
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 4rem 0;
-  gap: 12px;
-  color: var(--text-secondary);
-
-  mat-icon {
-    font-size: 48px;
-    width: 48px;
-    height: 48px;
-    opacity: 0.4;
-  }
-}
-
-.fab-add {
-  position: fixed;
-  bottom: 48px;
-  right: 48px;
-  z-index: 100;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0.3;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (max-width: 600px) {
-  .series-section {
-    display: none;
-  }
-
-  .series-select {
-    display: flex;
-    width: 100%;
-    margin-bottom: 1.5rem;
-  }
-
   .season-section .season-field {
     width: 100%;
   }

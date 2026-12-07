@@ -5,17 +5,12 @@
     } @else if (!hasLoaded) {
       <app-loading-state variant="bar" label="Tartalom betöltése..."></app-loading-state>
     } @else {
-      <div class="loading-host">
-        <h2>Aktuális Szavazások:</h2>
-        <app-poll-list [polls]="polls" (pollChanged)="fetchAllData()"></app-poll-list>
-
-        <h2>Friss hírek:</h2>
-        <app-recent-news-list [articles]="articles"></app-recent-news-list>
-
-        @if (isLoading) {
-          <app-loading-state overlay></app-loading-state>
-        }
-      </div>
+      <app-feed-overview
+        [polls]="polls"
+        [articles]="articles"
+        [refreshing]="isLoading"
+        (pollChanged)="fetchAllData()"
+      />
 
       <mat-card class="outer-card">
         <mat-card-header></mat-card-header>

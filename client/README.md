@@ -68,7 +68,7 @@ src/
 │   ├── services/       Error interceptor, form error and image preload helpers
 │   ├── interceptors/   Adds the JWT to outgoing requests
 │   ├── guards/         Route guards for signed-in users, guests, authors and editors
-│   ├── components/     Shared UI: header, dialogs, lists, loading and error states
+│   ├── components/     Shared UI: ui/ building blocks (loading and error states), common/ (header, lists), dialogs/
 │   ├── pages/          Routed pages, including the admin pages under pages/admin
 │   ├── directives/     Form directives
 │   ├── pipes/          Display pipes

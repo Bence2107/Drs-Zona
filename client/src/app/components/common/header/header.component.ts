@@ -1,0 +1,141 @@
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { MatButton, MatIconButton } from '@angular/material/button';
+
+import { MatIcon } from '@angular/material/icon';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { MatTooltip } from '@angular/material/tooltip';
+import { AuthService } from '../../../services/api/auth.service';
+import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
+import { MatDivider } from '@angular/material/list';
+import { ConnectionService } from '../../../services/api/connection-service.service';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { profileAvatar } from '../../../shared/avatar';
+import { NAV_LINKS } from '../../../shared/nav-links';
+
+@Component({
+  selector: 'app-header',
+  imports: [
+    MatIcon,
+    RouterLink,
+    RouterLinkActive,
+    MatButton,
+    MatTooltip,
+    MatIconButton,
+    MatMenu,
+    MatMenuItem,
+    MatDivider,
+    MatMenuTrigger,
+    MatProgressSpinner,
+  ],
+  templateUrl: './header.component.html',
+  styleUrl: './header.component.scss',
+})
+export class HeaderComponent implements OnInit {
+  // A copy: under the unit-test build the shared array assigned as is reads back as undefined.
+  protected readonly navLinks = [...NAV_LINKS];
+  isDarkMode: boolean = localStorage.getItem('theme') === 'dark';
+
+  @Output() toggleSidenav = new EventEmitter<void>();
+  isScreenSmall = false;
+
+  isAuthLoading = true;
+  isServerAlive = false;
+  isAvatarLoading = true;
+
+  constructor(
+    private breakpointObserver: BreakpointObserver,
+    private authService: AuthService,
+    private connectionService: ConnectionService,
+  ) {
+    this.breakpointObserver.observe(['(max-width: 990px)']).subscribe((result) => {
+      this.isScreenSmall = result.matches;
+    });
+  }
+
+  onAvatarLoad() {
+    this.isAvatarLoading = false;
+  }
+
+  onAvatarError() {
+    this.isAvatarLoading = false;
+  }
+
+  get showSpinner(): boolean {
+    return this.isAuthLoading || (this.canShowUserMenu() && this.isAvatarLoading);
+  }
+
+  canShowUserMenu(): boolean {
+    return (
+      !this.isAuthLoading &&
+      this.isLoggedIn() &&
+      this.isServerAlive &&
+      !this.isScreenSmall &&
+      this.hasProfileData
+    );
+  }
+
+  ngOnInit(): void {
+    this.initializeTheme();
+    this.verifyServerAndAuth();
+  }
+
+  private verifyServerAndAuth(): void {
+    this.connectionService.checkConnection().subscribe({
+      next: () => {
+        this.isServerAlive = true;
+        this.isAuthLoading = false;
+
+        if (!this.isLoggedIn()) {
+          this.isAvatarLoading = false;
+        }
+      },
+      error: () => {
+        this.isServerAlive = false;
+        this.isAuthLoading = false;
+        this.isAvatarLoading = false;
+      },
+    });
+  }
+
+  toggleSidebar() {
+    this.toggleSidenav.emit();
+  }
+
+  private initializeTheme(): void {
+    const savedTheme = localStorage.getItem('theme') ?? 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    this.isDarkMode = savedTheme === 'dark';
+  }
+
+  toggleTheme() {
+    this.isDarkMode = !this.isDarkMode;
+    const theme = this.isDarkMode ? 'dark' : 'light';
+    localStorage.setItem('theme', theme);
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+
+  isLoggedIn() {
+    return this.authService.isLoggedIn();
+  }
+
+  logout() {
+    return this.authService.logout();
+  }
+
+  get username(): string | null {
+    return this.authService.currentProfile()?.username ?? null;
+  }
+
+  get hasProfileData(): boolean {
+    return !!this.authService.currentProfile();
+  }
+
+  get avatarUrl(): string {
+    return profileAvatar(this.authService.currentProfile());
+  }
+
+  isAuthor(): boolean {
+    return this.authService.currentProfile()?.role === 'Author';
+  }
+}

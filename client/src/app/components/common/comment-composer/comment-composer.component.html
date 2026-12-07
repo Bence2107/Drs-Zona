@@ -1,0 +1,29 @@
+<img [src]="avatarUrl()" class="form-avatar" alt="avatar" />
+<div class="input-wrapper">
+  <textarea
+    appAutoResize
+    class="comment-textarea"
+    [ngModel]="text()"
+    (ngModelChange)="text.set($event)"
+    [placeholder]="placeholder()"
+    rows="1"
+  ></textarea>
+  @if (error()) {
+    <span class="comment-error">{{ error() }}</span>
+  }
+  @if (actionsWhenEmpty() || text().trim()) {
+    <div class="form-actions">
+      <button class="cancel-btn" (click)="cancelled.emit()">Mégse</button>
+      <button
+        class="submit-btn"
+        (click)="submitted.emit()"
+        [disabled]="!text().trim() || submitting()"
+      >
+        <mat-icon>send</mat-icon>
+        @if (submitLabel(); as label) {
+          {{ label }}
+        }
+      </button>
+    </div>
+  }
+</div>

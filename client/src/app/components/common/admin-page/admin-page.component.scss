@@ -1,0 +1,10 @@
+// Pages style the host as their container (padding, width, layout).
+:host {
+  display: block;
+}
+
+app-page-header {
+  // Some pages centre their children in a flex column; the header stays left-aligned.
+  width: 100%;
+  margin-bottom: var(--admin-page-header-gap, 2rem);
+}

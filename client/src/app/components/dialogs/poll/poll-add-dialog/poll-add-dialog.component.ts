@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, inject, Inject, OnInit } from '@angular/core';
 import {
   FormArray,
   FormBuilder,
@@ -30,8 +30,7 @@ import { AuthService } from '../../../../services/api/auth.service';
 import { SeriesListDto } from '../../../../api/models/series-list-dto';
 import { SeriesService } from '../../../../services/api/series.service';
 import { MatOption, MatSelect } from '@angular/material/select';
-import { CustomSnackbarComponent } from '../../../custom-snackbar/custom-snackbar.component';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { NotificationService } from '../../../../services/notification.service';
 import { FormErrorService } from '../../../../services/form-error.service';
 import { HttpValidationError } from '../../../../services/error-interceptor.service';
 
@@ -74,13 +73,14 @@ export class PollAddDialogComponent implements OnInit {
     expiresat: 'expiresAt',
   };
 
+  private readonly notification = inject(NotificationService);
+
   constructor(
     private fb: FormBuilder,
     private pollService: PollService,
     private authService: AuthService,
     private seriesService: SeriesService,
     private dialogRef: MatDialogRef<PollAddDialogComponent>,
-    private snackBar: MatSnackBar,
     private formErrorService: FormErrorService,
     @Inject(MAT_DIALOG_DATA) public data: { selectedShortName?: string },
   ) {
@@ -148,11 +148,7 @@ export class PollAddDialogComponent implements OnInit {
 
     this.pollService.createPoll(pollDto).subscribe({
       next: () => {
-        this.snackBar.openFromComponent(CustomSnackbarComponent, {
-          data: { message: 'Szavazás sikeresen létrehozva.', actionLabel: 'Rendben' },
-          duration: 3000,
-          horizontalPosition: 'center',
-        });
+        this.notification.show('Szavazás sikeresen létrehozva.');
         this.dialogRef.close(true);
       },
       error: (err: HttpValidationError) => {

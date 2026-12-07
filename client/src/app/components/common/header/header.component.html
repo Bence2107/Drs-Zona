@@ -1,0 +1,84 @@
+<meta charset="UTF-8" />
+<header>
+  <button mat-icon-button class="header-menu-toggle" (click)="toggleSidebar()">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <img
+    [src]="!isDarkMode ? 'img/header/logo-light.png' : 'img/header/logo-dark.png'"
+    alt="Drs Zone"
+    class="logo"
+  />
+  @if (!isScreenSmall) {
+    <nav>
+      <ul class="nav_links">
+        @for (link of navLinks; track link.path) {
+          <li routerLinkActive="activeLink" [routerLink]="link.path">
+            <a routerLinkActive="activeLink">{{ link.label }}</a>
+            <mat-icon routerLinkActive="activeLink">{{ link.icon }}</mat-icon>
+          </li>
+        }
+      </ul>
+    </nav>
+  }
+  @if (!isScreenSmall) {
+    <div class="auth-container">
+      @if (showSpinner) {
+        <div class="loader-wrapper">
+          <mat-spinner diameter="30"></mat-spinner>
+        </div>
+      }
+
+      @if (canShowUserMenu() && hasProfileData) {
+        <button
+          mat-icon-button
+          [matMenuTriggerFor]="userMenu"
+          class="account-button"
+          [style.display]="isAvatarLoading ? 'none' : 'flex'"
+        >
+          <img
+            [src]="avatarUrl"
+            alt="avatar"
+            class="account-icon"
+            (load)="onAvatarLoad()"
+            (error)="onAvatarError()"
+          />
+        </button>
+
+        <mat-menu #userMenu="matMenu" class="header-menu">
+          <button mat-menu-item class="header-menu-item" [routerLink]="['/profile']">
+            <mat-icon>manage_accounts</mat-icon>
+            <span>Profilom</span>
+          </button>
+
+          @if (isAuthor()) {
+            <button mat-menu-item routerLink="/my-articles" class="header-menu-item">
+              <mat-icon>article</mat-icon>
+              <span>Cikkeim</span>
+            </button>
+          }
+
+          <mat-divider />
+
+          <button mat-menu-item (click)="logout()" class="header-menu-item">
+            <mat-icon color="warn">logout</mat-icon>
+            <span>Kijelentkezés</span>
+          </button>
+        </mat-menu>
+      } @else if (!isAuthLoading && !isAvatarLoading) {
+        <button matTooltip="Jelentkezz be!" class="login-button" routerLink="/auth" mat-flat-button>
+          Bejelentkezés
+        </button>
+      }
+    </div>
+  }
+  <button
+    mat-icon-button
+    class="theme-toggle"
+    (click)="toggleTheme()"
+    [matTooltip]="isDarkMode ? 'Világos mód' : 'Sötét mód'"
+    [attr.aria-label]="isDarkMode ? 'Váltás világos módra' : 'Váltás sötét módra'"
+  >
+    <mat-icon>{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+</header>

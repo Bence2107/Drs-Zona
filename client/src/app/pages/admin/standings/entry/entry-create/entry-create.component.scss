@@ -5,69 +5,6 @@
   animation: fadeIn 0.2s ease-out;
 }
 
-.page-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 2rem;
-
-  .header-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .page-title {
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--text-main);
-    margin: 0;
-  }
-
-  .page-subtitle {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-}
-
-.session-bar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 1.5rem;
-
-  .session-label {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    font-weight: 500;
-  }
-
-  .session-chips {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-
-    button {
-      border-radius: 20px;
-      background: var(--secondary-bg);
-      color: var(--text-main);
-
-      &.active-session {
-        background: var(--accent-color);
-        color: white;
-      }
-    }
-  }
-}
-
-.series-select {
-  display: none;
-  width: 180px;
-}
-
 .table-wrapper {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -137,30 +74,10 @@
   margin-top: 1.5rem;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0.3;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (max-width: 600px) {
   .create-container {
     padding: 1rem;
   }
-  .session-bar {
-    display: none;
-  }
-  .series-select {
-    display: flex;
-    margin-bottom: 1.5rem;
-    width: 100%;
-  }
-
   .actions {
     flex-direction: column;
     button {

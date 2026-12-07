@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { AbstractControl, FormGroup } from '@angular/forms';
 import { HttpValidationError } from './error-interceptor.service';
 
 @Injectable({
@@ -31,8 +31,10 @@ export class FormErrorService {
     }
   }
 
-  clearServerErrorOnChange(controls: FormControl[]): void {
-    controls.forEach((control) => {
+  /** Pass a form group to cover each of its direct controls. */
+  clearServerErrorOnChange(controls: AbstractControl[] | FormGroup): void {
+    const list = controls instanceof FormGroup ? Object.values(controls.controls) : controls;
+    list.forEach((control) => {
       control.valueChanges.subscribe(() => {
         if (control.hasError('serverError')) {
           const errors = { ...control.errors };

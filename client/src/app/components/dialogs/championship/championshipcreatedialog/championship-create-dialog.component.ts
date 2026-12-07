@@ -1,11 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -17,10 +11,14 @@ import { ChampionshipCreateDto } from '../../../../api/models/championship-creat
 import { FormErrorService } from '../../../../services/form-error.service';
 import { HttpValidationError } from '../../../../services/error-interceptor.service';
 import { ChampionshipService } from '../../../../services/api/championship.service';
+import { DialogActionsComponent } from '../../../ui/dialog-actions/dialog-actions.component';
+import { FieldErrorsComponent } from '../../../ui/field-errors/field-errors.component';
 
 @Component({
   selector: 'app-championshipcreatedialog',
   imports: [
+    DialogActionsComponent,
+    FieldErrorsComponent,
     ReactiveFormsModule,
     MatDialogModule,
     MatFormFieldModule,
@@ -92,12 +90,7 @@ export class ChampionshipCreateDialogComponent implements OnInit {
       }
     });
 
-    this.formErrorService.clearServerErrorOnChange([
-      this.form.get('seriesId') as FormControl,
-      this.form.get('season') as FormControl,
-      this.form.get('driversName') as FormControl,
-      this.form.get('constructorsName') as FormControl,
-    ]);
+    this.formErrorService.clearServerErrorOnChange(this.form);
   }
 
   get seriesList() {

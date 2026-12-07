@@ -1,7 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ContractListDto } from '../../../../api/models/contract-list-dto';
-import { LoadingStateComponent } from '../../../../components/loading-state/loading-state.component';
+import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
 import { MatIcon } from '@angular/material/icon';
 import { MatCard } from '@angular/material/card';
 import {
@@ -16,17 +16,22 @@ import {
   MatRowDef,
   MatTable,
 } from '@angular/material/table';
-import { MatFabButton, MatIconButton } from '@angular/material/button';
+import { MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
-import { ContractCreateDialogComponent } from '../../../../components/dialogs/contract/contract-create-dialog/contract-create-dialog.component';
-import { ContractEditDialogComponent } from '../../../../components/dialogs/contract/contract-edit-dialog/contract-edit-dialog.component';
+import {
+  ContractDialogComponent,
+  ContractDialogData,
+} from '../../../../components/dialogs/contract/contract-dialog/contract-dialog.component';
 import { ConfirmDialogComponent } from '../../../../components/dialogs/confirmdialog/confirm-dialog.component';
 import { ContractsService } from '../../../../services/api/contracts.service';
-import { Router } from '@angular/router';
+import { AdminPageComponent } from '../../../../components/common/admin-page/admin-page.component';
+import { AdminFabComponent } from '../../../../components/common/admin-fab/admin-fab.component';
 
 @Component({
   selector: 'app-contracts',
   imports: [
+    AdminPageComponent,
+    AdminFabComponent,
     LoadingStateComponent,
     MatIcon,
     MatCard,
@@ -40,7 +45,6 @@ import { Router } from '@angular/router';
     MatTooltip,
     MatHeaderRow,
     MatRow,
-    MatFabButton,
     MatRowDef,
     MatHeaderRowDef,
   ],
@@ -55,7 +59,6 @@ export class ContractsComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private router: Router,
     private contractsService: ContractsService,
   ) {}
 
@@ -75,17 +78,20 @@ export class ContractsComponent implements OnInit {
   }
 
   openCreateDialog() {
-    const ref = this.dialog.open(ContractCreateDialogComponent, { width: '480px' });
+    const ref = this.dialog.open(ContractDialogComponent, { width: '480px' });
     ref.afterClosed().subscribe((result) => {
       if (result) this.loadContracts();
     });
   }
 
   openEditDialog(contract: ContractListDto) {
-    const ref = this.dialog.open(ContractEditDialogComponent, {
-      width: '480px',
-      data: { contract },
-    });
+    const ref = this.dialog.open<ContractDialogComponent, ContractDialogData>(
+      ContractDialogComponent,
+      {
+        width: '480px',
+        data: { contract },
+      },
+    );
     ref.afterClosed().subscribe((result) => {
       if (result) this.loadContracts();
     });
@@ -107,9 +113,5 @@ export class ContractsComponent implements OnInit {
         next: () => this.loadContracts(),
       });
     });
-  }
-
-  protected goBack() {
-    this.router.navigate(['results']);
   }
 }

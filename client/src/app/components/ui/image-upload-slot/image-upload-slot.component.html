@@ -1,0 +1,21 @@
+<label class="editor-label">{{ label() }}</label>
+<div
+  class="upload-placeholder"
+  [class.has-image]="changeHint() && !!previewUrl()"
+  (click)="fileInput.click()"
+>
+  @if (uploading()) {
+    <mat-progress-spinner diameter="40" mode="indeterminate"></mat-progress-spinner>
+  } @else if (previewUrl(); as url) {
+    <img [src]="url" [alt]="alt()" />
+    @if (changeHint()) {
+      <div class="change-overlay"><mat-icon>edit</mat-icon></div>
+    }
+  } @else {
+    <mat-icon>{{ emptyIcon() }}</mat-icon>
+    @if (emptyText(); as text) {
+      <span>{{ text }}</span>
+    }
+  }
+</div>
+<input #fileInput type="file" (change)="pick(fileInput)" hidden />

@@ -5,50 +5,13 @@
   animation: fadeIn 0.2s ease-out;
 }
 
-.page-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 2rem;
-
-  .page-title {
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--text-main);
-    margin: 0;
-  }
+app-empty-state {
+  gap: 16px;
 }
 
-.session-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 1.5rem;
-
-  .session-chips {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-
-    button {
-      border-radius: 20px;
-      background: var(--secondary-bg);
-      color: var(--text-main);
-
-      &.active-session {
-        background: var(--accent-color);
-        color: white;
-      }
-    }
-  }
-}
-
-.session-select {
-  display: none;
-  width: 100%;
-  margin-bottom: 1.5rem;
+app-session-picker {
+  --session-bar-gap: 12px;
+  --session-bar-justify: space-between;
 }
 
 .table-actions {
@@ -102,45 +65,10 @@
   }
 }
 
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 4rem 0;
-  gap: 16px;
-  color: var(--text-secondary);
-
-  > mat-icon {
-    font-size: 48px;
-    width: 48px;
-    height: 48px;
-    opacity: 0.4;
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0.3;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (max-width: 600px) {
   .detail-container {
     padding: 1rem;
   }
-  .session-bar {
-    display: none;
-  }
-  .session-select {
-    display: block;
-  }
-
   .table-actions {
     justify-content: stretch;
     button {

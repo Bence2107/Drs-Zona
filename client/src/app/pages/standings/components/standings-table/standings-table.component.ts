@@ -12,7 +12,7 @@ import {
   MatRowDef,
   MatTable,
 } from '@angular/material/table';
-import { LoadingStateComponent } from '../../../../components/loading-state/loading-state.component';
+import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
 import { DatePipe } from '@angular/common';
 import { CountryFlagPipe } from '../../../../pipes/country-flag.pipe';
 import { CircuitInfoComponent } from '../circuit-info/circuit-info.component';

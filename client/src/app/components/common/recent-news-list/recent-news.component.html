@@ -1,0 +1,8 @@
+<div class="primary_news-container">
+  @for (new_item of articles; track new_item) {
+    <app-article-card [article]="new_item" size="md" />
+  }
+  @if (articles.length === 0) {
+    <p class="empty-msg">Nem találtunk híreket.</p>
+  }
+</div>

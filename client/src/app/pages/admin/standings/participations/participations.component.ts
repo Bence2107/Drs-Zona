@@ -5,26 +5,28 @@ import { SeriesLookupDto } from '../../../../api/models/series-lookup-dto';
 import { YearLookupDto } from '../../../../api/models/year-lookup-dto';
 import { ConfirmDialogComponent } from '../../../../components/dialogs/confirmdialog/confirm-dialog.component';
 import { ParticipationAddDialogComponent } from '../../../../components/dialogs/participations/participation-add-dialog/participation-add-dialog.component';
-import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatLabel } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
-import { LoadingStateComponent } from '../../../../components/loading-state/loading-state.component';
+import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
 import { MatCard, MatCardContent } from '@angular/material/card';
 import { MatIcon } from '@angular/material/icon';
 import { MatDivider } from '@angular/material/list';
 import { MatFabButton, MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
 import { ParticipationListDto } from '../../../../api/models/participation-list-dto';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ChampionshipService } from '../../../../services/api/championship.service';
+import { filterSupportedSeries } from '../../../../shared/supported-series';
+import { AdminPageComponent } from '../../../../components/common/admin-page/admin-page.component';
+import { SeriesFilterComponent } from '../../../../components/common/series-filter/series-filter.component';
 
 @Component({
   selector: 'app-participations',
   imports: [
-    MatButtonToggleGroup,
+    AdminPageComponent,
+    SeriesFilterComponent,
     FormsModule,
-    MatButtonToggle,
     MatFormField,
     MatLabel,
     MatSelect,
@@ -55,7 +57,6 @@ export class ParticipationsComponent implements OnInit {
   constructor(
     public dialog: MatDialog,
     private route: ActivatedRoute,
-    private router: Router,
     private championshipService: ChampionshipService,
     private standingsService: StandingsService,
   ) {}
@@ -65,10 +66,7 @@ export class ParticipationsComponent implements OnInit {
 
     this.standingsService.getAllSeries().subscribe({
       next: (res) => {
-        const filtered = res.filter((s) => {
-          const name = s.name?.toLowerCase() ?? '';
-          return !name.includes('wec') && !name.includes('nascar');
-        });
+        const filtered = filterSupportedSeries(res);
         this.seriesList.set(filtered);
         if (filtered.length === 0) {
           this.isLoading.set(false);
@@ -217,9 +215,5 @@ export class ParticipationsComponent implements OnInit {
     ref.afterClosed().subscribe((result) => {
       if (result) this.loadParticipations(lookup);
     });
-  }
-
-  protected goBack() {
-    this.router.navigate(['results']);
   }
 }

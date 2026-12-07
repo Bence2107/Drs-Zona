@@ -1,0 +1,12 @@
+@if (backLink(); as link) {
+  <a mat-icon-button [routerLink]="link" matTooltip="Vissza" aria-label="Vissza">
+    <mat-icon>arrow_back</mat-icon>
+  </a>
+}
+<div class="header-text">
+  <h2 class="page-title">{{ title() }}</h2>
+  @if (subtitle()) {
+    <span class="page-subtitle">{{ subtitle() }}</span>
+  }
+</div>
+<ng-content select="[actions]" />
