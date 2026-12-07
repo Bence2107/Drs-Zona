@@ -12,6 +12,7 @@ import { StandingsService } from '../../../../../services/api/standings.service'
 import { NotificationService } from '../../../../../services/notification.service';
 import { GrandPrixChampionshipContextDto } from '../../../../../api/models/grand-prix-championship-context-dto';
 import { BatchResultCreateDto } from '../../../../../api/models/batch-result-create-dto';
+import { SingleResultCreateDto } from '../../../../../api/models/single-result-create-dto';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
@@ -191,7 +192,7 @@ export class EntryCreateComponent implements OnInit {
       driversChampId: ctx.driversChampId,
       consChampId: ctx.consChampId,
       session: this.selectedSession(),
-      results: this.rows.controls.map((c) => {
+      results: this.rows.controls.map((c): SingleResultCreateDto => {
         const raw = (c as FormGroup).getRawValue();
         return {
           driverId: raw.driverId,
@@ -200,7 +201,7 @@ export class EntryCreateComponent implements OnInit {
           raceTime: raw.raceTime,
           lapsCompleted: raw.lapsCompleted,
           status: raw.status,
-          isPole: raw.isPole,
+          pole: raw.isPole,
           isFastestLap: raw.isFastestLap,
           q1: raw.q1,
           q2: raw.q2,
