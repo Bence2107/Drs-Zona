@@ -14,33 +14,17 @@
     <app-loading-state label="Eredmények betöltése..."></app-loading-state>
   } @else {
     <div class="loading-host">
-      <div class="session-bar">
-        <div class="session-chips">
-          @for (sess of sessions(); track sess) {
-            <button
-              mat-flat-button
-              [class.active-session]="selectedSession() === sess"
-              (click)="onSessionChange(sess)"
-            >
-              {{ sess }}
-            </button>
-          }
-        </div>
+      <app-session-picker
+        [sessions]="sessions()"
+        [selected]="selectedSession()"
+        (selectedChange)="onSessionChange($event)"
+      >
         @if (sessions().length !== 0) {
           <button mat-flat-button (click)="goToCreate()">
             <mat-icon>add</mat-icon> Új session
           </button>
         }
-      </div>
-
-      <mat-form-field appearance="outline" class="session-select">
-        <mat-label>Session</mat-label>
-        <mat-select [ngModel]="selectedSession()" (ngModelChange)="onSessionChange($event)">
-          @for (sess of sessions(); track sess) {
-            <mat-option [value]="sess">{{ sess }}</mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
+      </app-session-picker>
 
       @if (sessions().length === 0) {
         <app-empty-state icon="inbox" text="Nincs még bevitt eredmény ehhez a nagydíjhoz.">

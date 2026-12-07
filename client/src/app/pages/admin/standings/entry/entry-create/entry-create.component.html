@@ -10,29 +10,12 @@
   }
 
   @if (!isLoadingContext() && context()) {
-    <div class="session-bar">
-      <span class="session-label">Session:</span>
-      <div class="session-chips">
-        @for (sess of context()!.availableSessions; track sess) {
-          <button
-            mat-flat-button
-            [class.active-session]="selectedSession() === sess"
-            (click)="selectedSession.set(sess)"
-          >
-            {{ sess }}
-          </button>
-        }
-      </div>
-    </div>
-
-    <mat-form-field appearance="outline" class="series-select">
-      <mat-label>Session</mat-label>
-      <mat-select [ngModel]="selectedSession()" (ngModelChange)="selectedSession.set($event)">
-        @for (sess of context()!.availableSessions; track sess) {
-          <mat-option [value]="sess">{{ sess }}</mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
+    <app-session-picker
+      label="Session:"
+      [sessions]="context()!.availableSessions"
+      [selected]="selectedSession()"
+      (selectedChange)="selectedSession.set($event)"
+    />
 
     <form [formGroup]="form">
       <div class="table-wrapper">

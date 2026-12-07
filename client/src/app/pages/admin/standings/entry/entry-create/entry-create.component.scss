@@ -5,42 +5,6 @@
   animation: fadeIn 0.2s ease-out;
 }
 
-.session-bar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 1.5rem;
-
-  .session-label {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    font-weight: 500;
-  }
-
-  .session-chips {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-
-    button {
-      border-radius: 20px;
-      background: var(--secondary-bg);
-      color: var(--text-main);
-
-      &.active-session {
-        background: var(--accent-color);
-        color: white;
-      }
-    }
-  }
-}
-
-.series-select {
-  display: none;
-  width: 180px;
-}
-
 .table-wrapper {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -114,15 +78,6 @@
   .create-container {
     padding: 1rem;
   }
-  .session-bar {
-    display: none;
-  }
-  .series-select {
-    display: flex;
-    margin-bottom: 1.5rem;
-    width: 100%;
-  }
-
   .actions {
     flex-direction: column;
     button {

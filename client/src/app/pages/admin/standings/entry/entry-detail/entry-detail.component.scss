@@ -9,36 +9,9 @@ app-empty-state {
   gap: 16px;
 }
 
-.session-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 1.5rem;
-
-  .session-chips {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-
-    button {
-      border-radius: 20px;
-      background: var(--secondary-bg);
-      color: var(--text-main);
-
-      &.active-session {
-        background: var(--accent-color);
-        color: white;
-      }
-    }
-  }
-}
-
-.session-select {
-  display: none;
-  width: 100%;
-  margin-bottom: 1.5rem;
+app-session-picker {
+  --session-bar-gap: 12px;
+  --session-bar-justify: space-between;
 }
 
 .table-actions {
@@ -96,13 +69,6 @@ app-empty-state {
   .detail-container {
     padding: 1rem;
   }
-  .session-bar {
-    display: none;
-  }
-  .session-select {
-    display: block;
-  }
-
   .table-actions {
     justify-content: stretch;
     button {

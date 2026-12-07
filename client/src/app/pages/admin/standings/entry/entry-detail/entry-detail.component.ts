@@ -1,12 +1,6 @@
 import { Component, inject, computed, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import {
-  FormBuilder,
-  FormGroup,
-  FormsModule,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import {
@@ -21,7 +15,7 @@ import {
   MatRowDef,
   MatTable,
 } from '@angular/material/table';
-import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatFormField } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { LoadingStateComponent } from '../../../../../components/ui/loading-state/loading-state.component';
@@ -42,10 +36,18 @@ import { GrandsPrixService } from '../../../../../services/api/grands-prix.servi
 import { PageHeaderComponent } from '../../../../../components/ui/page-header/page-header.component';
 import { EmptyStateComponent } from '../../../../../components/ui/empty-state/empty-state.component';
 import { filterSupportedSeries } from '../../../../../shared/supported-series';
+import {
+  linkRaceTimeToStatus,
+  resultColumns,
+  resultRowControls,
+  STATUS_OPTIONS,
+} from '../result-row-form';
+import { SessionPickerComponent } from '../components/session-picker/session-picker.component';
 
 @Component({
   selector: 'app-entry-detail',
   imports: [
+    SessionPickerComponent,
     EmptyStateComponent,
     PageHeaderComponent,
     MatIconButton,
@@ -68,8 +70,6 @@ import { filterSupportedSeries } from '../../../../../shared/supported-series';
     MatTooltip,
     MatHeaderRowDef,
     MatRowDef,
-    MatLabel,
-    FormsModule,
     MatCheckbox,
   ],
   templateUrl: './entry-detail.component.html',
@@ -100,38 +100,11 @@ export class EntryDetailComponent implements OnInit {
 
   editForms = signal<FormGroup[]>([]);
 
-  statusOptions = ['Finished', 'DNF', 'DNS', 'DSQ', 'DNQ'];
-  editColumns = computed(() => {
-    const ctx = this.context();
-    const session = this.selectedSession();
-
-    const isF1Qualy = ctx?.pointSystem === 'F1' && session?.includes('Időmérő');
-    if (isF1Qualy) {
-      return [
-        'driver',
-        'constructor',
-        'position',
-        'q1',
-        'q2',
-        'q3',
-        'lapsCompleted',
-        'status',
-        'pole',
-        'actions',
-      ];
-    }
-    return [
-      'driver',
-      'constructor',
-      'position',
-      'raceTime',
-      'lapsCompleted',
-      'status',
-      'pole',
-      'fastestLap',
-      'actions',
-    ];
-  });
+  // A copy: under the unit-test build the shared array assigned as is reads back as undefined.
+  statusOptions = [...STATUS_OPTIONS];
+  editColumns = computed(() =>
+    resultColumns(this.context(), this.selectedSession(), ['driver', 'constructor', 'position']),
+  );
 
   ngOnInit() {
     this.gpId.set(this.route.snapshot.paramMap.get('gpId') ?? '');
@@ -203,40 +176,14 @@ export class EntryDetailComponent implements OnInit {
       const isFinished = r.status === 'Finished';
       const group = this.fb.group({
         resultId: [r.resultId],
-        finishPosition: [
-          r.finishPosition,
-          [Validators.required, Validators.min(1), Validators.max(99)],
-        ],
         raceTime: [{ value: r.raceTime ?? '-', disabled: !isFinished }, Validators.required],
-        lapsCompleted: [r.lapsCompleted, [Validators.required, Validators.min(0)]],
-        status: [r.status, Validators.required],
-        isPole: [r.isPole],
-        isFastestLap: [r.isFastestLap],
-        q1: [r.q1],
-        q2: [r.q2],
-        q3: [r.q3],
+        ...resultRowControls(r),
       });
-
-      group.get('status')!.valueChanges.subscribe((status) => {
-        if (typeof status === 'string') {
-          this.onStatusChange(group, status);
-        }
-      });
+      linkRaceTimeToStatus(group);
 
       return group;
     });
     this.editForms.set(forms);
-  }
-
-  onStatusChange(group: FormGroup, status: string) {
-    const raceTimeCtrl = group.get('raceTime')!;
-    if (status !== 'Finished') {
-      raceTimeCtrl.setValue('-');
-      raceTimeCtrl.disable();
-    } else {
-      raceTimeCtrl.setValue('');
-      raceTimeCtrl.enable();
-    }
   }
 
   saveRow(index: number) {
