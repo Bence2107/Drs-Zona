@@ -1,0 +1,48 @@
+:host {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.upload-placeholder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 100%;
+  height: 200px;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  background: #fafafa;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: #3f51b5;
+    background: #f0f2ff;
+  }
+
+  &.has-image {
+    border-style: solid;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .change-overlay {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    text-align: center;
+  }
+}

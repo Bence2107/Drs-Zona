@@ -11,9 +11,7 @@ import { MatError, MatFormField, MatHint, MatInput, MatLabel } from '@angular/ma
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { MatIcon } from '@angular/material/icon';
 import { MatButton } from '@angular/material/button';
-import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AngularEditorConfig, AngularEditorModule } from '@kolkov/angular-editor';
 import { v4 as uuidv4 } from 'uuid';
 import { ArticleImageService } from '../../../../services/api/article-image.service';
 import { ConfirmDialogComponent } from '../../../../components/dialogs/confirmdialog/confirm-dialog.component';
@@ -30,6 +28,9 @@ import { MatOption, MatSelect } from '@angular/material/select';
 import { NotificationService } from '../../../../services/notification.service';
 import { FormErrorService } from '../../../../services/form-error.service';
 import { HttpValidationError } from '../../../../services/error-interceptor.service';
+import { ImageUploadSlotComponent } from '../../../../components/ui/image-upload-slot/image-upload-slot.component';
+import { RichTextFieldComponent } from '../../../../components/ui/rich-text-field/rich-text-field.component';
+import { FieldErrorsComponent } from '../../../../components/ui/field-errors/field-errors.component';
 
 interface ArticleForm {
   title: FormControl<string>;
@@ -60,8 +61,9 @@ interface ArticleForm {
     MatSlideToggle,
     MatIcon,
     MatButton,
-    MatProgressSpinner,
-    AngularEditorModule,
+    ImageUploadSlotComponent,
+    RichTextFieldComponent,
+    FieldErrorsComponent,
     MatHint,
     MatSelect,
     MatOption,
@@ -74,29 +76,6 @@ export class ArticleManageComponent implements OnInit, OnDestroy {
   articleToEdit?: ArticleDetailDto | null = null;
   articleForm!: FormGroup<ArticleForm>;
   draftId = uuidv4();
-  editorConfig: AngularEditorConfig = {
-    editable: true,
-    spellcheck: true,
-    height: 'auto',
-    minHeight: '200px',
-    maxHeight: 'auto',
-    width: 'auto',
-    minWidth: '0',
-    translate: 'yes',
-    enableToolbar: true,
-    showToolbar: true,
-    placeholder: 'Írd be a szöveget ide...',
-    defaultParagraphSeparator: 'p',
-    defaultFontName: ' Roboto, Helvetica Neue, sans-serif;',
-    defaultFontSize: '',
-    fonts: [
-      { class: 'arial', name: 'Arial' },
-      { class: 'times-new-roman', name: 'Times New Roman' },
-      { class: 'calibri', name: 'Calibri' },
-    ],
-    toolbarHiddenButtons: [['insertImage', 'insertVideo']],
-  };
-
   imagePreviews: Record<string, string> = {};
   isLoading = false;
   private isSubmitted = false;
@@ -323,18 +302,7 @@ export class ArticleManageComponent implements OnInit, OnDestroy {
     });
   }
 
-  onEditorBlur(controlPath: string) {
-    const control = this.articleForm.get(controlPath);
-    if (control) {
-      control.markAsTouched();
-      control.updateValueAndValidity();
-    }
-  }
-
-  onFileSelected(event: any, slot: string) {
-    const file: File = event.target.files[0];
-    if (!file) return;
-
+  onFileSelected(file: File, slot: string) {
     this.isUploading[slot] = true;
 
     this.imageService.uploadDraftImage(this.draftId, slot, file).subscribe({
