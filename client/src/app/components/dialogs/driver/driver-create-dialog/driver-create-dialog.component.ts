@@ -43,7 +43,6 @@ import { HttpValidationError } from '../../../../services/error-interceptor.serv
     MatIcon,
   ],
   templateUrl: './driver-create-dialog.component.html',
-  styleUrl: './driver-create-dialog.component.scss',
 })
 export class DriverCreateDialogComponent implements OnInit {
   isSubmitting = false;

@@ -1,11 +1,7 @@
 .dialog-form {
-  display: flex;
-  flex-direction: column;
   gap: 4px;
-  padding-top: 8px;
 
   mat-form-field {
-    width: 100%;
     padding-bottom: 26px;
   }
 }

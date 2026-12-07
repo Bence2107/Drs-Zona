@@ -32,7 +32,6 @@ import { ContractCreateDto } from '../../../../api/models/contract-create-dto';
     MatIcon,
   ],
   templateUrl: './contract-create-dialog.component.html',
-  styleUrl: './contract-create-dialog.component.scss',
 })
 export class ContractCreateDialogComponent implements OnInit {
   drivers = signal<DriverListDto[]>([]);

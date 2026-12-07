@@ -42,7 +42,6 @@ import { BrandsService } from '../../../../services/api/brands.service';
     MatIcon,
   ],
   templateUrl: './constructor-edit-dialog.component.html',
-  styleUrl: './constructor-edit-dialog.component.scss',
 })
 export class ConstructorEditDialogComponent implements OnInit {
   data = inject(MAT_DIALOG_DATA) as { constructor: ConstructorDetailDto };

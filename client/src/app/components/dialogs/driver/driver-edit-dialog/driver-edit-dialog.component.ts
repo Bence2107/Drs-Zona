@@ -45,7 +45,6 @@ import { HttpValidationError } from '../../../../services/error-interceptor.serv
     MatIcon,
   ],
   templateUrl: './driver-edit-dialog.component.html',
-  styleUrl: './driver-edit-dialog.component.scss',
 })
 export class DriverEditDialogComponent implements OnInit {
   data = inject(MAT_DIALOG_DATA) as { driver: DriverDetailDto };

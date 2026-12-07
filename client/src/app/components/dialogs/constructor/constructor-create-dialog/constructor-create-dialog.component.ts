@@ -32,7 +32,6 @@ import { BrandsService } from '../../../../services/api/brands.service';
     MatIconModule,
   ],
   templateUrl: './constructor-create-dialog.component.html',
-  styleUrl: './constructor-create-dialog.component.scss',
 })
 export class ConstructorCreateDialogComponent implements OnInit {
   brands = signal<BrandListDto[]>([]);
