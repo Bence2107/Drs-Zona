@@ -19,4 +19,11 @@ describe('PollsListComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('shows the shared empty state when there are no polls', async () => {
+    await fixture.whenStable();
+    const empty = (fixture.nativeElement as HTMLElement).querySelector('app-empty-state');
+
+    expect(empty?.textContent).toContain('Jelenleg nem található szavazás.');
+  });
 });

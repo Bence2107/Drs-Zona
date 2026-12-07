@@ -10,11 +10,12 @@ import { MatDialog } from '@angular/material/dialog';
 import { AuthService } from '../../../services/api/auth.service';
 import { UserProfileResponse } from '../../../api/models/user-profile-response';
 import { PollAddDialogComponent } from '../../dialogs/poll/poll-add-dialog/poll-add-dialog.component';
+import { EmptyStateComponent } from '../../ui/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-poll-list',
   standalone: true,
-  imports: [CommonModule, PollItemComponent, MatButtonModule, MatIconModule],
+  imports: [CommonModule, PollItemComponent, MatButtonModule, MatIconModule, EmptyStateComponent],
   templateUrl: './polls-list.component.html',
   styleUrl: './polls-list.component.scss',
 })
