@@ -1,4 +1,4 @@
-import { Component, inject, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatButton, MatIconButton } from '@angular/material/button';
 
@@ -8,7 +8,6 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { AuthService } from '../../../services/api/auth.service';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDivider } from '@angular/material/list';
-import { NotificationService } from '../../../services/notification.service';
 import { ConnectionService } from '../../../services/api/connection-service.service';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
@@ -39,8 +38,6 @@ export class HeaderComponent implements OnInit {
   isAuthLoading = true;
   isServerAlive = false;
   isAvatarLoading = true;
-
-  private readonly notification = inject(NotificationService);
 
   constructor(
     private breakpointObserver: BreakpointObserver,
@@ -119,7 +116,6 @@ export class HeaderComponent implements OnInit {
   }
 
   logout() {
-    this.notification.show('Kijelentkezve');
     return this.authService.logout();
   }
 

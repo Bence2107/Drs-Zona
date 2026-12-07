@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { AuthResponse } from '../../api/models/auth-response';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -22,6 +22,7 @@ import { RegisterRequest } from '../../api/models/register-request';
 import { UserProfileResponse } from '../../api/models/user-profile-response';
 import { ChangePasswordRequest } from '../../api/models/change-password-request';
 import { UpdateUserRequest } from '../../api/models/update-user-request';
+import { NotificationService } from '../notification.service';
 
 @Injectable({
   providedIn: 'root',
@@ -32,11 +33,10 @@ export class AuthService {
   currentUser = signal<AuthResponse | null>(this.loadFromStorage());
   currentProfile = signal<UserProfileResponse | null>(null);
 
-  constructor(
-    private http: HttpClient,
-    private router: Router,
-    private apiConfig: ApiConfiguration,
-  ) {}
+  private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
+  private readonly apiConfig = inject(ApiConfiguration);
+  private readonly notification = inject(NotificationService);
 
   register(request: RegisterRequest): Observable<AuthResponse> {
     return apiAuthRegisterPost$Json(this.http, this.apiConfig.rootUrl, { body: request }).pipe(
@@ -61,6 +61,7 @@ export class AuthService {
   }
 
   logout(): void {
+    this.notification.show('Kijelentkezve');
     apiAuthLogoutPost(this.http, this.apiConfig.rootUrl).subscribe({
       complete: () => {
         this.clearSession();
