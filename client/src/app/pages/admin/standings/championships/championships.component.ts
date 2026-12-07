@@ -15,19 +15,23 @@ import {
   MatCardSubtitle,
   MatCardTitle,
 } from '@angular/material/card';
-import { MatButton, MatFabButton, MatIconButton } from '@angular/material/button';
+import { MatButton, MatFabButton } from '@angular/material/button';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDivider } from '@angular/material/list';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { MatTooltip } from '@angular/material/tooltip';
 import { MatFormField, MatLabel } from '@angular/material/input';
 import { MatOption } from '@angular/material/core';
 import { MatSelect } from '@angular/material/select';
 import { ChampionshipService } from '../../../../services/api/championship.service';
+import { PageHeaderComponent } from '../../../../components/ui/page-header/page-header.component';
+import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-championships',
   imports: [
+    EmptyStateComponent,
+    PageHeaderComponent,
     MatButtonToggleGroup,
     FormsModule,
     MatButtonToggle,
@@ -47,7 +51,6 @@ import { ChampionshipService } from '../../../../services/api/championship.servi
     MatCardActions,
     MatFabButton,
     MatTooltip,
-    MatIconButton,
     MatFormField,
     MatLabel,
     MatOption,
@@ -65,7 +68,6 @@ export class ChampionshipsComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private router: Router,
     private championshipService: ChampionshipService,
     private standingsService: StandingsService,
   ) {}
@@ -130,9 +132,5 @@ export class ChampionshipsComponent implements OnInit {
     ref.afterClosed().subscribe((result) => {
       if (result) this.loadChampionships();
     });
-  }
-
-  protected goBack() {
-    this.router.navigate(['results']);
   }
 }

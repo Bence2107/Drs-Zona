@@ -1,10 +1,5 @@
 <div class="participations-container">
-  <div class="page-header">
-    <button mat-icon-button (click)="goBack()" matTooltip="Vissza">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <h2 class="page-title">Résztvevők szerkesztése</h2>
-  </div>
+  <app-page-header title="Résztvevők szerkesztése" backLink="/results" />
 
   <div class="series-section">
     <mat-button-toggle-group
@@ -111,10 +106,7 @@
   }
 
   @if (!isLoading() && !participations()) {
-    <div class="empty-state">
-      <mat-icon>group</mat-icon>
-      <p>Nincs megjelenítható adat.</p>
-    </div>
+    <app-empty-state icon="group" text="Nincs megjelenítható adat." />
   }
 </div>
 

@@ -1,15 +1,9 @@
 <div class="create-container">
-  <div class="page-header">
-    <button mat-icon-button (click)="goBack()" matTooltip="Vissza">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <div class="header-text">
-      <h2 class="page-title">Új session felvitele</h2>
-      @if (context()) {
-        <span class="page-subtitle">{{ context()!.pointSystem }}</span>
-      }
-    </div>
-  </div>
+  <app-page-header
+    title="Új session felvitele"
+    [subtitle]="context()?.pointSystem"
+    [backLink]="['/admin/results/entry', gpId()]"
+  />
 
   @if (isLoadingContext()) {
     <app-loading-state label="Adatok betöltése..."></app-loading-state>

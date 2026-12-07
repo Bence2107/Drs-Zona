@@ -8,12 +8,15 @@ import { MatCard, MatCardHeader, MatCardTitle } from '@angular/material/card';
 import { MatFabButton, MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
 import { ConstructorCreateDialogComponent } from '../../../../components/dialogs/constructor/constructor-create-dialog/constructor-create-dialog.component';
-import { Router } from '@angular/router';
 import { ConstructorEditDialogComponent } from '../../../../components/dialogs/constructor/constructor-edit-dialog/constructor-edit-dialog.component';
+import { PageHeaderComponent } from '../../../../components/ui/page-header/page-header.component';
+import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-constructors',
   imports: [
+    EmptyStateComponent,
+    PageHeaderComponent,
     LoadingStateComponent,
     MatIcon,
     MatCard,
@@ -33,7 +36,6 @@ export class ConstructorsComponent implements OnInit {
   constructor(
     private dialog: MatDialog,
     private constructorService: ConstructorsService,
-    private router: Router,
   ) {}
 
   ngOnInit() {
@@ -68,9 +70,5 @@ export class ConstructorsComponent implements OnInit {
         if (result) this.loadConstructors();
       });
     });
-  }
-
-  protected goBack() {
-    this.router.navigate(['results']);
   }
 }

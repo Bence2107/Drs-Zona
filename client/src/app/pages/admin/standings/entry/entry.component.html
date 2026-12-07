@@ -1,10 +1,5 @@
 <div class="entry-container">
-  <div class="page-header">
-    <button mat-icon-button (click)="goBack()" matTooltip="Vissza">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <h2 class="page-title">Eredmények</h2>
-  </div>
+  <app-page-header title="Eredmények" backLink="/results" />
 
   <div class="series-section">
     <mat-button-toggle-group
@@ -44,10 +39,7 @@
   }
 
   @if (!isLoading() && grandsPrix().length === 0) {
-    <div class="empty-state">
-      <mat-icon>flag</mat-icon>
-      <p>Nincs nagydíj a kiválasztott szezónban.</p>
-    </div>
+    <app-empty-state icon="flag" text="Nincs nagydíj a kiválasztott szezónban." />
   }
 
   @if (grandsPrix().length > 0) {

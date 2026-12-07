@@ -15,11 +15,14 @@ import { MatFabButton, MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
 import { DriverCreateDialogComponent } from '../../../../components/dialogs/driver/driver-create-dialog/driver-create-dialog.component';
 import { DriverEditDialogComponent } from '../../../../components/dialogs/driver/driver-edit-dialog/driver-edit-dialog.component';
-import { Router } from '@angular/router';
+import { PageHeaderComponent } from '../../../../components/ui/page-header/page-header.component';
+import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-drivers',
   imports: [
+    EmptyStateComponent,
+    PageHeaderComponent,
     LoadingStateComponent,
     MatIcon,
     MatCard,
@@ -40,7 +43,6 @@ export class DriversComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private router: Router,
     private driverService: DriverService,
   ) {}
 
@@ -76,9 +78,5 @@ export class DriversComponent implements OnInit {
         if (result) this.loadDrivers();
       });
     });
-  }
-
-  protected goBack() {
-    this.router.navigate(['results']);
   }
 }

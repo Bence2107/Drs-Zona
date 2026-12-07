@@ -1,14 +1,14 @@
 <div class="detail-container">
-  <div class="page-header">
-    <button mat-icon-button (click)="goBack()" matTooltip="Vissza">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <h2 class="page-title">Eredmény szerkesztése</h2>
-
-    <button mat-icon-button (click)="openEditGrandPrixDialog()" matTooltip="Nagydíj szerkesztése">
+  <app-page-header title="Eredmény szerkesztése" backLink="/admin/results/entry">
+    <button
+      actions
+      mat-icon-button
+      (click)="openEditGrandPrixDialog()"
+      matTooltip="Nagydíj szerkesztése"
+    >
       <mat-icon>edit</mat-icon>
     </button>
-  </div>
+  </app-page-header>
 
   @if (isLoading() && sessions().length === 0) {
     <app-loading-state label="Eredmények betöltése..."></app-loading-state>
@@ -43,13 +43,11 @@
       </mat-form-field>
 
       @if (sessions().length === 0) {
-        <div class="empty-state">
-          <mat-icon>inbox</mat-icon>
-          <p>Nincs még bevitt eredmény ehhez a nagydíjhoz.</p>
+        <app-empty-state icon="inbox" text="Nincs még bevitt eredmény ehhez a nagydíjhoz.">
           <button mat-flat-button (click)="goToCreate()">
             <mat-icon>add</mat-icon> Eredmény felvitele
           </button>
-        </div>
+        </app-empty-state>
       }
 
       @if (sessionData() && (sessionData()!.results?.length ?? 0) > 0) {

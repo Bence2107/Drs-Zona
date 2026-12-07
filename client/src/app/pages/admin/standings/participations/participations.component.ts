@@ -16,12 +16,16 @@ import { MatDivider } from '@angular/material/list';
 import { MatFabButton, MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
 import { ParticipationListDto } from '../../../../api/models/participation-list-dto';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ChampionshipService } from '../../../../services/api/championship.service';
+import { PageHeaderComponent } from '../../../../components/ui/page-header/page-header.component';
+import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-participations',
   imports: [
+    EmptyStateComponent,
+    PageHeaderComponent,
     MatButtonToggleGroup,
     FormsModule,
     MatButtonToggle,
@@ -55,7 +59,6 @@ export class ParticipationsComponent implements OnInit {
   constructor(
     public dialog: MatDialog,
     private route: ActivatedRoute,
-    private router: Router,
     private championshipService: ChampionshipService,
     private standingsService: StandingsService,
   ) {}
@@ -217,9 +220,5 @@ export class ParticipationsComponent implements OnInit {
     ref.afterClosed().subscribe((result) => {
       if (result) this.loadParticipations(lookup);
     });
-  }
-
-  protected goBack() {
-    this.router.navigate(['results']);
   }
 }

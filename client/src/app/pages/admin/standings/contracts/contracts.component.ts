@@ -22,11 +22,14 @@ import { ContractCreateDialogComponent } from '../../../../components/dialogs/co
 import { ContractEditDialogComponent } from '../../../../components/dialogs/contract/contract-edit-dialog/contract-edit-dialog.component';
 import { ConfirmDialogComponent } from '../../../../components/dialogs/confirmdialog/confirm-dialog.component';
 import { ContractsService } from '../../../../services/api/contracts.service';
-import { Router } from '@angular/router';
+import { PageHeaderComponent } from '../../../../components/ui/page-header/page-header.component';
+import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-contracts',
   imports: [
+    EmptyStateComponent,
+    PageHeaderComponent,
     LoadingStateComponent,
     MatIcon,
     MatCard,
@@ -55,7 +58,6 @@ export class ContractsComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private router: Router,
     private contractsService: ContractsService,
   ) {}
 
@@ -107,9 +109,5 @@ export class ContractsComponent implements OnInit {
         next: () => this.loadContracts(),
       });
     });
-  }
-
-  protected goBack() {
-    this.router.navigate(['results']);
   }
 }

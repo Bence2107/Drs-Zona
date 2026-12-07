@@ -5,18 +5,8 @@
   animation: fadeIn 0.2s ease-out;
 }
 
-.page-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 2rem;
-
-  .page-title {
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--text-main);
-    margin: 0;
-  }
+app-empty-state {
+  gap: 16px;
 }
 
 .session-bar {
@@ -99,23 +89,6 @@
 
   ::ng-deep .mat-mdc-form-field-subscript-wrapper {
     display: none;
-  }
-}
-
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 4rem 0;
-  gap: 16px;
-  color: var(--text-secondary);
-
-  > mat-icon {
-    font-size: 48px;
-    width: 48px;
-    height: 48px;
-    opacity: 0.4;
   }
 }
 

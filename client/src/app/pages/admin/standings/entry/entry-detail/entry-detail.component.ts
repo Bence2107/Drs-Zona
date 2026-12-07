@@ -39,10 +39,14 @@ import { SeriesLookupDto } from '../../../../../api/models/series-lookup-dto';
 import { GrandPixManageDialogComponent } from '../../../../../components/dialogs/grand-prix/grand-prix-creation-dialog/grand-prix-manage-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { GrandsPrixService } from '../../../../../services/api/grands-prix.service';
+import { PageHeaderComponent } from '../../../../../components/ui/page-header/page-header.component';
+import { EmptyStateComponent } from '../../../../../components/ui/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-entry-detail',
   imports: [
+    EmptyStateComponent,
+    PageHeaderComponent,
     MatIconButton,
     MatIcon,
     LoadingStateComponent,
@@ -336,10 +340,6 @@ export class EntryDetailComponent implements OnInit {
 
   goToCreate() {
     this.router.navigate(['/admin/results/entry', this.gpId(), 'create']);
-  }
-
-  goBack() {
-    this.router.navigate(['/admin/results/entry']);
   }
 
   // Loads the sessions afterwards, so they are fetched only once per (re)load

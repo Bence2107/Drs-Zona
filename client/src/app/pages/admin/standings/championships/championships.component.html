@@ -1,10 +1,5 @@
 <div class="championship-container">
-  <div class="page-header">
-    <button mat-icon-button (click)="goBack()" matTooltip="Vissza">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <h2 class="page-title">Bajnokságok</h2>
-  </div>
+  <app-page-header title="Bajnokságok" backLink="/results" />
 
   <div class="series-section">
     <mat-button-toggle-group
@@ -33,10 +28,7 @@
   }
 
   @if (!isLoading() && championships().length === 0) {
-    <div class="empty-state">
-      <mat-icon>emoji_events</mat-icon>
-      <p>Nincs bajnokság a kiválasztott szűrőre.</p>
-    </div>
+    <app-empty-state icon="emoji_events" text="Nincs bajnokság a kiválasztott szűrőre." />
   }
 
   @if (championships().length > 0) {

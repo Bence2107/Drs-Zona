@@ -5,33 +5,6 @@
   animation: fadeIn 0.2s ease-out;
 }
 
-.page-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 2rem;
-
-  .header-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .page-title {
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--text-main);
-    margin: 0;
-  }
-
-  .page-subtitle {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-}
-
 .series-section {
   display: flex;
   justify-content: center;
@@ -188,22 +161,6 @@
       width: 100%;
       justify-content: center;
     }
-  }
-}
-
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 4rem 0;
-  color: var(--text-secondary);
-
-  mat-icon {
-    font-size: 48px;
-    width: 48px;
-    height: 48px;
-    opacity: 0.4;
   }
 }
 

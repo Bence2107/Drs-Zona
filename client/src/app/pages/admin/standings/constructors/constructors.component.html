@@ -1,20 +1,12 @@
 <div class="manage-container">
-  <div class="page-header">
-    <button mat-icon-button (click)="goBack()" matTooltip="Vissza">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <h2 class="page-title">Csapatok szerkesztése</h2>
-  </div>
+  <app-page-header title="Csapatok szerkesztése" backLink="/results" />
 
   @if (isLoading() && constructors().length === 0) {
     <app-loading-state label="Konstruktőrök betöltése..."></app-loading-state>
   }
 
   @if (!isLoading() && constructors().length === 0) {
-    <div class="empty-state">
-      <mat-icon>no_crash</mat-icon>
-      <p>Nincs konstruktőr az adatbázisban.</p>
-    </div>
+    <app-empty-state icon="no_crash" text="Nincs konstruktőr az adatbázisban." />
   }
 
   @if (constructors().length > 0) {

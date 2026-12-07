@@ -13,8 +13,8 @@ import {
   MatCardSubtitle,
   MatCardTitle,
 } from '@angular/material/card';
-import { MatButton, MatFabButton, MatIconButton } from '@angular/material/button';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { MatButton, MatFabButton } from '@angular/material/button';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { SeriesLookupDto } from '../../../../api/models/series-lookup-dto';
 import { CountryFlagPipe } from '../../../../pipes/country-flag.pipe';
@@ -25,10 +25,14 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { GrandPixManageDialogComponent } from '../../../../components/dialogs/grand-prix/grand-prix-creation-dialog/grand-prix-manage-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { ChampionshipService } from '../../../../services/api/championship.service';
+import { PageHeaderComponent } from '../../../../components/ui/page-header/page-header.component';
+import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-entry',
   imports: [
+    EmptyStateComponent,
+    PageHeaderComponent,
     MatButtonToggleGroup,
     FormsModule,
     MatButtonToggle,
@@ -50,7 +54,6 @@ import { ChampionshipService } from '../../../../services/api/championship.servi
     CountryFlagPipe,
     MatFabButton,
     MatTooltip,
-    MatIconButton,
   ],
   templateUrl: './entry.component.html',
   styleUrl: './entry.component.scss',
@@ -69,7 +72,6 @@ export class EntryComponent implements OnInit {
   constructor(
     private dialog: MatDialog,
     private route: ActivatedRoute,
-    private router: Router,
     private championshipService: ChampionshipService,
     private standingsService: StandingsService,
   ) {}
@@ -205,9 +207,5 @@ export class EntryComponent implements OnInit {
     ref.afterClosed().subscribe((result) => {
       if (result) this.loadGrandsPrix(this.selectedChampionship()!);
     });
-  }
-
-  protected goBack() {
-    this.router.navigate(['/results']);
   }
 }

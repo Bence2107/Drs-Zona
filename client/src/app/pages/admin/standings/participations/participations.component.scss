@@ -8,19 +8,10 @@
   animation: fadeIn 0.2s ease-out;
 }
 
-.page-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 1.5rem;
+// The container centres its children, so the header has to stretch to stay left-aligned.
+app-page-header {
   width: 100%;
-
-  .page-title {
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--text-main);
-    margin: 0;
-  }
+  margin-bottom: 1.5rem;
 }
 
 .series-section {
@@ -162,23 +153,6 @@
   color: var(--text-secondary);
   font-style: italic;
   font-size: 13px;
-}
-
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 4rem 0;
-  gap: 12px;
-  color: var(--text-secondary);
-
-  mat-icon {
-    font-size: 48px;
-    width: 48px;
-    height: 48px;
-    opacity: 0.4;
-  }
 }
 
 .fab-add {

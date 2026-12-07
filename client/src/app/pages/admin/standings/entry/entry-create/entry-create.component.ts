@@ -37,10 +37,12 @@ import { DriverLookUpDto } from '../../../../../api/models/driver-look-up-dto';
 import { ConstructorLookUpDto } from '../../../../../api/models/constructor-look-up-dto';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { ChampionshipService } from '../../../../../services/api/championship.service';
+import { PageHeaderComponent } from '../../../../../components/ui/page-header/page-header.component';
 
 @Component({
   selector: 'app-entry-create',
   imports: [
+    PageHeaderComponent,
     MatIconButton,
     MatIcon,
     MatProgressSpinner,

@@ -18,10 +18,7 @@
   } @else {
     <div class="loading-host">
       @if (reviews.length === 0) {
-        <div class="empty-state">
-          <mat-icon>search_off</mat-icon>
-          <p>Nincs találat a kiválasztott kategóriára.</p>
-        </div>
+        <app-empty-state icon="search_off" text="Nincs találat a kiválasztott kategóriára." />
       } @else {
         <div class="reviews-container">
           @for (new_item of reviews; track new_item) {

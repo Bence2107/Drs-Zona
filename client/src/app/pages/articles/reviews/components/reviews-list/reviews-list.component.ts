@@ -18,10 +18,12 @@ import { FormsModule } from '@angular/forms';
 import { SeriesListDto } from '../../../../../api/models/series-list-dto';
 import { SeriesService } from '../../../../../services/api/series.service';
 import { ImagePreloadService } from '../../../../../services/image-preload.service';
+import { EmptyStateComponent } from '../../../../../components/ui/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-reviews-list',
   imports: [
+    EmptyStateComponent,
     DatePipe,
     ErrorDisplayComponent,
     MatCard,
