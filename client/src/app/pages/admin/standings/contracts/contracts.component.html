@@ -1,14 +1,12 @@
-<div class="manage-container">
-  <app-page-header title="Szerződések szerkesztése" backLink="/results" />
-
-  @if (isLoading() && contracts().length === 0) {
-    <app-loading-state label="Szerződések betöltése..."></app-loading-state>
-  }
-
-  @if (!isLoading() && contracts().length === 0) {
-    <app-empty-state icon="description_off" text="Nincs szerződés az adatbázisban." />
-  }
-
+<app-admin-page
+  class="manage-container"
+  title="Szerződések szerkesztése"
+  [loading]="isLoading()"
+  [empty]="contracts().length === 0"
+  loadingLabel="Szerződések betöltése..."
+  emptyIcon="description_off"
+  emptyText="Nincs szerződés az adatbázisban."
+>
   @if (contracts().length > 0) {
     <mat-card class="table-card loading-host">
       <table mat-table [dataSource]="contracts()" class="contracts-table">
@@ -53,14 +51,6 @@
       }
     </mat-card>
   }
-</div>
+</app-admin-page>
 
-<button
-  mat-fab
-  color="primary"
-  class="fab-add"
-  (click)="openCreateDialog()"
-  matTooltip="Új szerződés"
->
-  <mat-icon>add</mat-icon>
-</button>
+<app-admin-fab tooltip="Új szerződés" (pressed)="openCreateDialog()" />

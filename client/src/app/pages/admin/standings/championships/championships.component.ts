@@ -3,8 +3,6 @@ import { ChampionshipCreateDialogComponent } from '../../../../components/dialog
 import { Component, OnInit, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { StandingsService } from '../../../../services/api/standings.service';
-import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
-import { FormsModule } from '@angular/forms';
 import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
 import { MatIcon } from '@angular/material/icon';
 import {
@@ -15,26 +13,22 @@ import {
   MatCardSubtitle,
   MatCardTitle,
 } from '@angular/material/card';
-import { MatButton, MatFabButton } from '@angular/material/button';
+import { MatButton } from '@angular/material/button';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDivider } from '@angular/material/list';
 import { RouterLink } from '@angular/router';
-import { MatTooltip } from '@angular/material/tooltip';
-import { MatFormField, MatLabel } from '@angular/material/input';
-import { MatOption } from '@angular/material/core';
-import { MatSelect } from '@angular/material/select';
 import { ChampionshipService } from '../../../../services/api/championship.service';
-import { PageHeaderComponent } from '../../../../components/ui/page-header/page-header.component';
-import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty-state.component';
+import { filterSupportedSeries } from '../../../../shared/supported-series';
+import { AdminPageComponent } from '../../../../components/common/admin-page/admin-page.component';
+import { AdminFabComponent } from '../../../../components/common/admin-fab/admin-fab.component';
+import { SeriesFilterComponent } from '../../../../components/common/series-filter/series-filter.component';
 
 @Component({
   selector: 'app-championships',
   imports: [
-    EmptyStateComponent,
-    PageHeaderComponent,
-    MatButtonToggleGroup,
-    FormsModule,
-    MatButtonToggle,
+    AdminPageComponent,
+    AdminFabComponent,
+    SeriesFilterComponent,
     LoadingStateComponent,
     MatIcon,
     MatCard,
@@ -49,12 +43,6 @@ import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty
     MatDivider,
     RouterLink,
     MatCardActions,
-    MatFabButton,
-    MatTooltip,
-    MatFormField,
-    MatLabel,
-    MatOption,
-    MatSelect,
   ],
   templateUrl: './championships.component.html',
   styleUrl: './championships.component.scss',
@@ -75,10 +63,7 @@ export class ChampionshipsComponent implements OnInit {
   ngOnInit() {
     this.standingsService.getAllSeries().subscribe({
       next: (res) => {
-        const filtered = res.filter((s) => {
-          const name = s.name?.toLowerCase() ?? '';
-          return !name.includes('wec') && !name.includes('nascar');
-        });
+        const filtered = filterSupportedSeries(res);
         this.seriesList.set(filtered);
         if (filtered.length > 0) {
           this.onSeriesChange(filtered[0].id!);

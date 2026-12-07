@@ -5,17 +5,6 @@
   animation: fadeIn 0.2s ease-out;
 }
 
-.series-section {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 1.5rem;
-}
-
-.series-select {
-  display: none;
-  width: 180px;
-}
-
 .championship-list {
   display: flex;
   flex-direction: column;
@@ -174,24 +163,15 @@
   }
 }
 
-.fab-add {
-  position: fixed;
+// This page has always kept its add button closer to the corner.
+app-admin-fab {
   bottom: 24px;
   right: 24px;
-  z-index: 100;
 }
 
 @media (max-width: 600px) {
   .championship-container {
     padding: 1rem;
-  }
-  .series-section {
-    display: none;
-  }
-  .series-select {
-    display: flex;
-    margin: 0 auto 1.5rem;
-    width: 100%;
   }
   .champ-meta {
     flex-direction: column;

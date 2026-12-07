@@ -6,23 +6,7 @@
   flex-direction: column;
   align-items: center;
   animation: fadeIn 0.2s ease-out;
-}
-
-// The container centres its children, so the header has to stretch to stay left-aligned.
-app-page-header {
-  width: 100%;
-  margin-bottom: 1.5rem;
-}
-
-.series-section {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  margin-bottom: 1.5rem;
-}
-
-.series-select {
-  display: none;
+  --admin-page-header-gap: 1.5rem;
 }
 
 .season-section {
@@ -155,24 +139,7 @@ app-page-header {
   font-size: 13px;
 }
 
-.fab-add {
-  position: fixed;
-  bottom: 48px;
-  right: 48px;
-  z-index: 100;
-}
-
 @media (max-width: 600px) {
-  .series-section {
-    display: none;
-  }
-
-  .series-select {
-    display: flex;
-    width: 100%;
-    margin-bottom: 1.5rem;
-  }
-
   .season-section .season-field {
     width: 100%;
   }

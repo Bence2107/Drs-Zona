@@ -41,6 +41,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { GrandsPrixService } from '../../../../../services/api/grands-prix.service';
 import { PageHeaderComponent } from '../../../../../components/ui/page-header/page-header.component';
 import { EmptyStateComponent } from '../../../../../components/ui/empty-state/empty-state.component';
+import { filterSupportedSeries } from '../../../../../shared/supported-series';
 
 @Component({
   selector: 'app-entry-detail',
@@ -141,10 +142,7 @@ export class EntryDetailComponent implements OnInit {
   private loadSeriesList() {
     this.standingsService.getAllSeries().subscribe({
       next: (data) => {
-        const filtered = data.filter((s) => {
-          const name = s.name?.toLowerCase() ?? '';
-          return !name.includes('wec') && !name.includes('nascar');
-        });
+        const filtered = filterSupportedSeries(data);
         this.seriesList.set(filtered);
       },
     });

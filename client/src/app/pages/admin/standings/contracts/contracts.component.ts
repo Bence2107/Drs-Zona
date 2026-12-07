@@ -16,20 +16,20 @@ import {
   MatRowDef,
   MatTable,
 } from '@angular/material/table';
-import { MatFabButton, MatIconButton } from '@angular/material/button';
+import { MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
 import { ContractCreateDialogComponent } from '../../../../components/dialogs/contract/contract-create-dialog/contract-create-dialog.component';
 import { ContractEditDialogComponent } from '../../../../components/dialogs/contract/contract-edit-dialog/contract-edit-dialog.component';
 import { ConfirmDialogComponent } from '../../../../components/dialogs/confirmdialog/confirm-dialog.component';
 import { ContractsService } from '../../../../services/api/contracts.service';
-import { PageHeaderComponent } from '../../../../components/ui/page-header/page-header.component';
-import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty-state.component';
+import { AdminPageComponent } from '../../../../components/common/admin-page/admin-page.component';
+import { AdminFabComponent } from '../../../../components/common/admin-fab/admin-fab.component';
 
 @Component({
   selector: 'app-contracts',
   imports: [
-    EmptyStateComponent,
-    PageHeaderComponent,
+    AdminPageComponent,
+    AdminFabComponent,
     LoadingStateComponent,
     MatIcon,
     MatCard,
@@ -43,7 +43,6 @@ import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty
     MatTooltip,
     MatHeaderRow,
     MatRow,
-    MatFabButton,
     MatRowDef,
     MatHeaderRowDef,
   ],

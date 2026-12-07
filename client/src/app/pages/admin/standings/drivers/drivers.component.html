@@ -1,14 +1,12 @@
-<div class="manage-container">
-  <app-page-header title="Pilóták szerkesztése" backLink="/results" />
-
-  @if (isLoading() && drivers().length === 0) {
-    <app-loading-state label="Pilóták betöltése..."></app-loading-state>
-  }
-
-  @if (!isLoading() && drivers().length === 0) {
-    <app-empty-state icon="person_off" text="Nincs versenyző az adatbázisban." />
-  }
-
+<app-admin-page
+  class="manage-container"
+  title="Pilóták szerkesztése"
+  [loading]="isLoading()"
+  [empty]="drivers().length === 0"
+  loadingLabel="Pilóták betöltése..."
+  emptyIcon="person_off"
+  emptyText="Nincs versenyző az adatbázisban."
+>
   @if (drivers().length > 0) {
     <div class="driver-grid loading-host">
       @for (driver of drivers(); track driver.id) {
@@ -42,14 +40,6 @@
       }
     </div>
   }
-</div>
+</app-admin-page>
 
-<button
-  mat-fab
-  color="primary"
-  class="fab-add"
-  (click)="openCreateDialog()"
-  matTooltip="Új versenyző"
->
-  <mat-icon>person_add</mat-icon>
-</button>
+<app-admin-fab tooltip="Új versenyző" icon="person_add" (pressed)="openCreateDialog()" />

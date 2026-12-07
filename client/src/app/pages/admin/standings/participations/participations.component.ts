@@ -5,7 +5,6 @@ import { SeriesLookupDto } from '../../../../api/models/series-lookup-dto';
 import { YearLookupDto } from '../../../../api/models/year-lookup-dto';
 import { ConfirmDialogComponent } from '../../../../components/dialogs/confirmdialog/confirm-dialog.component';
 import { ParticipationAddDialogComponent } from '../../../../components/dialogs/participations/participation-add-dialog/participation-add-dialog.component';
-import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatLabel } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
@@ -18,17 +17,16 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { ParticipationListDto } from '../../../../api/models/participation-list-dto';
 import { ActivatedRoute } from '@angular/router';
 import { ChampionshipService } from '../../../../services/api/championship.service';
-import { PageHeaderComponent } from '../../../../components/ui/page-header/page-header.component';
-import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty-state.component';
+import { filterSupportedSeries } from '../../../../shared/supported-series';
+import { AdminPageComponent } from '../../../../components/common/admin-page/admin-page.component';
+import { SeriesFilterComponent } from '../../../../components/common/series-filter/series-filter.component';
 
 @Component({
   selector: 'app-participations',
   imports: [
-    EmptyStateComponent,
-    PageHeaderComponent,
-    MatButtonToggleGroup,
+    AdminPageComponent,
+    SeriesFilterComponent,
     FormsModule,
-    MatButtonToggle,
     MatFormField,
     MatLabel,
     MatSelect,
@@ -68,10 +66,7 @@ export class ParticipationsComponent implements OnInit {
 
     this.standingsService.getAllSeries().subscribe({
       next: (res) => {
-        const filtered = res.filter((s) => {
-          const name = s.name?.toLowerCase() ?? '';
-          return !name.includes('wec') && !name.includes('nascar');
-        });
+        const filtered = filterSupportedSeries(res);
         this.seriesList.set(filtered);
         if (filtered.length === 0) {
           this.isLoading.set(false);

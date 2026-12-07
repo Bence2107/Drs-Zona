@@ -11,18 +11,18 @@ import {
   MatCardSubtitle,
   MatCardTitle,
 } from '@angular/material/card';
-import { MatFabButton, MatIconButton } from '@angular/material/button';
+import { MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
 import { DriverCreateDialogComponent } from '../../../../components/dialogs/driver/driver-create-dialog/driver-create-dialog.component';
 import { DriverEditDialogComponent } from '../../../../components/dialogs/driver/driver-edit-dialog/driver-edit-dialog.component';
-import { PageHeaderComponent } from '../../../../components/ui/page-header/page-header.component';
-import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty-state.component';
+import { AdminPageComponent } from '../../../../components/common/admin-page/admin-page.component';
+import { AdminFabComponent } from '../../../../components/common/admin-fab/admin-fab.component';
 
 @Component({
   selector: 'app-drivers',
   imports: [
-    EmptyStateComponent,
-    PageHeaderComponent,
+    AdminPageComponent,
+    AdminFabComponent,
     LoadingStateComponent,
     MatIcon,
     MatCard,
@@ -31,7 +31,6 @@ import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty
     MatCardSubtitle,
     MatIconButton,
     MatTooltip,
-    MatFabButton,
     MatCardContent,
   ],
   templateUrl: './drivers.component.html',

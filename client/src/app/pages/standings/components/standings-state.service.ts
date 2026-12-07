@@ -15,6 +15,7 @@ import { DriverSeasonResultDto } from '../../../api/models/driver-season-result-
 import { ConstructorSeasonResultDto } from '../../../api/models/constructor-season-result-dto';
 import { SeriesLookupDto } from '../../../api/models/series-lookup-dto';
 import { map } from 'rxjs/operators';
+import { filterSupportedSeries } from '../../../shared/supported-series';
 
 export type ViewMode = 'results' | 'drivers' | 'constructors';
 export const ALL_GP_ID = 'all-season-overview';
@@ -120,10 +121,7 @@ export class StandingsStateService implements OnInit {
   loadAllSeries() {
     this.standingsService.getAllSeries().subscribe({
       next: (res) => {
-        const filtered = res.filter((s) => {
-          const name = s.name?.toLowerCase() ?? '';
-          return !name.includes('wec') && !name.includes('nascar');
-        });
+        const filtered = filterSupportedSeries(res);
         this.seriesList.set(filtered);
         if (filtered.length > 0) this.onSeriesChange(filtered[0].id!);
         else this.isLoading.set(false);

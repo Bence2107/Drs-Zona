@@ -1,5 +1,4 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatLabel } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
@@ -13,7 +12,7 @@ import {
   MatCardSubtitle,
   MatCardTitle,
 } from '@angular/material/card';
-import { MatButton, MatFabButton } from '@angular/material/button';
+import { MatButton } from '@angular/material/button';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { SeriesLookupDto } from '../../../../api/models/series-lookup-dto';
@@ -21,21 +20,21 @@ import { CountryFlagPipe } from '../../../../pipes/country-flag.pipe';
 import { StandingsService } from '../../../../services/api/standings.service';
 import { YearLookupDto } from '../../../../api/models/year-lookup-dto';
 import { GrandPrixLookupDto } from '../../../../api/models/grand-prix-lookup-dto';
-import { MatTooltip } from '@angular/material/tooltip';
 import { GrandPixManageDialogComponent } from '../../../../components/dialogs/grand-prix/grand-prix-creation-dialog/grand-prix-manage-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { ChampionshipService } from '../../../../services/api/championship.service';
-import { PageHeaderComponent } from '../../../../components/ui/page-header/page-header.component';
-import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty-state.component';
+import { filterSupportedSeries } from '../../../../shared/supported-series';
+import { AdminPageComponent } from '../../../../components/common/admin-page/admin-page.component';
+import { AdminFabComponent } from '../../../../components/common/admin-fab/admin-fab.component';
+import { SeriesFilterComponent } from '../../../../components/common/series-filter/series-filter.component';
 
 @Component({
   selector: 'app-entry',
   imports: [
-    EmptyStateComponent,
-    PageHeaderComponent,
-    MatButtonToggleGroup,
+    AdminPageComponent,
+    AdminFabComponent,
+    SeriesFilterComponent,
     FormsModule,
-    MatButtonToggle,
     MatFormField,
     MatLabel,
     MatSelect,
@@ -52,8 +51,6 @@ import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty
     RouterLink,
     DatePipe,
     CountryFlagPipe,
-    MatFabButton,
-    MatTooltip,
   ],
   templateUrl: './entry.component.html',
   styleUrl: './entry.component.scss',
@@ -82,10 +79,7 @@ export class EntryComponent implements OnInit {
 
     this.standingsService.getAllSeries().subscribe({
       next: (res) => {
-        const filtered = res.filter((s) => {
-          const name = s.name?.toLowerCase() ?? '';
-          return !name.includes('wec') && !name.includes('nascar');
-        });
+        const filtered = filterSupportedSeries(res);
         this.seriesList.set(filtered);
         if (filtered.length === 0) {
           this.isLoading.set(false);

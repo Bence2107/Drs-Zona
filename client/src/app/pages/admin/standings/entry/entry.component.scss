@@ -5,23 +5,12 @@
   animation: fadeIn 0.2s ease-out;
 }
 
-.series-section {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 1.5rem;
-}
-
-.series-select {
-  display: none;
-}
-
 .season-section {
   display: flex;
   justify-content: center;
   margin: 2rem auto;
 
-  .season-field,
-  .series-select {
+  .season-field {
     width: 180px;
   }
 }
@@ -164,24 +153,15 @@
   }
 }
 
-.fab-add {
-  position: fixed;
-  bottom: 48px;
-  right: 48px;
-  z-index: 100;
-}
-
 @media (max-width: 600px) {
   .entry-container {
     padding: 1rem;
   }
 
-  .series-section,
   .season-section {
     justify-content: center;
   }
 
-  .series-select,
   .season-field {
     display: flex;
     width: 100%;

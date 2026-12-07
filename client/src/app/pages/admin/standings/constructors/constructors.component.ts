@@ -5,18 +5,18 @@ import { ConstructorListDto } from '../../../../api/models/constructor-list-dto'
 import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
 import { MatIcon } from '@angular/material/icon';
 import { MatCard, MatCardHeader, MatCardTitle } from '@angular/material/card';
-import { MatFabButton, MatIconButton } from '@angular/material/button';
+import { MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
 import { ConstructorCreateDialogComponent } from '../../../../components/dialogs/constructor/constructor-create-dialog/constructor-create-dialog.component';
 import { ConstructorEditDialogComponent } from '../../../../components/dialogs/constructor/constructor-edit-dialog/constructor-edit-dialog.component';
-import { PageHeaderComponent } from '../../../../components/ui/page-header/page-header.component';
-import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty-state.component';
+import { AdminPageComponent } from '../../../../components/common/admin-page/admin-page.component';
+import { AdminFabComponent } from '../../../../components/common/admin-fab/admin-fab.component';
 
 @Component({
   selector: 'app-constructors',
   imports: [
-    EmptyStateComponent,
-    PageHeaderComponent,
+    AdminPageComponent,
+    AdminFabComponent,
     LoadingStateComponent,
     MatIcon,
     MatCard,
@@ -24,7 +24,6 @@ import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty
     MatCardTitle,
     MatIconButton,
     MatTooltip,
-    MatFabButton,
   ],
   templateUrl: './constructors.component.html',
   styleUrl: './constructors.component.scss',

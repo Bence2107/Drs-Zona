@@ -1,0 +1,13 @@
+<app-page-header [title]="title()" [backLink]="backLink()" />
+
+<ng-content select="[filters]" />
+
+@if (empty()) {
+  @if (loading()) {
+    <app-loading-state [label]="loadingLabel()"></app-loading-state>
+  } @else {
+    <app-empty-state [icon]="emptyIcon()" [text]="emptyText()" />
+  }
+}
+
+<ng-content />

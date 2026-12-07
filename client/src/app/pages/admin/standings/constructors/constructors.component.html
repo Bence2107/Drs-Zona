@@ -1,14 +1,12 @@
-<div class="manage-container">
-  <app-page-header title="Csapatok szerkesztése" backLink="/results" />
-
-  @if (isLoading() && constructors().length === 0) {
-    <app-loading-state label="Konstruktőrök betöltése..."></app-loading-state>
-  }
-
-  @if (!isLoading() && constructors().length === 0) {
-    <app-empty-state icon="no_crash" text="Nincs konstruktőr az adatbázisban." />
-  }
-
+<app-admin-page
+  class="manage-container"
+  title="Csapatok szerkesztése"
+  [loading]="isLoading()"
+  [empty]="constructors().length === 0"
+  loadingLabel="Konstruktőrök betöltése..."
+  emptyIcon="no_crash"
+  emptyText="Nincs konstruktőr az adatbázisban."
+>
   @if (constructors().length > 0) {
     <div class="constructor-grid loading-host">
       @for (constructor of constructors(); track constructor.id) {
@@ -33,14 +31,6 @@
       }
     </div>
   }
-</div>
+</app-admin-page>
 
-<button
-  mat-fab
-  color="primary"
-  class="fab-add"
-  (click)="openCreateDialog()"
-  matTooltip="Új konstruktőr"
->
-  <mat-icon>add</mat-icon>
-</button>
+<app-admin-fab tooltip="Új konstruktőr" (pressed)="openCreateDialog()" />
