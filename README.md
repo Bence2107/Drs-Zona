@@ -40,7 +40,7 @@ Drs-Zona/
 │   ├── scripts/               Dev server, .env loading, API client generation
 │   └── src/app/
 │       ├── api/               Generated API client (do not edit)
-│       ├── components/        Shared UI: header, dialogs, lists
+│       ├── components/        Shared UI: ui/ building blocks, common/ (header, lists), dialogs/
 │       ├── directives/        Form directives
 │       ├── guards/            Route guards by role
 │       ├── interceptors/      Adds the JWT to requests

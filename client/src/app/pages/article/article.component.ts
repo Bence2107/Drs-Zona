@@ -8,7 +8,7 @@ import { ErrorDisplayComponent } from '../../components/ui/error-display/error-d
 import { ArticleDetailDto } from '../../api/models/article-detail-dto';
 import { ArticleService } from '../../services/api/article.service';
 import { MatDivider } from '@angular/material/list';
-import { CommentListComponent } from '../../components/lists/comment-list/comment-list.component';
+import { CommentListComponent } from '../../components/common/comment-list/comment-list.component';
 import { AuthService } from '../../services/api/auth.service';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';

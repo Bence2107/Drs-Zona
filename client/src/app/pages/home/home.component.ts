@@ -6,8 +6,8 @@ import {
   MatCardImage,
   MatCardTitle,
 } from '@angular/material/card';
-import { RecentNewsComponent } from '../../components/lists/recent-news-list/recent-news.component';
-import { PollListComponent } from '../../components/lists/polls-list/polls-list.component';
+import { RecentNewsComponent } from '../../components/common/recent-news-list/recent-news.component';
+import { PollListComponent } from '../../components/common/polls-list/polls-list.component';
 import { ArticleService } from '../../services/api/article.service';
 import { PollService } from '../../services/api/poll.service';
 import { forkJoin } from 'rxjs';

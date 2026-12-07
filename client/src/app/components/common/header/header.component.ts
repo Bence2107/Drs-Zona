@@ -5,12 +5,12 @@ import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatTooltip } from '@angular/material/tooltip';
-import { AuthService } from '../../services/api/auth.service';
+import { AuthService } from '../../../services/api/auth.service';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDivider } from '@angular/material/list';
-import { CustomSnackbarComponent } from '../ui/custom-snackbar/custom-snackbar.component';
+import { CustomSnackbarComponent } from '../../ui/custom-snackbar/custom-snackbar.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ConnectionService } from '../../services/api/connection-service.service';
+import { ConnectionService } from '../../../services/api/connection-service.service';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
