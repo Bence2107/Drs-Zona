@@ -3,11 +3,16 @@
 ## Workflow
 
 1. Every change belongs to a ticket with an ID like `DRS-42`. Report bugs and request features with the [issue templates](https://github.com/Bence2107/Drs-Zona/issues/new/choose).
-2. Create a branch from `master`, named as described below.
+2. Create a branch from `develop`, named as described below.
 3. Commit your changes. The pre-commit hook formats and lints the staged client files.
-4. Open a pull request against `master` and fill in the template.
+4. Open a pull request against `develop` and fill in the template.
 5. Both workflows must pass: **CI** (format, lint, tests, build) and **PR policy** (branch name and PR title).
-6. Pull requests are merged with a merge commit, not squashed, so every commit ends up in `master`. Keep commits focused and their messages meaningful.
+6. Pull requests are merged with a merge commit, not squashed, so every commit ends up in `develop` and later in `master`. Keep commits focused and their messages meaningful.
+7. After the merge, CI runs on `develop` and, once it passes, the staging environment deploys the new version, including any new migrations. Check your change there.
+
+## Releases
+
+`master` is only updated from `develop`, through a release pull request from `develop` to `master`. It is the one pull request whose branch name does not follow the format below; its title does, for example `chore(release): Release polls and results fixes (DRS-30)`. Merge it with a merge commit, like every other pull request.
 
 ## Branch names
 

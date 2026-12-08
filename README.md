@@ -58,6 +58,7 @@ Drs-Zona/
 │   ├── Services/              Business logic, image handling, auth
 │   └── Tests/                 Unit, integration and controller tests
 ├── docker-compose.yml         Local PostgreSQL for development
+├── Dockerfile                 Image for the staging environment, not used for local development
 └── .env.example               Template for all configuration
 ```
 
@@ -92,13 +93,13 @@ See the [server README](server/README.md) and the [client README](client/README.
 
 ## Continuous integration
 
-Every pull request and every push to `master` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) in three stages; each stage starts only when the previous one passes:
+Every pull request and every push to `develop` or `master` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) in three stages; each stage starts only when the previous one passes:
 
 1. **Check:** formatting (Prettier, `dotnet format`) and linting (ESLint)
 2. **Test:** client (Vitest) and server (xUnit) tests
 3. **Build:** API publish and client production build
 
-A separate **PR policy** workflow checks the branch name and the pull request title. See [CONTRIBUTING.md](CONTRIBUTING.md) for the conventions.
+A separate **PR policy** workflow checks the branch name and the pull request title. See [CONTRIBUTING.md](CONTRIBUTING.md) for the conventions and the `develop` → `master` release flow.
 
 ## Vision
 

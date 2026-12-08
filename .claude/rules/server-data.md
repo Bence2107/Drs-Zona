@@ -29,4 +29,5 @@ paths:
 - Prefer additive changes: new nullable columns or columns with defaults. Dropping or narrowing a column needs the user's explicit approval.
 - Migrations create schema only; do not add seed data to them.
 - Only run `dotnet ef database update` against the local Docker database.
+- The staging database gets migrations only from the migration bundle in the `Dockerfile`, which Railway runs before each deploy of `develop`. A merged migration is applied there automatically, so it must be safe on existing data.
 - Mention every new migration in the PR's **Upgrade notes**.

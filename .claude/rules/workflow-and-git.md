@@ -6,7 +6,8 @@ From `CONTRIBUTING.md`, enforced by `.github/workflows/pr-policy.yml`:
 
 - Branch: `<type>/drs-<number>-<short-name>`, types `feature fix refactor perf test docs style build ci chore`. Example: `fix/drs-57-login-redirect`.
 - PR title and commit messages: `<type>(<scope>): <Subject> (DRS-<number>)`, types `feat fix refactor perf test docs style build ci chore revert`. Example: `feat(polls): Show live results (DRS-42)`.
-- PRs are merged with a merge commit, so every commit lands in `master` as written. Keep each one focused and its message meaningful.
+- Branch from `develop` and open PRs against `develop`. A merge into `develop` deploys to the staging environment once CI passes. `master` changes only through a release PR from `develop`, the one PR exempt from the branch-name rule.
+- PRs are merged with a merge commit, so every commit lands in `develop` and `master` as written. Keep each one focused and its message meaningful.
 - Fill in the PR template, including **Upgrade notes** (new env variables, migrations, tools).
 - Do not bypass the pre-commit hook with `--no-verify` to get a commit through.
 
