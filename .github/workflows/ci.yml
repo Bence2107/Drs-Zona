@@ -3,7 +3,8 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [master]
+    # Railway deploys develop to staging only after these checks pass on the pushed commit
+    branches: [master, develop]
   workflow_dispatch:
 
 # A newer push to the same branch makes the running checks outdated
