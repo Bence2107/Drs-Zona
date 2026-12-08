@@ -21,7 +21,17 @@ jobs:
         env:
           # Passed via env, never interpolated into the script, so a crafted name cannot inject commands
           BRANCH: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
         run: |
+          # A release PR brings develop into master and has no ticket branch of its own.
+          # The repository check stops a fork's branch that is merely named develop from skipping the rule.
+          if [[ "$BRANCH" == "develop" && "$BASE" == "master" && "$HEAD_REPO" == "$REPO" ]]; then
+            echo "Release PR from develop to master, branch name OK"
+            exit 0
+          fi
+
           pattern='^(feature|fix|chore|docs|style|refactor|perf|test|build|ci)/drs-[0-9]+-[a-z0-9]+(-[a-z0-9]+)*$'
           if [[ "$BRANCH" =~ $pattern ]]; then
             echo "Branch name OK: $BRANCH"

@@ -1,0 +1,21 @@
+# Secrets must never end up in an image; staging gets its settings from Railway
+.env
+.env.*
+**/.env
+
+.git
+.github
+.claude
+.idea
+.vscode
+
+**/bin/
+**/obj/
+**/publish/
+**/uploads/
+**/TestResults/
+**/node_modules/
+**/dist/
+**/.angular/
+client/coverage/
+client/reports/

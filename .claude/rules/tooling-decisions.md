@@ -10,7 +10,8 @@ These were deliberate choices. Do not switch them back or add an alternative nex
 | **simple-git-hooks + lint-staged** pre-commit hook | Installed by `pnpm install`; fixes and lints staged client files. |
 | **`dotnet format`** for the server | CI runs `dotnet format server/Drs-Zona.sln --verify-no-changes`. |
 | **One `.env` in the repo root** for API, `dotnet ef`, tests and client dev scripts | New settings are environment variables documented in `.env.example`. No `appsettings.*.json` secrets, no `environment.ts` files. |
-| **Docker Compose only for the local database** | `docker-compose.yml` is for development; the API is not containerised. |
+| **Docker Compose only for the local database** | `docker-compose.yml` is for development. The root `Dockerfile` (DRS-28) builds the image for the Railway staging environment only; production is not containerised. |
+| **Railway settings in its dashboard** (DRS-28) | Railway's file-based config (`railway.json`) is deprecated and its replacement needs extra tooling, so the staging service is configured in the dashboard. Do not add Railway config files without a ticket. |
 | **Optional ports** (`FRONTEND_PORT`, `API_PORT`, `API_HTTPS_PORT`) and **uploads folder** (`UPLOADS_PATH`) | Unset means the old behaviour. Dev-only variables are ignored outside Development. |
 | **SkiaSharp** for image processing (replaced ImageSharp, DRS-25) | Do not reintroduce ImageSharp. |
 | **CI in three stages**: check → test → build | All must be green before merge. |
