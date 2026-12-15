@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 :host {
   display: block;
 }
@@ -41,7 +43,7 @@
   margin-bottom: 1.5rem;
 }
 
-@media (max-width: 600px) {
+@include bp.down(sm) {
   .session-bar {
     display: none;
   }

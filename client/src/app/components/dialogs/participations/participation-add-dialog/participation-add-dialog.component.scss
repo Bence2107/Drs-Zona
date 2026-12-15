@@ -3,15 +3,15 @@
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--font-size-body-sm);
   color: var(--text-main);
   margin: 8px 0 4px;
 
   mat-icon {
     color: var(--accent-color);
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
+    font-size: 1.125rem;
+    width: 1.125rem;
+    height: 1.125rem;
   }
 }
 
@@ -36,5 +36,5 @@
 .add-row-btn {
   align-self: flex-start;
   margin-top: 4px;
-  font-size: 13px;
+  font-size: var(--font-size-caption);
 }

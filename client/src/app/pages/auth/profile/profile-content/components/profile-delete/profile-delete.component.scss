@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 .profile-delete-container {
   display: flex;
   justify-content: center;
@@ -25,7 +27,7 @@
 }
 
 .delete-icon-jumbo {
-  font-size: 48px;
+  font-size: 3rem;
   width: 60px;
   height: 60px;
   margin-bottom: 25px;
@@ -33,14 +35,14 @@
   transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
   &.activated {
-    font-size: 42px;
+    font-size: 2.625rem;
     color: var(--accent-color) !important;
     animation: shakeAndPop 0.4s ease-in-out;
   }
 }
 
 .danger-title-jumbo {
-  font-size: 38px;
+  font-size: var(--font-size-display);
   font-weight: 900;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -58,7 +60,7 @@
 .warning-text-jumbo {
   max-width: 700px;
   margin: 0 auto 30px;
-  font-size: 18px;
+  font-size: var(--font-size-title);
   line-height: 1.6;
 }
 
@@ -90,9 +92,9 @@
   }
 }
 
-@media (max-width: 768px) {
+@include bp.down(md) {
   .danger-title-jumbo {
-    font-size: 28px;
+    font-size: var(--font-size-headline);
   }
 
   .warning-text-jumbo {

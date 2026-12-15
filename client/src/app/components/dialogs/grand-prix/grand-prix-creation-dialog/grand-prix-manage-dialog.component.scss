@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 .dialog-form {
   gap: 4px;
 }
@@ -11,7 +13,7 @@
     padding-bottom: 30px;
   }
 
-  @media (max-width: 480px) {
+  @include bp.down(xs) {
     flex-direction: column;
   }
 }

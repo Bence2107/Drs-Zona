@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 .circuit-card {
   background: var(--secondary-bg);
   border-radius: 12px;
@@ -56,7 +58,7 @@
   height: 200px;
   object-fit: contain;
 
-  @media (max-width: 600px) {
+  @include bp.down(sm) {
     width: 100px;
     height: 65px;
   }

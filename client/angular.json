@@ -43,6 +43,9 @@
               "src/styles.scss",
               "node_modules/@kolkov/angular-editor/themes/default.scss"
             ],
+            "stylePreprocessorOptions": {
+              "includePaths": ["src/styles"]
+            },
             "scripts": []
           },
           "configurations": {

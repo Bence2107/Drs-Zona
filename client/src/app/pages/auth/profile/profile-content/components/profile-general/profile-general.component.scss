@@ -1,5 +1,7 @@
+@use 'breakpoints' as bp;
+
 .profile-card {
-  max-width: 1400px;
+  max-width: 87.5rem;
   margin: 2rem auto;
   padding: 16px;
   border-radius: 12px;
@@ -42,7 +44,6 @@
 .field-value {
   flex: 1;
   color: var(--text-main);
-  font-family: 'Kanit', cursive;
   word-break: break-all;
 }
 
@@ -56,7 +57,7 @@ mat-icon[matListItemIcon] {
   background: rgba(var(--primary-rgb), 0.1);
 }
 
-@media (max-width: 600px) {
+@include bp.down(sm) {
   .profile-card {
     margin: 0.5rem;
     padding: 8px;

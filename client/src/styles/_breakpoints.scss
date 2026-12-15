@@ -1,0 +1,38 @@
+@use 'sass:map';
+
+// px on purpose: rem in a media query ignores the fluid root size, so px keeps the layout switches
+// at the same window widths whatever the root size is.
+$breakpoints: (
+  xs: 480px,
+  sm: 600px,
+  md: 768px,
+  lg: 990px,
+  xl: 1280px,
+);
+
+@function _width($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Unknown breakpoint `#{$name}`. Use one of #{map.keys($breakpoints)}.';
+  }
+  @return map.get($breakpoints, $name);
+}
+
+// Up to and including the breakpoint.
+@mixin down($name) {
+  @media (max-width: #{_width($name)}) {
+    @content;
+  }
+}
+
+// Wider than the breakpoint, so `up` and `down` of the same name never overlap.
+@mixin up($name) {
+  @media (min-width: #{_width($name) + 1px}) {
+    @content;
+  }
+}
+
+@mixin between($from, $to) {
+  @media (min-width: #{_width($from) + 1px}) and (max-width: #{_width($to)}) {
+    @content;
+  }
+}

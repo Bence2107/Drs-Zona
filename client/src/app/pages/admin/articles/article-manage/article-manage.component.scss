@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 main {
   background-color: var(--secondary-bg);
   min-height: 80vh;
@@ -5,10 +7,9 @@ main {
 }
 
 .container {
-  max-width: 860px;
+  max-width: 53.75rem;
   margin: 0 auto;
   width: 95%;
-  font-family: 'Kanit', cursive;
   color: var(--text-main);
   animation: fadeIn 0.2s ease-out;
 }
@@ -17,6 +18,7 @@ main {
   padding: 20px 0 10px;
 
   h1 {
+    font-family: 'Kanit', sans-serif;
     font-weight: 800;
     text-transform: uppercase;
     margin-bottom: 6px;
@@ -65,7 +67,7 @@ main {
     flex: 1;
   }
 
-  @media (max-width: 600px) {
+  @include bp.down(sm) {
     flex-direction: column;
     gap: 0;
 
@@ -99,9 +101,9 @@ main {
     color: var(--mat-primary, #e10600);
 
     mat-icon {
-      font-size: 18px;
-      width: 18px;
-      height: 18px;
+      font-size: 1.125rem;
+      width: 1.125rem;
+      height: 1.125rem;
     }
   }
 }

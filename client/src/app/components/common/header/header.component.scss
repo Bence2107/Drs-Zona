@@ -1,5 +1,5 @@
 @use '@angular/material' as mat;
-@import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@use 'breakpoints' as bp;
 
 * {
   box-sizing: border-box;
@@ -10,9 +10,9 @@
 li,
 a,
 button {
-  font-family: 'Kanit', cursive;
+  font-family: 'Kanit', sans-serif;
   font-weight: 500;
-  font-size: 24px;
+  font-size: var(--font-size-headline);
   color: rgb(0, 0, 0);
   text-decoration: none;
 }
@@ -138,7 +138,7 @@ header {
   color: var(--text-main);
 }
 
-@media (min-width: 991px) and (max-width: 1280px) {
+@include bp.between(lg, xl) {
   .logo {
     display: flex;
     width: 20%;
@@ -162,7 +162,7 @@ header {
   }
 }
 
-@media (max-width: 990px) {
+@include bp.down(lg) {
   header {
     padding: 20px 40px;
   }
@@ -183,7 +183,7 @@ header {
   }
 }
 
-@media (max-width: 480px) {
+@include bp.down(xs) {
   .dark-light-switch-button {
     width: 8%;
     height: 8%;
