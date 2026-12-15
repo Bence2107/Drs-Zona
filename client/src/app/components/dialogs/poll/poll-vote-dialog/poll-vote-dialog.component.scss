@@ -27,7 +27,7 @@
 
 .poll-option-row {
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 16px;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -93,13 +93,13 @@
 
 .progress-container {
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   background-color: var(--color-surface);
 
   .progress-fill {
     height: 100%;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     background-color: var(--color-accent);
     transition: width 0.8s ease-out;
   }

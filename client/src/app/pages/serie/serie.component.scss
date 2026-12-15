@@ -41,7 +41,7 @@ app-feed-overview {
   margin-bottom: 30px;
   padding: 20px;
   border: none;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--color-surface);
 }
@@ -49,7 +49,7 @@ app-feed-overview {
 .inner-card {
   padding: 20px;
   border: none;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--color-bg);
 
@@ -72,7 +72,7 @@ app-feed-overview {
     height: auto;
     max-height: 450px;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     margin-bottom: 15px;
   }
 }

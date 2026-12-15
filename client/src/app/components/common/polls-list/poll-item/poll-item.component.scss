@@ -18,7 +18,7 @@
   position: relative;
   background: var(--color-surface);
   color: var(--color-text);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   border: 1px solid color-mix(in srgb, var(--color-accent) 5%, transparent);
   overflow: hidden;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -63,7 +63,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .poll-title {

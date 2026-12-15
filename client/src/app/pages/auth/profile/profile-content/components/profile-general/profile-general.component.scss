@@ -4,7 +4,7 @@
   max-width: 87.5rem;
   margin: 2rem auto;
   padding: 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background-color: var(--color-surface);
   color: var(--color-text);
   animation: fadeIn 0.2s ease-in-out;

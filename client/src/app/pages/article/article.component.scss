@@ -20,10 +20,10 @@ main {
 }
 
 .article-card {
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--color-bg);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
   border: none;
   margin-bottom: 30px;
 }
@@ -39,7 +39,7 @@ main {
   .primary-img {
     width: 80%;
     margin: 20px auto;
-    border-radius: 20px;
+    border-radius: var(--radius-lg);
     max-height: 500px;
     object-fit: cover;
     display: block;
@@ -109,9 +109,9 @@ main {
   justify-content: center;
 
   img {
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     max-width: 80%;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-md);
   }
 }
 

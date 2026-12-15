@@ -6,7 +6,7 @@
   justify-content: center;
   margin: 30px auto;
   padding: 20px;
-  border-radius: 28px;
+  border-radius: var(--radius-lg);
   background-color: var(--color-surface);
 }
 
@@ -16,10 +16,10 @@
   max-width: 71.875rem;
   min-height: 700px;
   padding: 0 !important;
-  border-radius: 28px !important;
+  border-radius: var(--radius-lg) !important;
   overflow: hidden;
   background-color: var(--color-bg);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1) !important;
+  box-shadow: var(--shadow-md) !important;
 }
 
 .auth-split-container {
@@ -90,7 +90,7 @@
   gap: 15px;
   margin: 20px auto;
   padding: 25px;
-  border-radius: 7px;
+  border-radius: var(--radius-md);
   background-color: var(--color-surface);
 
   mat-form-field {

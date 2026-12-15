@@ -16,7 +16,7 @@
   display: flex;
   gap: 12px;
   padding: 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background-color: var(--color-bg);
 
   &.is-reply-node {
@@ -90,7 +90,7 @@
     align-items: center;
     height: 32px;
     padding: 0 2px;
-    border-radius: 20px;
+    border-radius: var(--radius-full);
     background-color: var(--color-surface);
 
     .vote-btn {
@@ -131,7 +131,7 @@
     align-items: center;
     gap: 4px;
     padding: 6px 8px;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     color: var(--color-text-muted);
     font-size: var(--font-size-body-sm);
     font-weight: 700;
@@ -207,7 +207,7 @@
   box-sizing: border-box;
   padding: 10px 16px;
   border: 1px solid var(--color-border);
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   background-color: var(--color-surface);
   color: var(--color-text);
   font-family: inherit;
@@ -240,7 +240,7 @@
   width: 100%;
   padding: 12px;
   border: 1.5px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background-color: var(--color-surface);
   color: var(--color-text);
   font-family: inherit;
@@ -262,7 +262,7 @@
 .edit-btn {
   padding: 6px 16px;
   border: none;
-  border-radius: 20px;
+  border-radius: var(--radius-full);
   font-family: inherit;
   font-size: var(--font-size-body-sm);
   font-weight: 500;
@@ -309,7 +309,7 @@
   .comment-layout {
     gap: 8px;
     padding: 10px 12px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
   }
 
   .avatar-column {
@@ -429,7 +429,7 @@
   .comment-bubble {
     padding: 10px 12px;
     margin-bottom: 4px;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background-color: var(--color-surface);
   }
 
@@ -474,7 +474,7 @@
 
     .vote-group {
       padding: 0;
-      border-radius: 20px;
+      border-radius: var(--radius-full);
       font-size: var(--font-size-caption);
       background-color: var(--color-surface);
 

@@ -1,7 +1,7 @@
 .table-container {
   position: relative;
   background: transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   min-height: 200px;
   overflow-x: auto;
 

@@ -18,7 +18,7 @@
   width: 85%;
   max-width: 380px;
   padding: 15px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px dashed color-mix(in srgb, var(--color-accent) 20%, transparent);
   background: color-mix(in srgb, var(--color-text) 3%, transparent);
 

@@ -16,7 +16,7 @@
 .champ-card {
   position: relative;
   overflow: hidden;
-  border-radius: 12px !important;
+  border-radius: var(--radius-lg) !important;
   background: var(--color-surface) !important;
   border: 1px solid var(--color-border);
   transition:
@@ -25,7 +25,7 @@
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important;
+    box-shadow: var(--shadow-md) !important;
   }
 
   .card-stripe {
@@ -60,7 +60,7 @@
   .season-badge {
     min-width: 48px;
     height: 36px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--color-accent-fill);
     color: var(--color-on-accent);
     font-size: var(--font-size-caption);
@@ -91,7 +91,7 @@
   }
 
   .status-chip {
-    border-radius: 20px !important;
+    border-radius: var(--radius-full) !important;
     font-size: var(--font-size-caption);
     font-weight: 600;
     padding: 0 12px;

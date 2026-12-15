@@ -12,7 +12,7 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid transparent;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   background-color: var(--color-bg);
   cursor: pointer;
   transition: all 0.3s ease-in-out;
@@ -109,12 +109,12 @@
   :host(:not(.md)) {
     .card {
       margin: auto;
-      border-radius: 12px;
+      border-radius: var(--radius-lg);
 
       img {
         height: 200px;
         max-width: 100%;
-        border-radius: 8px;
+        border-radius: var(--radius-md);
       }
     }
 

@@ -19,7 +19,7 @@
   align-items: center;
   gap: 15px;
   padding: 12px 15px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   margin-bottom: 5px;
   transition: background 0.2s;
@@ -45,7 +45,7 @@
   display: flex;
   align-items: center;
   padding: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   margin-bottom: 5px;
   transition: background 0.2s;
@@ -152,7 +152,7 @@
   .mat-expansion-panel-header {
     height: 48px !important;
     padding: 0 15px !important;
-    border-radius: 8px !important;
+    border-radius: var(--radius-md) !important;
 
     &:hover {
       background-color: var(--color-hover) !important;
@@ -182,7 +182,7 @@
 .profile-nav-list {
   background-color: var(--color-surface) !important;
   padding: 20px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   gap: 16px;
   margin-bottom: 16px;
 

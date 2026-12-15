@@ -32,11 +32,11 @@ main {
 }
 
 .form-card {
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   border: none;
   background-color: var(--color-bg);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
 }
 
 .form-section {
@@ -115,7 +115,7 @@ main {
   margin-bottom: 20px;
   padding: 14px 16px;
   border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
   color: var(--color-accent-text);
   font-size: 0.95rem;
