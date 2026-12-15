@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 .create-container {
   padding: 2rem;
   max-width: 87.5rem;
@@ -74,7 +76,7 @@
   margin-top: 1.5rem;
 }
 
-@media (max-width: 600px) {
+@include bp.down(sm) {
   .create-container {
     padding: 1rem;
   }

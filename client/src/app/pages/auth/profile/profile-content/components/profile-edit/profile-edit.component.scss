@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 .edit-container {
   display: flex;
   justify-content: center;
@@ -69,7 +71,7 @@
   background: rgba(0, 0, 0, 0.02);
 }
 
-@media (max-width: 768px) {
+@include bp.down(md) {
   .profile-tabs-wrapper {
     padding: 0 8px;
   }
@@ -79,7 +81,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@include bp.down(sm) {
   .tab-body {
     padding: 20px;
   }

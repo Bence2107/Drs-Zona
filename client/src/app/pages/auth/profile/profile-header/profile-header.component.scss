@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 .profile-card {
   width: 100%;
   max-width: 100rem;
@@ -26,7 +28,7 @@
   align-items: center;
   padding: 0 24px 24px;
 
-  @media (min-width: 768px) {
+  @include bp.up(md) {
     flex-direction: row;
     align-items: flex-end;
     gap: 24px;
@@ -84,7 +86,7 @@
   margin-top: 16px;
   text-align: center;
 
-  @media (min-width: 768px) {
+  @include bp.up(md) {
     margin-bottom: 20px;
     text-align: left;
   }

@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 main {
   background-color: var(--secondary-bg);
   min-height: 80vh;
@@ -65,7 +67,7 @@ main {
     flex: 1;
   }
 
-  @media (max-width: 600px) {
+  @include bp.down(sm) {
     flex-direction: column;
     gap: 0;
 

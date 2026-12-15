@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 .tag-filter {
   display: flex;
   justify-content: center;
@@ -54,14 +56,14 @@ mat-paginator {
   }
 }
 
-@media (max-width: 1200px) {
+@include bp.down(xl) {
   .article-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 25px;
   }
 }
 
-@media (max-width: 768px) {
+@include bp.down(md) {
   .article-grid {
     grid-template-columns: 1fr;
     gap: 15px;

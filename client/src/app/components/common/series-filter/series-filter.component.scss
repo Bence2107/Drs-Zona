@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 :host {
   display: block;
   // Some admin pages centre their children in a flex column; the filter still spans the page.
@@ -14,7 +16,7 @@
   display: none;
 }
 
-@media (max-width: 600px) {
+@include bp.down(sm) {
   .series-section {
     display: none;
   }

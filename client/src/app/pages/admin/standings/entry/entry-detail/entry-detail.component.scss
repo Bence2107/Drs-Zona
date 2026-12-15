@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 .detail-container {
   padding: 2rem;
   max-width: 75rem;
@@ -65,7 +67,7 @@ app-session-picker {
   }
 }
 
-@media (max-width: 600px) {
+@include bp.down(sm) {
   .detail-container {
     padding: 1rem;
   }

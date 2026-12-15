@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 :host {
   display: block;
   width: 100%;
@@ -304,7 +306,7 @@
   color: var(--mat-sys-error);
 }
 
-@media (max-width: 600px) {
+@include bp.down(sm) {
   .comment-layout {
     gap: 8px;
     padding: 10px 12px;
@@ -379,7 +381,7 @@
   }
 }
 
-@media (max-width: 478px) {
+@include bp.down(xs) {
   .desktop-only {
     display: none !important;
   }

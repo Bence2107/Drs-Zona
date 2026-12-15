@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 .profile-delete-container {
   display: flex;
   justify-content: center;
@@ -90,7 +92,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@include bp.down(md) {
   .danger-title-jumbo {
     font-size: var(--font-size-headline);
   }

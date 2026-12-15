@@ -1,5 +1,6 @@
 @use '@angular/material' as mat;
 @use './theme-colors' as brand;
+@use 'breakpoints' as bp;
 
 html {
   // % and rem here resolve against the browser's font setting, so a user's larger default stays
@@ -314,7 +315,7 @@ app-root {
   grid-template-columns: 1fr 1fr;
   gap: var(--space-3);
 
-  @media (max-width: 480px) {
+  @include bp.down(xs) {
     grid-template-columns: 1fr;
   }
 }

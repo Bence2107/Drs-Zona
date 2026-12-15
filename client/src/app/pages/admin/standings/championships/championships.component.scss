@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 .championship-container {
   padding: 2rem;
   max-width: 56.25rem;
@@ -169,7 +171,7 @@ app-admin-fab {
   right: 24px;
 }
 
-@media (max-width: 600px) {
+@include bp.down(sm) {
   .championship-container {
     padding: 1rem;
   }

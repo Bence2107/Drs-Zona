@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 .comments-wrapper {
   width: 100%;
   max-width: 100rem;
@@ -87,7 +89,7 @@
   margin-bottom: 16px;
 }
 
-@media (max-width: 478px) {
+@include bp.down(xs) {
   .comments-wrapper {
     background-color: transparent;
     padding: 0;
