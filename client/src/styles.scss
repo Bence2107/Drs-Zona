@@ -1,12 +1,13 @@
 @use '@angular/material' as mat;
+@use './theme-colors' as brand;
 
 html {
   @include mat.theme(
     (
       color: (
-        theme-type: light,
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+        theme-type: color-scheme,
+        primary: brand.$primary-palette,
+        tertiary: brand.$tertiary-palette,
       ),
       density: 0,
     )
