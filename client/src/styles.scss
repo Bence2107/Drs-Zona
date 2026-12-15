@@ -16,7 +16,7 @@ html {
 html,
 body {
   height: 100%;
-  background-color: var(--primary-bg);
+  background-color: var(--color-bg);
 }
 
 body {
@@ -27,32 +27,53 @@ body {
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --main-bg: radial-gradient(circle, rgba(248, 244, 244, 1) 0%, rgba(237, 235, 235, 1) 100%);
-  --primary-bg: #f8f4f4;
-  --secondary-bg: #eae3e3;
-  --header-bg: #ffffff;
-  --sidebar-bg: #ffffff;
-  --text-main: #000000;
-  --text-secondary: #606060;
-  --border-color: #d7dade;
-  --accent-color: #f8274f;
-  --selected-color: #f85271;
-  --hover-bg: #f0f0f0;
+  --color-bg-gradient: radial-gradient(
+    circle,
+    rgba(248, 244, 244, 1) 0%,
+    rgba(237, 235, 235, 1) 100%
+  );
+  --color-bg: #f8f4f4;
+  --color-surface: #eae3e3;
+  --color-surface-raised: #ffffff;
+  --color-text: #000000;
+  --color-text-muted: #606060;
+  --color-border: #d7dade;
+  --color-hover: #f0f0f0;
+  --color-accent: #f8274f;
+  --color-accent-selected: #f85271;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --main-bg: radial-gradient(circle, rgba(39, 39, 59, 1) 0%, rgba(33, 33, 46, 1) 100%);
-  --primary-bg: #21212e;
-  --secondary-bg: #181924;
-  --header-bg: #1c1c27;
-  --sidebar-bg: #1c1c27;
-  --text-main: #bbbbbb;
-  --text-secondary: #878a8c;
-  --border-color: #333333;
-  --accent-color: #f8274f;
-  --selected-color: #fb395c;
-  --hover-bg: #2d2d3a;
+  --color-bg-gradient: radial-gradient(circle, rgba(39, 39, 59, 1) 0%, rgba(33, 33, 46, 1) 100%);
+  --color-bg: #21212e;
+  --color-surface: #181924;
+  --color-surface-raised: #1c1c27;
+  --color-text: #bbbbbb;
+  --color-text-muted: #878a8c;
+  --color-border: #333333;
+  --color-hover: #2d2d3a;
+  --color-accent: #f8274f;
+  --color-accent-selected: #fb395c;
+}
+
+// Theme-independent tokens. Spacing is in rem so it grows with the root font size.
+:root {
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 5px 15px rgba(0, 0, 0, 0.5);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
 }
 
 // Series and article colours are the same in both themes.
@@ -63,6 +84,23 @@ body {
   --series-nascar: #ffcc00;
   --series-nascar-text: #1a1a1a;
   --news-accent: #ed2449;
+}
+
+// Old names still used by component styles until they move to the tokens above (DRS-31).
+// They resolve where they are declared, so this only follows the theme because data-theme is set
+// on <html> itself.
+:root {
+  --main-bg: var(--color-bg-gradient);
+  --primary-bg: var(--color-bg);
+  --secondary-bg: var(--color-surface);
+  --header-bg: var(--color-surface-raised);
+  --sidebar-bg: var(--color-surface-raised);
+  --text-main: var(--color-text);
+  --text-secondary: var(--color-text-muted);
+  --border-color: var(--color-border);
+  --accent-color: var(--color-accent);
+  --selected-color: var(--color-accent-selected);
+  --hover-bg: var(--color-hover);
 }
 
 app-root {
@@ -92,32 +130,32 @@ app-root {
 
 @include mat.button-overrides(
   (
-    filled-container-color: #f8274f,
+    filled-container-color: var(--color-accent),
     filled-label-text-color: white,
     outlined-ripple-color: rgba(165, 0, 0, 0.2),
 
-    text-label-text-color: var(--accent-color),
+    text-label-text-color: var(--color-accent),
     text-ripple-color: rgba(165, 0, 0, 0.2),
-    text-state-layer-color: var(--accent-color),
+    text-state-layer-color: var(--color-accent),
     text-hover-state-layer-opacity: 0.05,
   )
 );
 
 @include mat.fab-overrides(
   (
-    container-color: var(--accent-color),
+    container-color: var(--color-accent),
     foreground-color: white,
     state-layer-color: white,
     container-shape: 50%,
-    small-container-color: var(--accent-color),
+    small-container-color: var(--color-accent),
     small-foreground-color: white,
   )
 );
 
 @include mat.progress-bar-overrides(
   (
-    active-indicator-color: var(--accent-color),
-    track-color: var(--secondary-bg),
+    active-indicator-color: var(--color-accent),
+    track-color: var(--color-surface),
     track-height: 8px,
     active-indicator-height: 8px,
   )
@@ -151,59 +189,59 @@ app-root {
 
 @include mat.form-field-overrides(
   (
-    filled-container-color: var(--primary-bg),
+    filled-container-color: var(--color-bg),
 
-    filled-input-text-color: var(--accent-color),
-    filled-input-text-placeholder-color: var(--text-secondary),
-    filled-label-text-color: var(--text-secondary),
-    filled-focus-label-text-color: var(--accent-color),
+    filled-input-text-color: var(--color-accent),
+    filled-input-text-placeholder-color: var(--color-text-muted),
+    filled-label-text-color: var(--color-text-muted),
+    filled-focus-label-text-color: var(--color-accent),
 
-    filled-active-indicator-color: var(--border-color),
-    filled-focus-active-indicator-color: var(--accent-color),
-    filled-hover-active-indicator-color: var(--text-main),
+    filled-active-indicator-color: var(--color-border),
+    filled-focus-active-indicator-color: var(--color-accent),
+    filled-hover-active-indicator-color: var(--color-text),
 
-    outlined-label-text-color: var(--text-secondary),
-    outlined-focus-label-text-color: var(--accent-color),
-    outlined-input-text-color: var(--text-main),
-    outlined-outline-color: var(--border-color),
-    outlined-focus-outline-color: var(--accent-color),
+    outlined-label-text-color: var(--color-text-muted),
+    outlined-focus-label-text-color: var(--color-accent),
+    outlined-input-text-color: var(--color-text),
+    outlined-outline-color: var(--color-border),
+    outlined-focus-outline-color: var(--color-accent),
   )
 );
 
 @include mat.tabs-overrides(
   (
-    divider-color: var(--accent-color),
+    divider-color: var(--color-accent),
 
-    active-focus-indicator-color: var(--accent-color),
-    active-focus-label-text-color: var(--accent-color),
+    active-focus-indicator-color: var(--color-accent),
+    active-focus-label-text-color: var(--color-accent),
     active-hover-indicator-color: red,
     active-hover-label-text-color: red,
-    active-indicator-color: var(--accent-color),
-    active-label-text-color: var(--accent-color),
+    active-indicator-color: var(--color-accent),
+    active-label-text-color: var(--color-accent),
 
     inactive-focus-label-text-color: red,
-    inactive-hover-label-text-color: var(--accent-color),
-    inactive-label-text-color: var(--text-main),
+    inactive-hover-label-text-color: var(--color-accent),
+    inactive-label-text-color: var(--color-text),
   )
 );
 
 @include mat.menu-overrides(
   (
-    container-shape: 12px,
-    container-color: var(--secondary-bg),
-    divider-color: var(--text-secondary),
-    item-label-text-color: var(--text-main),
+    container-shape: var(--radius-lg),
+    container-color: var(--color-surface),
+    divider-color: var(--color-text-muted),
+    item-label-text-color: var(--color-text),
   )
 );
 
 @include mat.button-toggle-overrides(
   (
-    background-color: var(--secondary-bg),
-    selected-state-background-color: var(--accent-color),
-    text-color: var(--text-main),
-    selected-state-text-color: var(--text-main),
-    divider-color: var(--border-color),
-    state-layer-color: var(--text-main),
+    background-color: var(--color-surface),
+    selected-state-background-color: var(--color-accent),
+    text-color: var(--color-text),
+    selected-state-text-color: var(--color-text),
+    divider-color: var(--color-border),
+    state-layer-color: var(--color-text),
     hover-state-layer-opacity: 0.12,
     focus-state-layer-opacity: 0.2,
   )
@@ -211,24 +249,24 @@ app-root {
 
 @include mat.snack-bar-overrides(
   (
-    container-color: var(--primary-bg),
-    supporting-text-color: var(--text-main),
+    container-color: var(--color-bg),
+    supporting-text-color: var(--color-text),
     supporting-text-size: 8px,
-    container-shape: 8px,
+    container-shape: var(--radius-md),
   )
 );
 
 @include mat.progress-spinner-overrides(
   (
-    active-indicator-color: var(--accent-color),
+    active-indicator-color: var(--color-accent),
   )
 );
 
 @include mat.dialog-overrides(
   (
-    container-color: var(--primary-bg),
-    subhead-color: var(--text-main),
-    supporting-text-color: var(--text-secondary),
+    container-color: var(--color-bg),
+    subhead-color: var(--color-text),
+    supporting-text-color: var(--color-text-muted),
   )
 );
 
@@ -236,8 +274,8 @@ app-root {
 .dialog-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-top: 8px;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
   min-width: 0;
   max-width: 100%;
 
@@ -248,7 +286,7 @@ app-root {
 
 // Reserves room under each field so validation messages do not push the next row down.
 .dialog-form--spaced {
-  gap: 4px;
+  gap: var(--space-1);
 
   mat-form-field {
     margin-bottom: 28px;
@@ -258,7 +296,7 @@ app-root {
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: var(--space-3);
 
   @media (max-width: 480px) {
     grid-template-columns: 1fr;
@@ -270,18 +308,18 @@ app-root {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--text-secondary);
+  color: var(--color-text-muted);
   margin: 8px 0 2px;
 }
 
 @include mat.checkbox-overrides(
   (
-    selected-icon-color: var(--accent-color),
+    selected-icon-color: var(--color-accent),
     selected-hover-icon-color: darkred,
-    selected-focus-icon-color: var(--accent-color),
-    selected-pressed-icon-color: var(--accent-color),
+    selected-focus-icon-color: var(--color-accent),
+    selected-pressed-icon-color: var(--color-accent),
 
-    selected-focus-state-layer-color: var(--accent-color),
+    selected-focus-state-layer-color: var(--color-accent),
     selected-hover-state-layer-color: rgba(255, 0, 0, 0.04),
     selected-pressed-state-layer-color: rgba(255, 0, 0, 0.1),
 
@@ -291,29 +329,29 @@ app-root {
 
 @include mat.select-overrides(
   (
-    panel-background-color: var(--secondary-bg),
-    enabled-trigger-text-color: var(--accent-color),
-    disabled-trigger-text-color: var(--text-main),
-    placeholder-text-color: var(--accent-color),
-    focused-arrow-color: var(--accent-color),
+    panel-background-color: var(--color-surface),
+    enabled-trigger-text-color: var(--color-accent),
+    disabled-trigger-text-color: var(--color-text),
+    placeholder-text-color: var(--color-accent),
+    focused-arrow-color: var(--color-accent),
   )
 );
 
 @include mat.option-overrides(
   (
-    label-text-color: var(--text-main),
+    label-text-color: var(--color-text),
     selected-state-layer-color: transparent,
-    selected-state-label-text-color: var(--accent-color),
-    hover-state-layer-color: var(--accent-color),
-    focus-state-layer-color: var(--selected-color),
+    selected-state-label-text-color: var(--color-accent),
+    hover-state-layer-color: var(--color-accent),
+    focus-state-layer-color: var(--color-accent-selected),
   )
 );
 
 @include mat.table-overrides(
   (
-    background-color: var(--primary-bg),
-    header-headline-color: var(--accent-color),
-    row-item-label-text-color: var(--text-main),
+    background-color: var(--color-bg),
+    header-headline-color: var(--color-accent),
+    row-item-label-text-color: var(--color-text),
   )
 );
 
@@ -323,7 +361,7 @@ mat-option.mat-mdc-option .mat-pseudo-checkbox,
 }
 
 .mat-mdc-row:hover .mat-mdc-cell {
-  background-color: var(--hover-bg);
+  background-color: var(--color-hover);
 }
 
 ::ng-deep .angular-editor-textarea {
@@ -336,21 +374,21 @@ mat-option.mat-mdc-option .mat-pseudo-checkbox,
 }
 
 .custom-nav-panel {
-  background-color: var(--secondary-bg);
-  border-radius: 8px !important;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md) !important;
   margin-top: 4px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5) !important;
+  box-shadow: var(--shadow-lg) !important;
 
   .mat-mdc-option {
     background-color: transparent !important;
     opacity: 1 !important;
 
     .mdc-list-item__primary-text {
-      color: var(--text-main) !important;
+      color: var(--color-text) !important;
     }
 
     &.mdc-list-item--selected {
-      background-color: var(--accent-color) !important;
+      background-color: var(--color-accent) !important;
 
       .mdc-list-item__primary-text {
         color: white !important;
@@ -358,7 +396,7 @@ mat-option.mat-mdc-option .mat-pseudo-checkbox,
     }
 
     &:hover:not(.mdc-list-item--selected) {
-      background-color: var(--hover-bg) !important;
+      background-color: var(--color-hover) !important;
     }
   }
 
@@ -371,7 +409,7 @@ mat-option.mat-mdc-option .mat-pseudo-checkbox,
   .admin-menu-section {
     padding: 4px 16px 2px;
     pointer-events: none;
-    color: var(--text-main) !important;
+    color: var(--color-text) !important;
   }
 
   .admin-section-label {
@@ -380,16 +418,16 @@ mat-option.mat-mdc-option .mat-pseudo-checkbox,
     text-transform: uppercase;
     letter-spacing: 0.08em;
     opacity: 0.6;
-    color: var(--text-main) !important;
+    color: var(--color-text) !important;
   }
 
   .mat-mdc-menu-item {
     .mdc-list-item__primary-text {
-      color: var(--text-main) !important;
+      color: var(--color-text) !important;
     }
 
     .mat-icon {
-      color: var(--text-main) !important;
+      color: var(--color-text) !important;
     }
   }
 }
