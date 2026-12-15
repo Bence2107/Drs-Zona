@@ -20,7 +20,7 @@ main {
 h1 {
   margin: 20px;
   text-align: center;
-  color: var(--text-main);
+  color: var(--color-text);
 }
 
 app-feed-overview {
@@ -43,7 +43,7 @@ app-feed-overview {
   border: none;
   border-radius: 20px;
   overflow: hidden;
-  background-color: var(--secondary-bg);
+  background-color: var(--color-surface);
 }
 
 .inner-card {
@@ -51,13 +51,13 @@ app-feed-overview {
   border: none;
   border-radius: 20px;
   overflow: hidden;
-  background-color: var(--primary-bg);
+  background-color: var(--color-bg);
 
   h1,
   h2,
   h3,
   p {
-    color: var(--text-main);
+    color: var(--color-text);
   }
 
   p {
@@ -85,7 +85,7 @@ app-feed-overview {
 }
 
 .description-content {
-  color: var(--text-main);
+  color: var(--color-text);
 }
 
 @include bp.down(sm) {

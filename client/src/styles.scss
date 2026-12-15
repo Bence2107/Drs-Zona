@@ -103,23 +103,6 @@ body {
   --news-accent: #ed2449;
 }
 
-// Old names still used by component styles until they move to the tokens above (DRS-31).
-// They resolve where they are declared, so this only follows the theme because data-theme is set
-// on <html> itself.
-:root {
-  --main-bg: var(--color-bg-gradient);
-  --primary-bg: var(--color-bg);
-  --secondary-bg: var(--color-surface);
-  --header-bg: var(--color-surface-raised);
-  --sidebar-bg: var(--color-surface-raised);
-  --text-main: var(--color-text);
-  --text-secondary: var(--color-text-muted);
-  --border-color: var(--color-border);
-  --accent-color: var(--color-accent);
-  --selected-color: var(--color-accent-selected);
-  --hover-bg: var(--color-hover);
-}
-
 app-root {
   display: flex;
   flex-direction: column;

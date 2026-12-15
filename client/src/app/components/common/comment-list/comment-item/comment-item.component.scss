@@ -17,7 +17,7 @@
   gap: 12px;
   padding: 16px;
   border-radius: 12px;
-  background-color: var(--primary-bg);
+  background-color: var(--color-bg);
 
   &.is-reply-node {
     margin-top: 12px;
@@ -62,7 +62,7 @@
   .author-name {
     font-size: var(--font-size-body);
     font-weight: 700;
-    color: var(--text-main);
+    color: var(--color-text);
   }
 
   .dot-separator,
@@ -76,7 +76,7 @@
   margin: 4px 0 8px;
   font-size: var(--font-size-body);
   line-height: 1.5;
-  color: var(--text-main);
+  color: var(--color-text);
 }
 
 .comment-footer {
@@ -91,7 +91,7 @@
     height: 32px;
     padding: 0 2px;
     border-radius: 20px;
-    background-color: var(--secondary-bg);
+    background-color: var(--color-surface);
 
     .vote-btn {
       color: #818384;
@@ -115,7 +115,7 @@
       transition: color 0.2s;
 
       &.none {
-        color: var(--text-main);
+        color: var(--color-text);
       }
       &.positive {
         color: #4caf50;
@@ -154,15 +154,15 @@
 }
 
 ::ng-deep .comment-menu-panel {
-  background-color: var(--header-bg) !important;
-  border: 1px solid var(--border-color);
+  background-color: var(--color-surface-raised) !important;
+  border: 1px solid var(--color-border);
 
   .header-menu-item {
     font-size: var(--font-size-body) !important;
-    color: var(--text-main);
+    color: var(--color-text);
 
     mat-icon {
-      color: var(--text-main);
+      color: var(--color-text);
     }
 
     &:hover {
@@ -176,7 +176,7 @@
 
 .replies-panel {
   margin: 12px 0;
-  background-color: var(--secondary-bg);
+  background-color: var(--color-surface);
 
   ::ng-deep .mat-expansion-panel-header {
     .mat-expansion-panel-header-title {
@@ -185,7 +185,7 @@
       gap: 6px;
       font-size: var(--font-size-caption);
       font-weight: 700;
-      color: var(--accent-color) !important;
+      color: var(--color-accent) !important;
 
       mat-icon {
         font-size: 1rem;
@@ -206,10 +206,10 @@
   width: 100%;
   box-sizing: border-box;
   padding: 10px 16px;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--color-border);
   border-radius: 20px;
-  background-color: var(--secondary-bg);
-  color: var(--text-main);
+  background-color: var(--color-surface);
+  color: var(--color-text);
   font-family: inherit;
   font-size: var(--font-size-body-sm);
   resize: none;
@@ -218,7 +218,7 @@
   transition: border-color 0.2s;
 
   &:focus {
-    border-color: var(--accent-color);
+    border-color: var(--color-accent);
   }
   &::placeholder {
     color: #818384;
@@ -239,10 +239,10 @@
 .edit-textarea {
   width: 100%;
   padding: 12px;
-  border: 1.5px solid var(--border-color);
+  border: 1.5px solid var(--color-border);
   border-radius: 12px;
-  background-color: var(--secondary-bg);
-  color: var(--text-main);
+  background-color: var(--color-surface);
+  color: var(--color-text);
   font-family: inherit;
   transition: border-color 0.2s ease;
 
@@ -271,7 +271,7 @@
 
   &.cancel {
     background-color: transparent;
-    color: var(--text-main);
+    color: var(--color-text);
     opacity: 0.7;
 
     &:hover {
@@ -403,7 +403,7 @@
     margin-left: calc(var(--depth, 0) * 16px);
     width: calc(100% - var(--depth, 0) * 16px);
     box-sizing: border-box;
-    background-color: var(--primary-bg);
+    background-color: var(--color-bg);
   }
 
   .avatar-column {
@@ -430,7 +430,7 @@
     padding: 10px 12px;
     margin-bottom: 4px;
     border-radius: 12px;
-    background-color: var(--secondary-bg);
+    background-color: var(--color-surface);
   }
 
   .comment-header {
@@ -476,7 +476,7 @@
       padding: 0;
       border-radius: 20px;
       font-size: var(--font-size-caption);
-      background-color: var(--secondary-bg);
+      background-color: var(--color-surface);
 
       .vote-btn {
         display: inline-flex !important;
@@ -526,7 +526,7 @@
     padding: 4px 0;
     border: none;
     background: none;
-    color: var(--accent-color);
+    color: var(--color-accent);
     font-family: inherit;
     font-size: var(--font-size-caption);
     font-weight: 700;
@@ -542,6 +542,6 @@
   .mobile-reply-list {
     margin-top: 4px;
     padding-left: 4px;
-    border-left: 2px solid var(--border-color);
+    border-left: 2px solid var(--color-border);
   }
 }

@@ -9,7 +9,7 @@
 }
 
 .nav-list {
-  background-color: var(--sidebar-bg) !important;
+  background-color: var(--color-surface-raised) !important;
   padding: 10px;
 }
 
@@ -23,7 +23,7 @@
   cursor: pointer;
   margin-bottom: 5px;
   transition: background 0.2s;
-  color: var(--text-main) !important;
+  color: var(--color-text) !important;
 }
 
 .nav-list li a,
@@ -31,7 +31,7 @@
   font-size: var(--font-size-title);
   font-family: 'Kanit', sans-serif;
   font-weight: 400;
-  color: var(--text-main) !important;
+  color: var(--color-text) !important;
   text-decoration: none;
 }
 
@@ -75,7 +75,7 @@
   padding-left: 25px !important;
 
   &:hover {
-    background-color: var(--hover-bg);
+    background-color: var(--color-hover);
   }
 }
 
@@ -89,7 +89,7 @@
   font-weight: bold;
 
   mat-icon {
-    color: var(--text-main) !important;
+    color: var(--color-text) !important;
   }
 }
 
@@ -100,7 +100,7 @@
 
 .auth-panel {
   background-color: transparent;
-  color: var(--text-main);
+  color: var(--color-text);
   box-shadow: none !important;
   margin: 10px 0;
 }
@@ -124,7 +124,7 @@
     padding: 0 15px !important;
 
     &:hover {
-      background-color: var(--hover-bg);
+      background-color: var(--color-hover);
     }
   }
 }
@@ -155,7 +155,7 @@
     border-radius: 8px !important;
 
     &:hover {
-      background-color: var(--hover-bg) !important;
+      background-color: var(--color-hover) !important;
     }
   }
 
@@ -171,7 +171,7 @@
   font-family: 'Kanit', sans-serif;
   font-size: var(--font-size-title);
   font-weight: 400;
-  color: var(--text-main) !important;
+  color: var(--color-text) !important;
 
   mat-icon {
     font-size: 1.375rem;
@@ -180,14 +180,14 @@
 }
 
 .profile-nav-list {
-  background-color: var(--secondary-bg) !important;
+  background-color: var(--color-surface) !important;
   padding: 20px;
   border-radius: 12px;
   gap: 16px;
   margin-bottom: 16px;
 
   li {
-    background-color: var(--sidebar-bg) !important;
+    background-color: var(--color-surface-raised) !important;
     margin-bottom: 8px !important;
     padding: 12px 18px !important;
   }
@@ -195,9 +195,9 @@
 
 .logout-item a,
 .logout-item mat-icon {
-  color: var(--accent-color) !important;
+  color: var(--color-accent) !important;
 }
 
 .warn-icon {
-  color: var(--accent-color) !important;
+  color: var(--color-accent) !important;
 }

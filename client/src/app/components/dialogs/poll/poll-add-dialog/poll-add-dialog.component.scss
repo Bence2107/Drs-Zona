@@ -31,7 +31,7 @@
     h3 {
       margin: 0;
       font-size: 0.85rem;
-      color: var(--text-secondary);
+      color: var(--color-text-muted);
     }
   }
 
@@ -48,7 +48,7 @@
 
 h2[mat-dialog-title] {
   text-align: center;
-  color: var(--accent-color);
+  color: var(--color-accent);
   font-weight: 800;
   text-transform: uppercase;
 }

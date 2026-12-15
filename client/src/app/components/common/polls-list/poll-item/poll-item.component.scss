@@ -16,8 +16,8 @@
   display: flex;
   flex-direction: column;
   position: relative;
-  background: var(--secondary-bg);
-  color: var(--text-main);
+  background: var(--color-surface);
+  color: var(--color-text);
   border-radius: 16px;
   border: 1px solid rgba(255, 94, 94, 0.05);
   overflow: hidden;
@@ -26,17 +26,17 @@
 
   &:hover {
     transform: translateY(-8px);
-    box-shadow: 0 12px 24px var(--accent-color);
-    border-color: var(--accent-color);
+    box-shadow: 0 12px 24px var(--color-accent);
+    border-color: var(--color-accent);
 
     .action-hint {
-      color: var(--accent-color);
+      color: var(--color-accent);
       transform: translateX(4px);
     }
   }
 
   &.is-expired {
-    background: var(--primary-bg);
+    background: var(--color-bg);
     filter: grayscale(0.5);
     cursor: default;
     &:hover {
@@ -59,7 +59,7 @@
 
 .poll-icon {
   background: rgba(108, 99, 255, 0.1);
-  color: var(--accent-color);
+  color: var(--color-accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -75,7 +75,7 @@
 }
 
 .poll-description {
-  color: var(--text-secondary);
+  color: var(--color-text-muted);
   font-size: 0.95rem;
   line-height: 1.5;
   margin: 16px 0;
@@ -88,7 +88,7 @@
 .poll-footer {
   margin-top: auto;
   padding: 16px;
-  background: var(--secondary-bg);
+  background: var(--color-surface);
   border-top: 1px solid rgba(0, 0, 0, 0.05);
 }
 

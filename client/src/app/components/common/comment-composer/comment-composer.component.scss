@@ -23,11 +23,11 @@
 
 .comment-textarea {
   width: 100%;
-  background-color: var(--secondary-bg);
-  border: 1px solid var(--border-color);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 20px;
   padding: 10px 16px;
-  color: var(--text-main);
+  color: var(--color-text);
   font-family: inherit;
   font-size: var(--font-size-body-sm);
   resize: none;
@@ -37,7 +37,7 @@
   transition: border-color 0.2s;
 
   &:focus {
-    border-color: var(--accent-color);
+    border-color: var(--color-accent);
   }
 
   &::placeholder {
@@ -63,8 +63,8 @@
   border-radius: 20px;
 
   &:hover {
-    background-color: var(--hover-bg);
-    color: var(--text-main);
+    background-color: var(--color-hover);
+    color: var(--color-text);
   }
 }
 
@@ -72,7 +72,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  background-color: var(--accent-color);
+  background-color: var(--color-accent);
   color: white;
   border: none;
   border-radius: 20px;

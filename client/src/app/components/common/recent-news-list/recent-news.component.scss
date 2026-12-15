@@ -9,7 +9,7 @@
   margin-bottom: 20px;
   border-radius: 30px 12px 30px 12px;
   box-sizing: border-box;
-  background-color: var(--secondary-bg);
+  background-color: var(--color-surface);
 }
 
 app-article-card {
@@ -20,7 +20,7 @@ app-article-card {
   width: 100%;
   padding: 40px;
   text-align: center;
-  color: var(--text-secondary);
+  color: var(--color-text-muted);
 }
 
 @include bp.down(xl) {

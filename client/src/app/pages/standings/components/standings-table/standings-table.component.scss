@@ -25,12 +25,12 @@
 
     .driver-team {
       font-size: 0.75rem;
-      color: var(--text-secondary);
+      color: var(--color-text-muted);
     }
   }
 
   .mat-mdc-header-row {
-    background-color: var(--secondary-bg);
+    background-color: var(--color-surface);
   }
 
   .no-data {
@@ -60,6 +60,6 @@
   font-size: 1.125rem;
   width: 1.125rem;
   height: 1.125rem;
-  color: var(--accent-color);
+  color: var(--color-accent);
   font-feature-settings: 'liga';
 }

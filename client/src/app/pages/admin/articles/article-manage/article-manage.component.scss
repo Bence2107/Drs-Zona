@@ -1,7 +1,7 @@
 @use 'breakpoints' as bp;
 
 main {
-  background-color: var(--secondary-bg);
+  background-color: var(--color-surface);
   min-height: 80vh;
   padding: 20px 0 60px;
 }
@@ -10,7 +10,7 @@ main {
   max-width: 53.75rem;
   margin: 0 auto;
   width: 95%;
-  color: var(--text-main);
+  color: var(--color-text);
   animation: fadeIn 0.2s ease-out;
 }
 
@@ -35,7 +35,7 @@ main {
   border-radius: 20px;
   overflow: hidden;
   border: none;
-  background-color: var(--primary-bg);
+  background-color: var(--color-bg);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
@@ -139,5 +139,5 @@ main {
 }
 
 ::ng-deep .mat-mdc-slide-toggle .mdc-label {
-  color: var(--text-main);
+  color: var(--color-text);
 }
