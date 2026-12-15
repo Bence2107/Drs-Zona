@@ -2,6 +2,10 @@
 @use './theme-colors' as brand;
 
 html {
+  // % and rem here resolve against the browser's font setting, so a user's larger default stays
+  // the base. 16px up to 1440px wide, then +1px per 600px, reaching 20px at 3840px.
+  font-size: clamp(100%, calc(100% + (100vw - 90rem) / 600), 125%);
+
   @include mat.theme(
     (
       color: (
@@ -79,6 +83,13 @@ body {
   --space-4: 1rem;
   --space-5: 1.5rem;
   --space-6: 2rem;
+
+  --font-size-caption: 0.75rem;
+  --font-size-body-sm: 0.875rem;
+  --font-size-body: 1rem;
+  --font-size-title: 1.25rem;
+  --font-size-headline: 1.75rem;
+  --font-size-display: 3rem;
 }
 
 // Series and article colours are the same in both themes.
