@@ -194,19 +194,11 @@
     </form>
 
     @if (invalidErrors().length > 0) {
-      <div
-        style="
-          margin: 20px;
-          padding: 15px;
-          background-color: #fff0f0;
-          border: 1px solid red;
-          border-radius: 4px;
-        "
-      >
-        <h3 style="color: red; margin-top: 0">Hibák a formban ({{ invalidErrors().length }}):</h3>
+      <div class="form-errors">
+        <h3>Hibák a formban ({{ invalidErrors().length }}):</h3>
         <ul>
           @for (err of invalidErrors(); track err) {
-            <li style="color: #d32f2f; font-family: monospace">{{ err }}</li>
+            <li>{{ err }}</li>
           }
         </ul>
       </div>

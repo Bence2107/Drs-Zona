@@ -37,7 +37,7 @@
 
 .field-label {
   font-weight: 500;
-  color: #666;
+  color: var(--color-text-muted);
   flex: 0 0 150px;
 }
 
@@ -54,7 +54,7 @@ mat-icon[matListItemIcon] {
   width: 40px !important;
   height: 40px !important;
   border-radius: 50%;
-  background: rgba(var(--primary-rgb), 0.1);
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
 }
 
 @include bp.down(sm) {

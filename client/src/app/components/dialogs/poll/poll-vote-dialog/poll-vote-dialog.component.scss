@@ -40,7 +40,7 @@
 
   &.selected {
     border-color: var(--color-accent);
-    background-color: rgba(248, 39, 79, 0.08);
+    background-color: color-mix(in srgb, var(--color-accent) 8%, transparent);
 
     .radio-indicator {
       border-color: var(--color-accent);
@@ -56,7 +56,7 @@
     }
 
     .option-text {
-      color: var(--color-accent);
+      color: var(--color-accent-text);
     }
   }
 }
@@ -87,7 +87,7 @@
 
   .percentage-text {
     font-weight: 700;
-    color: var(--color-accent);
+    color: var(--color-accent-text);
   }
 }
 
@@ -109,7 +109,7 @@
   margin-top: 15px;
   font-size: 0.9rem;
   text-align: center;
-  color: #ff4444;
+  color: var(--color-accent-text);
 }
 
 ::ng-deep .polls-menu-panel {
@@ -125,9 +125,9 @@
     }
 
     &:hover {
-      color: #f8274f;
+      color: var(--color-accent-text);
       mat-icon {
-        color: #f8274f;
+        color: var(--color-accent-text);
       }
     }
   }

@@ -30,13 +30,13 @@
 
 .mat-button-toggle {
   &.mat-button-toggle-checked {
-    background-color: var(--color-accent);
+    background-color: var(--color-accent-fill);
 
     ::ng-deep .mat-button-toggle-label-content {
-      color: white !important;
+      color: var(--color-on-accent) !important;
 
       mat-icon {
-        color: white !important;
+        color: var(--color-on-accent) !important;
       }
     }
   }

@@ -59,8 +59,8 @@
     height: 40px;
     border: none;
     border-radius: 50%;
-    background-color: var(--color-accent);
-    color: white;
+    background-color: var(--color-accent-fill);
+    color: var(--color-on-accent);
     cursor: pointer;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     transition: all 0.2s ease;

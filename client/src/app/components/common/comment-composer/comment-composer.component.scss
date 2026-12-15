@@ -41,7 +41,7 @@
   }
 
   &::placeholder {
-    color: #818384;
+    color: var(--color-text-muted);
   }
 }
 
@@ -55,7 +55,7 @@
 .cancel-btn {
   background: none;
   border: none;
-  color: #818384;
+  color: var(--color-text-muted);
   font-family: inherit;
   font-size: var(--font-size-caption);
   cursor: pointer;
@@ -72,8 +72,8 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  background-color: var(--color-accent);
-  color: white;
+  background-color: var(--color-accent-fill);
+  color: var(--color-on-accent);
   border: none;
   border-radius: 20px;
   padding: 6px 16px;

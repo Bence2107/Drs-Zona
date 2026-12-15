@@ -30,8 +30,8 @@
       color: var(--color-text);
 
       &.active-session {
-        background: var(--color-accent);
-        color: white;
+        background: var(--color-accent-fill);
+        color: var(--color-on-accent);
       }
     }
   }

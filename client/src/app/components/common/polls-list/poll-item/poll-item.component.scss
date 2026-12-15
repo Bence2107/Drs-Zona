@@ -19,7 +19,7 @@
   background: var(--color-surface);
   color: var(--color-text);
   border-radius: 16px;
-  border: 1px solid rgba(255, 94, 94, 0.05);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 5%, transparent);
   overflow: hidden;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
@@ -30,7 +30,7 @@
     border-color: var(--color-accent);
 
     .action-hint {
-      color: var(--color-accent);
+      color: var(--color-accent-text);
       transform: translateX(4px);
     }
   }
@@ -42,7 +42,7 @@
     &:hover {
       transform: none;
       box-shadow: none;
-      border-color: rgba(0, 0, 0, 0.05);
+      border-color: var(--color-border);
     }
   }
 }
@@ -50,16 +50,16 @@
 .card-status-bar {
   height: 6px;
   width: 100%;
-  background: #fb395c;
+  background: var(--color-accent-selected);
 
   &.active {
-    background: linear-gradient(90deg, #2ecc71, #27ae60);
+    background: var(--color-success);
   }
 }
 
 .poll-icon {
-  background: rgba(108, 99, 255, 0.1);
-  color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  color: var(--color-accent-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -89,7 +89,7 @@
   margin-top: auto;
   padding: 16px;
   background: var(--color-surface);
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-top: 1px solid var(--color-border);
 }
 
 .footer-content {
@@ -104,7 +104,7 @@
   font-size: 0.85rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: #999;
+  color: var(--color-text-muted);
   transition: all 0.2s ease;
 
   mat-icon {

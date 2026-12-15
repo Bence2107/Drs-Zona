@@ -38,7 +38,7 @@
 .nav-list li mat-icon,
 .profile-nav-list li mat-icon {
   font-size: 1.375rem;
-  color: #606060;
+  color: var(--color-text-muted);
 }
 
 .nav-list a {
@@ -84,8 +84,8 @@
 }
 
 .activeLink {
-  background-color: #d5213b !important;
-  color: #f8274f !important;
+  background-color: var(--color-accent-fill) !important;
+  color: var(--color-on-accent) !important;
   font-weight: bold;
 
   mat-icon {
@@ -109,7 +109,7 @@
   font-family: 'Kanit', sans-serif;
   font-size: var(--font-size-caption);
   font-weight: 600;
-  color: #878a8c;
+  color: var(--color-text-muted);
   letter-spacing: 0.8px;
   text-transform: uppercase;
 }
@@ -160,7 +160,7 @@
   }
 
   .mat-expansion-indicator::after {
-    color: #606060 !important;
+    color: var(--color-text-muted) !important;
   }
 }
 
@@ -175,7 +175,7 @@
 
   mat-icon {
     font-size: 1.375rem;
-    color: #606060;
+    color: var(--color-text-muted);
   }
 }
 
@@ -195,9 +195,13 @@
 
 .logout-item a,
 .logout-item mat-icon {
-  color: var(--color-accent) !important;
+  color: var(--color-accent-text) !important;
 }
 
 .warn-icon {
-  color: var(--color-accent) !important;
+  color: var(--color-accent-text) !important;
+}
+
+.nav-divider {
+  margin: 5px 0;
 }

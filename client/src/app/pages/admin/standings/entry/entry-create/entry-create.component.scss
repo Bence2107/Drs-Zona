@@ -47,13 +47,13 @@
 }
 
 .pole-active mat-icon {
-  color: #f59e0b !important;
+  color: var(--color-warning-text) !important;
 }
 
 .remove-btn {
   color: var(--color-text-muted);
   &:not([disabled]):hover {
-    color: #ef4444;
+    color: var(--color-accent-text);
   }
 }
 
@@ -74,6 +74,23 @@
   justify-content: flex-end;
   gap: 12px;
   margin-top: 1.5rem;
+}
+
+.form-errors {
+  margin: 20px;
+  padding: 15px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background-color: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  color: var(--color-accent-text);
+
+  h3 {
+    margin-top: 0;
+  }
+
+  li {
+    font-family: monospace;
+  }
 }
 
 @include bp.down(sm) {

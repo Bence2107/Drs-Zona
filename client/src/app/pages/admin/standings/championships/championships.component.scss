@@ -37,10 +37,10 @@
   }
 
   &.status-upcoming .card-stripe {
-    background: #ff9800;
+    background: var(--color-warning);
   }
   &.status-active .card-stripe {
-    background: #4caf50;
+    background: var(--color-success);
   }
   &.status-finished .card-stripe {
     background: var(--color-text-muted);
@@ -61,8 +61,8 @@
     min-width: 48px;
     height: 36px;
     border-radius: 8px;
-    background: var(--color-accent);
-    color: white;
+    background: var(--color-accent-fill);
+    color: var(--color-on-accent);
     font-size: var(--font-size-caption);
     font-weight: 700;
     display: flex;
@@ -108,12 +108,12 @@
     }
 
     &.status-upcoming {
-      color: #ff9800;
-      border-color: #ff9800;
+      color: var(--color-warning-text);
+      border-color: var(--color-warning-text);
     }
     &.status-active {
-      color: #4caf50;
-      border-color: #4caf50;
+      color: var(--color-success-text);
+      border-color: var(--color-success-text);
     }
     &.status-finished {
       color: var(--color-text-muted);

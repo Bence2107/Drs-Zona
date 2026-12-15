@@ -11,7 +11,7 @@
   width: 100%;
   max-width: 50rem;
   overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--color-border);
   border-radius: 16px !important;
   background: var(--color-surface);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
@@ -68,7 +68,7 @@
 
 ::ng-deep .mat-mdc-tab-labels {
   padding: 0 16px;
-  background: rgba(0, 0, 0, 0.02);
+  background: color-mix(in srgb, var(--color-text) 2%, transparent);
 }
 
 @include bp.down(md) {
