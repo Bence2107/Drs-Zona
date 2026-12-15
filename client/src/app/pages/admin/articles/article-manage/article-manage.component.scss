@@ -10,7 +10,6 @@ main {
   max-width: 53.75rem;
   margin: 0 auto;
   width: 95%;
-  font-family: 'Kanit', cursive;
   color: var(--text-main);
   animation: fadeIn 0.2s ease-out;
 }
@@ -19,6 +18,7 @@ main {
   padding: 20px 0 10px;
 
   h1 {
+    font-family: 'Kanit', sans-serif;
     font-weight: 800;
     text-transform: uppercase;
     margin-bottom: 6px;

@@ -14,7 +14,6 @@ main {
 .container {
   max-width: 62.5rem;
   margin: 0 auto;
-  font-family: 'Kanit', cursive;
   width: 95%;
   color: var(--text-main);
   animation: fadeIn 0.2s ease-out;
@@ -51,12 +50,14 @@ main {
     text-align: left;
 
     h1 {
+      font-family: 'Kanit', sans-serif;
       font-weight: 800;
       text-transform: uppercase;
       margin-bottom: 15px;
       line-height: 1.2;
     }
     h2 {
+      font-family: 'Kanit', sans-serif;
       font-weight: 300;
       opacity: 0.9;
     }
@@ -123,6 +124,7 @@ main {
 
 .comments-section {
   h3 {
+    font-family: 'Kanit', sans-serif;
     text-align: center;
     margin: 20px 0;
     text-transform: uppercase;
