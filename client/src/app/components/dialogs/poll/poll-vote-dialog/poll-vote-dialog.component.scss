@@ -1,7 +1,7 @@
 .poll-dialog-container {
   padding: 12px;
-  background-color: var(--primary-bg);
-  color: var(--text-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
   min-width: 400px;
 
   .poll-desc {
@@ -26,24 +26,24 @@
 }
 
 .poll-option-row {
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   padding: 16px;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   background-color: transparent;
 
   &:hover {
-    background-color: var(--hover-bg);
-    border-color: var(--accent-color);
+    background-color: var(--color-hover);
+    border-color: var(--color-accent);
   }
 
   &.selected {
-    border-color: var(--accent-color);
-    background-color: rgba(248, 39, 79, 0.08);
+    border-color: var(--color-accent);
+    background-color: color-mix(in srgb, var(--color-accent) 8%, transparent);
 
     .radio-indicator {
-      border-color: var(--accent-color);
+      border-color: var(--color-accent);
       background-color: transparent;
 
       .inner-circle {
@@ -51,12 +51,12 @@
         width: 12px;
         height: 12px;
         border-radius: 50%;
-        background-color: var(--accent-color);
+        background-color: var(--color-accent);
       }
     }
 
     .option-text {
-      color: var(--accent-color);
+      color: var(--color-accent-text);
     }
   }
 }
@@ -74,7 +74,7 @@
     width: 22px;
     height: 22px;
     margin-right: 12px;
-    border: 2px solid var(--border-color);
+    border: 2px solid var(--color-border);
     border-radius: 50%;
     transition: all 0.2s ease;
   }
@@ -87,20 +87,20 @@
 
   .percentage-text {
     font-weight: 700;
-    color: var(--accent-color);
+    color: var(--color-accent-text);
   }
 }
 
 .progress-container {
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  background-color: var(--secondary-bg);
+  background-color: var(--color-surface);
 
   .progress-fill {
     height: 100%;
-    border-radius: 4px;
-    background-color: var(--accent-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-accent);
     transition: width 0.8s ease-out;
   }
 }
@@ -109,25 +109,25 @@
   margin-top: 15px;
   font-size: 0.9rem;
   text-align: center;
-  color: #ff4444;
+  color: var(--color-accent-text);
 }
 
 ::ng-deep .polls-menu-panel {
-  background-color: var(--header-bg) !important;
-  border: 1px solid var(--border-color);
+  background-color: var(--color-surface-raised) !important;
+  border: 1px solid var(--color-border);
 
   .header-menu-item {
     font-size: var(--font-size-body) !important;
-    color: var(--text-main);
+    color: var(--color-text);
 
     mat-icon {
-      color: var(--text-main);
+      color: var(--color-text);
     }
 
     &:hover {
-      color: #f8274f;
+      color: var(--color-accent-text);
       mat-icon {
-        color: #f8274f;
+        color: var(--color-accent-text);
       }
     }
   }

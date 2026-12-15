@@ -5,8 +5,8 @@ body {
   height: 100%;
   margin: 0;
   padding: 0;
-  background: var(--primary-bg);
-  color: var(--text-main);
+  background: var(--color-bg);
+  color: var(--color-text);
   overflow: hidden;
   transition:
     background-color 0.3s ease,
@@ -16,13 +16,13 @@ body {
 .app-container {
   position: relative;
   height: calc(100vh - 70px);
-  background: var(--main-bg);
+  background: var(--color-bg-gradient);
 }
 
 .sidebar {
   width: 210px;
-  background-color: var(--sidebar-bg);
-  border-right: var(--border-color);
+  background-color: var(--color-surface-raised);
+  border-right: var(--color-border);
   box-shadow: none !important;
   z-index: 1 !important;
 }
@@ -46,7 +46,7 @@ body {
       bottom: 0;
       left: 46px;
       width: 1px;
-      background-color: var(--border-color);
+      background-color: var(--color-border);
       z-index: 5;
     }
   }
@@ -91,10 +91,10 @@ body {
   width: 32px !important;
   height: 32px !important;
   padding: 0 !important;
-  background-color: var(--primary-bg) !important;
-  border: 1px solid var(--border-color) !important;
+  background-color: var(--color-bg) !important;
+  border: 1px solid var(--color-border) !important;
   border-radius: 50% !important;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
 
   &.closed-pos {
@@ -103,7 +103,7 @@ body {
   }
 
   &:hover {
-    background-color: var(--hover-bg);
+    background-color: var(--color-hover);
   }
 
   mat-icon {
@@ -111,7 +111,7 @@ body {
     width: 1.125rem;
     height: 1.125rem;
     line-height: 1.125rem;
-    color: var(--text-main);
+    color: var(--color-text);
   }
 }
 

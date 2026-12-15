@@ -1,7 +1,7 @@
 .table-container {
   position: relative;
   background: transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   min-height: 200px;
   overflow-x: auto;
 
@@ -25,33 +25,33 @@
 
     .driver-team {
       font-size: 0.75rem;
-      color: var(--text-secondary);
+      color: var(--color-text-muted);
     }
   }
 
   .mat-mdc-header-row {
-    background-color: var(--secondary-bg);
+    background-color: var(--color-surface);
   }
 
   .no-data {
     padding: 3rem;
     text-align: center;
-    color: #777;
+    color: var(--color-text-muted);
     font-style: italic;
   }
 
   table.is-result-table {
     tr:nth-child(1) td {
       font-weight: bold;
-      color: #d4af37;
+      color: var(--medal-gold);
     }
     tr:nth-child(2) td {
       font-weight: bold;
-      color: #aaa9ad;
+      color: var(--medal-silver);
     }
     tr:nth-child(3) td {
       font-weight: bold;
-      color: #b08d57;
+      color: var(--medal-bronze);
     }
   }
 }
@@ -60,6 +60,6 @@
   font-size: 1.125rem;
   width: 1.125rem;
   height: 1.125rem;
-  color: var(--accent-color);
+  color: var(--color-accent-text);
   font-feature-settings: 'liga';
 }

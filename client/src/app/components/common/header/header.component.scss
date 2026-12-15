@@ -13,7 +13,7 @@ button {
   font-family: 'Kanit', sans-serif;
   font-weight: 500;
   font-size: var(--font-size-headline);
-  color: rgb(0, 0, 0);
+  color: var(--color-text);
   text-decoration: none;
 }
 
@@ -26,8 +26,8 @@ header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background-color: var(--header-bg) !important;
-  border-bottom: 1px solid var(--border-color);
+  background-color: var(--color-surface-raised) !important;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .logo {
@@ -38,7 +38,7 @@ header {
   display: none;
 
   mat-icon {
-    color: var(--text-main);
+    color: var(--color-text);
   }
 }
 
@@ -50,17 +50,17 @@ header {
     display: flex;
     align-items: center;
     cursor: pointer;
-    color: var(--text-main) !important;
+    color: var(--color-text) !important;
   }
 
   li a {
     position: relative;
     display: inline-block;
     padding: 15px;
-    color: var(--text-main);
+    color: var(--color-text);
 
     &:hover {
-      color: #f8274f;
+      color: var(--color-accent-text-large);
     }
 
     &::after,
@@ -69,7 +69,7 @@ header {
       position: absolute;
       width: 100%;
       height: 2px;
-      background: linear-gradient(to right, #f8274f, #ec254b);
+      background: var(--color-accent);
       left: 0;
       bottom: -2px;
       transform: scaleX(0);
@@ -89,12 +89,12 @@ header {
   }
 
   li:hover mat-icon {
-    color: #f8274f;
+    color: var(--color-accent-text-large);
   }
 }
 
 .activeLink {
-  color: #f8274f !important;
+  color: var(--color-accent-text-large) !important;
   font-weight: bold;
 }
 
@@ -118,7 +118,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 1px 0 5px 4px rgba(248, 39, 79, 0.75);
+  box-shadow: 1px 0 5px 4px color-mix(in srgb, var(--color-accent) 75%, transparent);
 }
 
 .account-icon {
@@ -134,8 +134,8 @@ header {
 }
 
 .header-menu-item {
-  background-color: var(--header-bg);
-  color: var(--text-main);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
 }
 
 @include bp.between(lg, xl) {
@@ -191,5 +191,5 @@ header {
 }
 
 .theme-toggle {
-  color: var(--text-main);
+  color: var(--color-text);
 }

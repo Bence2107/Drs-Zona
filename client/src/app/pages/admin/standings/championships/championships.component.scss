@@ -16,16 +16,16 @@
 .champ-card {
   position: relative;
   overflow: hidden;
-  border-radius: 12px !important;
-  background: var(--secondary-bg) !important;
-  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg) !important;
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-border);
   transition:
     transform 0.2s,
     box-shadow 0.2s;
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important;
+    box-shadow: var(--shadow-md) !important;
   }
 
   .card-stripe {
@@ -37,13 +37,13 @@
   }
 
   &.status-upcoming .card-stripe {
-    background: #ff9800;
+    background: var(--color-warning);
   }
   &.status-active .card-stripe {
-    background: #4caf50;
+    background: var(--color-success);
   }
   &.status-finished .card-stripe {
-    background: var(--text-secondary);
+    background: var(--color-text-muted);
   }
 
   mat-card-header {
@@ -60,9 +60,9 @@
   .season-badge {
     min-width: 48px;
     height: 36px;
-    border-radius: 8px;
-    background: var(--accent-color);
-    color: white;
+    border-radius: var(--radius-md);
+    background: var(--color-accent-fill);
+    color: var(--color-on-accent);
     font-size: var(--font-size-caption);
     font-weight: 700;
     display: flex;
@@ -78,7 +78,7 @@
     mat-card-title {
       font-size: var(--font-size-body-sm) !important;
       font-weight: 600;
-      color: var(--text-main) !important;
+      color: var(--color-text) !important;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -86,12 +86,12 @@
 
     mat-card-subtitle {
       font-size: var(--font-size-caption) !important;
-      color: var(--text-secondary) !important;
+      color: var(--color-text-muted) !important;
     }
   }
 
   .status-chip {
-    border-radius: 20px !important;
+    border-radius: var(--radius-full) !important;
     font-size: var(--font-size-caption);
     font-weight: 600;
     padding: 0 12px;
@@ -108,16 +108,16 @@
     }
 
     &.status-upcoming {
-      color: #ff9800;
-      border-color: #ff9800;
+      color: var(--color-warning-text);
+      border-color: var(--color-warning-text);
     }
     &.status-active {
-      color: #4caf50;
-      border-color: #4caf50;
+      color: var(--color-success-text);
+      border-color: var(--color-success-text);
     }
     &.status-finished {
-      color: var(--text-secondary);
-      border-color: var(--text-secondary);
+      color: var(--color-text-muted);
+      border-color: var(--color-text-muted);
     }
   }
 
@@ -136,7 +136,7 @@
     align-items: center;
     gap: 6px;
     font-size: var(--font-size-caption);
-    color: var(--text-secondary);
+    color: var(--color-text-muted);
     min-width: 0;
 
     mat-icon {
@@ -150,7 +150,7 @@
       flex-shrink: 0;
     }
     .meta-value {
-      color: var(--text-main);
+      color: var(--color-text);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;

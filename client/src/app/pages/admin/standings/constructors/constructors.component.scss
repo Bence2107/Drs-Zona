@@ -16,16 +16,16 @@
 .constructor-card {
   position: relative;
   overflow: hidden;
-  border-radius: 12px !important;
-  background: var(--secondary-bg) !important;
-  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg) !important;
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-border);
   transition:
     transform 0.2s,
     box-shadow 0.2s;
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important;
+    box-shadow: var(--shadow-md) !important;
   }
 
   .card-stripe {
@@ -34,7 +34,7 @@
     top: 0;
     bottom: 0;
     width: 4px;
-    background: var(--accent-color);
+    background: var(--color-accent);
   }
 
   mat-card-header {
@@ -48,14 +48,14 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: var(--accent-color);
+    background: var(--color-accent-fill);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 
     mat-icon {
-      color: white;
+      color: var(--color-on-accent);
     }
   }
 
@@ -64,11 +64,11 @@
     mat-card-title {
       font-size: var(--font-size-body-sm) !important;
       font-weight: 600;
-      color: var(--text-main) !important;
+      color: var(--color-text) !important;
     }
     mat-card-subtitle {
       font-size: var(--font-size-caption) !important;
-      color: var(--text-secondary) !important;
+      color: var(--color-text-muted) !important;
     }
   }
 
@@ -87,7 +87,7 @@
     align-items: center;
     gap: 6px;
     font-size: var(--font-size-caption);
-    color: var(--text-secondary);
+    color: var(--color-text-muted);
 
     mat-icon {
       font-size: 1rem;

@@ -4,9 +4,9 @@
   width: 100%;
   max-width: 100rem;
   margin: 1rem auto;
-  background-color: var(--primary-bg);
+  background-color: var(--color-bg);
   padding: 24px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   box-sizing: border-box;
   animation: fadeIn 0.2s ease-out;
 }
@@ -14,11 +14,11 @@
 .comment-card {
   width: 100%;
   margin-bottom: 12px;
-  background-color: var(--secondary-bg);
-  border: 1px solid var(--border-color);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   box-shadow: none !important;
   padding: 24px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 
   ::ng-deep .mat-mdc-card-content {
     padding: 12px !important;
@@ -32,9 +32,9 @@
   justify-content: center;
   padding: 30px 20px;
   margin: 24px 0;
-  background-color: var(--secondary-bg);
-  border: 1px dashed var(--border-color);
-  border-radius: 12px;
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
   text-align: center;
   gap: 12px;
 
@@ -42,22 +42,22 @@
     font-size: 2rem;
     width: 2rem;
     height: 2rem;
-    color: var(--accent-color);
+    color: var(--color-accent-text);
     opacity: 0.8;
   }
 
   p {
     margin: 0;
     font-size: var(--font-size-body);
-    color: var(--text-main);
+    color: var(--color-text);
   }
 
   .login-link {
-    color: var(--accent-color);
+    color: var(--color-accent-text);
     text-decoration: none;
     font-weight: 600;
     padding: 2px 6px;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     transition: background-color 0.2s;
 
     &:hover {
@@ -71,7 +71,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--text-main);
+  color: var(--color-text);
   text-align: center;
 
   mat-icon {
@@ -85,7 +85,7 @@
 
 // The composer brings its own layout; on this page it also separates the form from the list.
 .main-comment-form {
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--color-border);
   margin-bottom: 16px;
 }
 

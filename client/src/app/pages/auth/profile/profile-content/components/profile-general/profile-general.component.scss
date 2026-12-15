@@ -4,9 +4,9 @@
   max-width: 87.5rem;
   margin: 2rem auto;
   padding: 16px;
-  border-radius: 12px;
-  background-color: var(--secondary-bg);
-  color: var(--text-main);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text);
   animation: fadeIn 0.2s ease-in-out;
 
   mat-list-item {
@@ -16,7 +16,7 @@
     padding: 12px 0;
 
     &:hover {
-      background-color: var(--primary-bg);
+      background-color: var(--color-bg);
       cursor: default;
     }
 
@@ -37,13 +37,13 @@
 
 .field-label {
   font-weight: 500;
-  color: #666;
+  color: var(--color-text-muted);
   flex: 0 0 150px;
 }
 
 .field-value {
   flex: 1;
-  color: var(--text-main);
+  color: var(--color-text);
   word-break: break-all;
 }
 
@@ -54,7 +54,7 @@ mat-icon[matListItemIcon] {
   width: 40px !important;
   height: 40px !important;
   border-radius: 50%;
-  background: rgba(var(--primary-rgb), 0.1);
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
 }
 
 @include bp.down(sm) {
@@ -73,7 +73,7 @@ mat-icon[matListItemIcon] {
   .field-label {
     flex: none;
     font-size: 0.75rem;
-    color: var(--text-secondary);
+    color: var(--color-text-muted);
   }
 
   .field-value {

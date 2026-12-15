@@ -12,17 +12,17 @@
     width: 3rem;
     height: 3rem;
     margin-bottom: 0.5rem;
-    color: var(--text-main);
+    color: var(--color-text);
   }
 
   h2 {
     margin: 0;
     font-family: 'Kanit', sans-serif;
-    color: var(--text-main);
+    color: var(--color-text);
   }
 
   p {
     margin: 0 0 1rem 0;
-    color: var(--text-secondary, #666);
+    color: var(--color-text-muted);
   }
 }

@@ -23,11 +23,11 @@
 
 .comment-textarea {
   width: 100%;
-  background-color: var(--secondary-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 20px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   padding: 10px 16px;
-  color: var(--text-main);
+  color: var(--color-text);
   font-family: inherit;
   font-size: var(--font-size-body-sm);
   resize: none;
@@ -37,11 +37,11 @@
   transition: border-color 0.2s;
 
   &:focus {
-    border-color: var(--accent-color);
+    border-color: var(--color-accent);
   }
 
   &::placeholder {
-    color: #818384;
+    color: var(--color-text-muted);
   }
 }
 
@@ -55,16 +55,16 @@
 .cancel-btn {
   background: none;
   border: none;
-  color: #818384;
+  color: var(--color-text-muted);
   font-family: inherit;
   font-size: var(--font-size-caption);
   cursor: pointer;
   padding: 6px 12px;
-  border-radius: 20px;
+  border-radius: var(--radius-full);
 
   &:hover {
-    background-color: var(--hover-bg);
-    color: var(--text-main);
+    background-color: var(--color-hover);
+    color: var(--color-text);
   }
 }
 
@@ -72,10 +72,10 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  background-color: var(--accent-color);
-  color: white;
+  background-color: var(--color-accent-fill);
+  color: var(--color-on-accent);
   border: none;
-  border-radius: 20px;
+  border-radius: var(--radius-full);
   padding: 6px 16px;
   font-family: inherit;
   font-size: var(--font-size-caption);

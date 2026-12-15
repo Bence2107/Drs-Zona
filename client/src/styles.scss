@@ -42,12 +42,16 @@ body {
   --color-border: #d9d4d0;
   --color-hover: #f0edea;
   // The brand red is under 4.5:1 for small text and white labels, so text and fills use darker
-  // shades. --color-accent stays for the logo, indicators and other non-text marks.
+  // shades. --color-accent stays for the logo, indicators and other non-text marks, and
+  // --color-accent-text-large keeps it for large text (24px, or 18.66px bold), which needs only 3:1.
   --color-accent: #f8274f;
   --color-accent-text: #c8143b;
+  --color-accent-text-large: #f8274f;
   --color-accent-fill: #d6183f;
   --color-on-accent: #ffffff;
   --color-accent-selected: #f85271;
+  --color-success-text: #1a7330;
+  --color-warning-text: #a14a07;
 }
 
 [data-theme='dark'] {
@@ -62,9 +66,12 @@ body {
   --color-hover: #2d2d3a;
   --color-accent: #f8274f;
   --color-accent-text: #ff5c7a;
+  --color-accent-text-large: #f8274f;
   --color-accent-fill: #d6183f;
   --color-on-accent: #ffffff;
   --color-accent-selected: #fb395c;
+  --color-success-text: #66bb6a;
+  --color-warning-text: #ffb74d;
 }
 
 // Theme-independent tokens. Spacing is in rem so it grows with the root font size.
@@ -93,7 +100,7 @@ body {
   --font-size-display: 3rem;
 }
 
-// Series and article colours are the same in both themes.
+// Series, article, status-mark and medal colours are the same in both themes.
 :root {
   --series-f1: #ed2449;
   --series-f2: #00bfff;
@@ -101,23 +108,15 @@ body {
   --series-nascar: #ffcc00;
   --series-nascar-text: #1a1a1a;
   --news-accent: #ed2449;
-}
 
-// Old names still used by component styles until they move to the tokens above (DRS-31).
-// They resolve where they are declared, so this only follows the theme because data-theme is set
-// on <html> itself.
-:root {
-  --main-bg: var(--color-bg-gradient);
-  --primary-bg: var(--color-bg);
-  --secondary-bg: var(--color-surface);
-  --header-bg: var(--color-surface-raised);
-  --sidebar-bg: var(--color-surface-raised);
-  --text-main: var(--color-text);
-  --text-secondary: var(--color-text-muted);
-  --border-color: var(--color-border);
-  --accent-color: var(--color-accent);
-  --selected-color: var(--color-accent-selected);
-  --hover-bg: var(--color-hover);
+  // Under 3:1 on light backgrounds, so a status mark (stripe, bar) never stands alone: a label
+  // always names the status. Status text uses --color-success-text and --color-warning-text.
+  --color-success: #4caf50;
+  --color-warning: #ff9800;
+
+  --medal-gold: #d4af37;
+  --medal-silver: #aaa9ad;
+  --medal-bronze: #b08d57;
 }
 
 app-root {

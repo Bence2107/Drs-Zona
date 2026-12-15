@@ -4,9 +4,9 @@
   width: 100%;
   max-width: 100rem;
   margin: 1rem auto;
-  background-color: var(--primary-bg);
+  background-color: var(--color-bg);
   padding: 24px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   box-sizing: border-box;
   animation: fadeIn 0.2s ease-out;
 }
@@ -14,11 +14,11 @@
 .comment-card {
   width: 100%;
   margin-bottom: 12px;
-  background-color: var(--secondary-bg);
-  border: 1px solid var(--border-color);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   box-shadow: none !important;
   padding: 24px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 
   ::ng-deep .mat-mdc-card-content {
     padding: 12px !important;
@@ -30,7 +30,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--text-main);
+  color: var(--color-text);
   text-align: center;
 
   mat-icon {

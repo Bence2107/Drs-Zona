@@ -27,9 +27,9 @@ app-session-picker {
 .edit-table-wrapper {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
-  background: var(--secondary-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
 
   table {
     width: 100%;
@@ -45,7 +45,7 @@ app-session-picker {
 
   .car-number {
     font-size: var(--font-size-caption);
-    color: var(--text-secondary);
+    color: var(--color-text-muted);
     min-width: 28px;
   }
 

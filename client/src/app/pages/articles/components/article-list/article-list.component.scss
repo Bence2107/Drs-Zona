@@ -19,8 +19,8 @@
   margin: 0 auto;
   padding: 30px 20px;
   box-sizing: border-box;
-  border-radius: 30px 12px 30px 12px;
-  background-color: var(--secondary-bg);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
   min-height: 60vh;
   animation: fadeIn 0.2s ease-out;
 }
@@ -34,9 +34,9 @@
 
 mat-paginator {
   margin-top: 20px;
-  border-radius: 0 0 30px 12px;
-  background-color: var(--secondary-bg) !important;
-  color: var(--text-main) !important;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
 
   ::ng-deep .mat-mdc-paginator-container {
     justify-content: center !important;
@@ -47,11 +47,11 @@ mat-paginator {
     .mat-mdc-select-value,
     .mat-mdc-paginator-navigation-next,
     .mat-mdc-paginator-navigation-previous {
-      color: var(--text-main) !important;
+      color: var(--color-text) !important;
     }
 
     .mat-mdc-paginator-icon {
-      fill: var(--text-main) !important;
+      fill: var(--color-text) !important;
     }
   }
 }
