@@ -117,7 +117,7 @@
   border: 1px solid var(--border-color);
 
   .header-menu-item {
-    font-size: 16px !important;
+    font-size: var(--font-size-body) !important;
     font-family: 'Kanit', sans-serif;
     color: var(--text-main);
 

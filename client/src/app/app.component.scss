@@ -74,7 +74,7 @@ body {
   flex-direction: column;
   align-items: stretch;
   box-sizing: border-box;
-  max-width: 1200px;
+  max-width: 75rem;
   width: 100%;
   min-height: 100%;
 }
@@ -108,10 +108,10 @@ body {
   }
 
   mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
-    line-height: 18px;
+    font-size: 1.125rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    line-height: 1.125rem;
     color: var(--text-main);
   }
 }

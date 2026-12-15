@@ -126,14 +126,14 @@
 
         mat-icon {
           margin: 0 0 4px !important;
-          font-size: 22px !important;
-          width: 22px !important;
-          height: 22px !important;
+          font-size: 1.375rem !important;
+          width: 1.375rem !important;
+          height: 1.375rem !important;
         }
 
         span {
           display: block;
-          font-size: 11px !important;
+          font-size: var(--font-size-caption) !important;
           text-align: center;
           white-space: normal;
         }

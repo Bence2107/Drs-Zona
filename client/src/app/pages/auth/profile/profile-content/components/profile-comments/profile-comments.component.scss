@@ -1,6 +1,6 @@
 .comments-wrapper {
   width: 100%;
-  max-width: 1600px;
+  max-width: 100rem;
   margin: 1rem auto;
   font-family: 'Kanit', cursive;
   background-color: var(--primary-bg);
@@ -33,9 +33,9 @@
   text-align: center;
 
   mat-icon {
-    font-size: 48px;
-    width: 48px;
-    height: 48px;
+    font-size: 3rem;
+    width: 3rem;
+    height: 3rem;
     margin-bottom: 16px;
     opacity: 0.5;
   }

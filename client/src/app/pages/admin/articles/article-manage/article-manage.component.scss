@@ -5,7 +5,7 @@ main {
 }
 
 .container {
-  max-width: 860px;
+  max-width: 53.75rem;
   margin: 0 auto;
   width: 95%;
   font-family: 'Kanit', cursive;
@@ -99,9 +99,9 @@ main {
     color: var(--mat-primary, #e10600);
 
     mat-icon {
-      font-size: 18px;
-      width: 18px;
-      height: 18px;
+      font-size: 1.125rem;
+      width: 1.125rem;
+      height: 1.125rem;
     }
   }
 }

@@ -1,6 +1,6 @@
 .detail-container {
   padding: 2rem;
-  max-width: 1200px;
+  max-width: 75rem;
   margin: 0 auto;
   animation: fadeIn 0.2s ease-out;
 }
@@ -42,7 +42,7 @@ app-session-picker {
   gap: 8px;
 
   .car-number {
-    font-size: 11px;
+    font-size: var(--font-size-caption);
     color: var(--text-secondary);
     min-width: 28px;
   }
