@@ -28,19 +28,20 @@ body {
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --color-bg-gradient: radial-gradient(
-    circle,
-    rgba(248, 244, 244, 1) 0%,
-    rgba(237, 235, 235, 1) 100%
-  );
-  --color-bg: #f8f4f4;
-  --color-surface: #eae3e3;
+  --color-bg-gradient: radial-gradient(circle, #f7f5f3 0%, #efece9 100%);
+  --color-bg: #f7f5f3;
+  --color-surface: #ebe7e4;
   --color-surface-raised: #ffffff;
-  --color-text: #000000;
-  --color-text-muted: #606060;
-  --color-border: #d7dade;
-  --color-hover: #f0f0f0;
+  --color-text: #1c1a19;
+  --color-text-muted: #5f5a56;
+  --color-border: #d9d4d0;
+  --color-hover: #f0edea;
+  // The brand red is under 4.5:1 for small text and white labels, so text and fills use darker
+  // shades. --color-accent stays for the logo, indicators and other non-text marks.
   --color-accent: #f8274f;
+  --color-accent-text: #c8143b;
+  --color-accent-fill: #d6183f;
+  --color-on-accent: #ffffff;
   --color-accent-selected: #f85271;
 }
 
@@ -55,6 +56,9 @@ body {
   --color-border: #333333;
   --color-hover: #2d2d3a;
   --color-accent: #f8274f;
+  --color-accent-text: #ff5c7a;
+  --color-accent-fill: #d6183f;
+  --color-on-accent: #ffffff;
   --color-accent-selected: #fb395c;
 }
 
@@ -131,25 +135,25 @@ app-root {
 
 @include mat.button-overrides(
   (
-    filled-container-color: var(--color-accent),
-    filled-label-text-color: white,
-    outlined-ripple-color: rgba(165, 0, 0, 0.2),
+    filled-container-color: var(--color-accent-fill),
+    filled-label-text-color: var(--color-on-accent),
+    outlined-ripple-color: color-mix(in srgb, var(--color-accent) 20%, transparent),
 
-    text-label-text-color: var(--color-accent),
-    text-ripple-color: rgba(165, 0, 0, 0.2),
-    text-state-layer-color: var(--color-accent),
+    text-label-text-color: var(--color-accent-text),
+    text-ripple-color: color-mix(in srgb, var(--color-accent) 20%, transparent),
+    text-state-layer-color: var(--color-accent-text),
     text-hover-state-layer-opacity: 0.05,
   )
 );
 
 @include mat.fab-overrides(
   (
-    container-color: var(--color-accent),
-    foreground-color: white,
-    state-layer-color: white,
+    container-color: var(--color-accent-fill),
+    foreground-color: var(--color-on-accent),
+    state-layer-color: var(--color-on-accent),
     container-shape: 50%,
-    small-container-color: var(--color-accent),
-    small-foreground-color: white,
+    small-container-color: var(--color-accent-fill),
+    small-foreground-color: var(--color-on-accent),
   )
 );
 
@@ -164,27 +168,27 @@ app-root {
 
 @include mat.slide-toggle-overrides(
   (
-    selected-handle-color: #ffffff,
-    selected-track-color: #15161d,
-    selected-icon-color: #15161d,
-    selected-pressed-handle-color: #ffffff,
+    selected-handle-color: var(--color-on-accent),
+    selected-track-color: var(--color-accent-fill),
+    selected-icon-color: var(--color-accent-fill),
+    selected-pressed-handle-color: var(--color-on-accent),
 
-    selected-hover-track-color: #15161d,
-    selected-focus-track-color: #15161d,
-    selected-pressed-track-color: #15161d,
+    selected-hover-track-color: var(--color-accent-fill),
+    selected-focus-track-color: var(--color-accent-fill),
+    selected-pressed-track-color: var(--color-accent-fill),
 
-    unselected-handle-color: #15161d,
-    unselected-track-color: #e0e0e0,
-    unselected-icon-color: #ffffff,
+    unselected-handle-color: var(--color-text-muted),
+    unselected-track-color: var(--color-border),
+    unselected-icon-color: var(--color-surface-raised),
 
-    unselected-hover-track-color: #e0e0e0,
-    unselected-focus-track-color: #e0e0e0,
-    unselected-pressed-track-color: #e0e0e0,
+    unselected-hover-track-color: var(--color-border),
+    unselected-focus-track-color: var(--color-border),
+    unselected-pressed-track-color: var(--color-border),
 
-    selected-hover-state-layer-color: rgba(0, 0, 0, 0.05),
-    selected-focus-state-layer-color: rgba(0, 0, 0, 0.1),
-    unselected-hover-state-layer-color: rgba(0, 0, 0, 0.05),
-    unselected-focus-state-layer-color: rgba(0, 0, 0, 0.1),
+    selected-hover-state-layer-color: color-mix(in srgb, var(--color-text) 5%, transparent),
+    selected-focus-state-layer-color: color-mix(in srgb, var(--color-text) 10%, transparent),
+    unselected-hover-state-layer-color: color-mix(in srgb, var(--color-text) 5%, transparent),
+    unselected-focus-state-layer-color: color-mix(in srgb, var(--color-text) 10%, transparent),
   )
 );
 
@@ -192,17 +196,17 @@ app-root {
   (
     filled-container-color: var(--color-bg),
 
-    filled-input-text-color: var(--color-accent),
+    filled-input-text-color: var(--color-accent-text),
     filled-input-text-placeholder-color: var(--color-text-muted),
     filled-label-text-color: var(--color-text-muted),
-    filled-focus-label-text-color: var(--color-accent),
+    filled-focus-label-text-color: var(--color-accent-text),
 
     filled-active-indicator-color: var(--color-border),
     filled-focus-active-indicator-color: var(--color-accent),
     filled-hover-active-indicator-color: var(--color-text),
 
     outlined-label-text-color: var(--color-text-muted),
-    outlined-focus-label-text-color: var(--color-accent),
+    outlined-focus-label-text-color: var(--color-accent-text),
     outlined-input-text-color: var(--color-text),
     outlined-outline-color: var(--color-border),
     outlined-focus-outline-color: var(--color-accent),
@@ -214,14 +218,14 @@ app-root {
     divider-color: var(--color-accent),
 
     active-focus-indicator-color: var(--color-accent),
-    active-focus-label-text-color: var(--color-accent),
-    active-hover-indicator-color: red,
-    active-hover-label-text-color: red,
+    active-focus-label-text-color: var(--color-accent-text),
+    active-hover-indicator-color: var(--color-accent),
+    active-hover-label-text-color: var(--color-accent-text),
     active-indicator-color: var(--color-accent),
-    active-label-text-color: var(--color-accent),
+    active-label-text-color: var(--color-accent-text),
 
-    inactive-focus-label-text-color: red,
-    inactive-hover-label-text-color: var(--color-accent),
+    inactive-focus-label-text-color: var(--color-accent-text),
+    inactive-hover-label-text-color: var(--color-accent-text),
     inactive-label-text-color: var(--color-text),
   )
 );
@@ -238,9 +242,9 @@ app-root {
 @include mat.button-toggle-overrides(
   (
     background-color: var(--color-surface),
-    selected-state-background-color: var(--color-accent),
+    selected-state-background-color: var(--color-accent-fill),
     text-color: var(--color-text),
-    selected-state-text-color: var(--color-text),
+    selected-state-text-color: var(--color-on-accent),
     divider-color: var(--color-border),
     state-layer-color: var(--color-text),
     hover-state-layer-opacity: 0.12,
@@ -315,26 +319,26 @@ app-root {
 
 @include mat.checkbox-overrides(
   (
-    selected-icon-color: var(--color-accent),
-    selected-hover-icon-color: darkred,
-    selected-focus-icon-color: var(--color-accent),
-    selected-pressed-icon-color: var(--color-accent),
+    selected-icon-color: var(--color-accent-fill),
+    selected-hover-icon-color: var(--color-accent-text),
+    selected-focus-icon-color: var(--color-accent-fill),
+    selected-pressed-icon-color: var(--color-accent-fill),
 
     selected-focus-state-layer-color: var(--color-accent),
-    selected-hover-state-layer-color: rgba(255, 0, 0, 0.04),
-    selected-pressed-state-layer-color: rgba(255, 0, 0, 0.1),
+    selected-hover-state-layer-color: color-mix(in srgb, var(--color-accent) 4%, transparent),
+    selected-pressed-state-layer-color: color-mix(in srgb, var(--color-accent) 10%, transparent),
 
-    selected-checkmark-color: white,
+    selected-checkmark-color: var(--color-on-accent),
   )
 );
 
 @include mat.select-overrides(
   (
     panel-background-color: var(--color-surface),
-    enabled-trigger-text-color: var(--color-accent),
+    enabled-trigger-text-color: var(--color-accent-text),
     disabled-trigger-text-color: var(--color-text),
-    placeholder-text-color: var(--color-accent),
-    focused-arrow-color: var(--color-accent),
+    placeholder-text-color: var(--color-accent-text),
+    focused-arrow-color: var(--color-accent-text),
   )
 );
 
@@ -342,7 +346,7 @@ app-root {
   (
     label-text-color: var(--color-text),
     selected-state-layer-color: transparent,
-    selected-state-label-text-color: var(--color-accent),
+    selected-state-label-text-color: var(--color-accent-text),
     hover-state-layer-color: var(--color-accent),
     focus-state-layer-color: var(--color-accent-selected),
   )
@@ -351,7 +355,7 @@ app-root {
 @include mat.table-overrides(
   (
     background-color: var(--color-bg),
-    header-headline-color: var(--color-accent),
+    header-headline-color: var(--color-accent-text),
     row-item-label-text-color: var(--color-text),
   )
 );
@@ -389,10 +393,10 @@ mat-option.mat-mdc-option .mat-pseudo-checkbox,
     }
 
     &.mdc-list-item--selected {
-      background-color: var(--color-accent) !important;
+      background-color: var(--color-accent-fill) !important;
 
       .mdc-list-item__primary-text {
-        color: white !important;
+        color: var(--color-on-accent) !important;
       }
     }
 
