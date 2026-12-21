@@ -59,9 +59,9 @@
   },
   "lint-staged": {
     "*.{ts,html}": [
-      "eslint --fix --no-warn-ignored",
-      "prettier --write"
+      "node node_modules/eslint/bin/eslint.js --fix --no-warn-ignored",
+      "node node_modules/prettier/bin/prettier.cjs --write"
     ],
-    "*.{scss,css,json,md,js,mjs,cjs,yml,yaml}": "prettier --write"
+    "*.{scss,css,json,md,js,mjs,cjs,yml,yaml}": "node node_modules/prettier/bin/prettier.cjs --write"
   }
 }
