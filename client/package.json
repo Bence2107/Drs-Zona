@@ -42,6 +42,7 @@
     "@angular/cli": "^21.2.32",
     "@angular/compiler-cli": "^21.2.27",
     "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
     "@types/uuid": "^10.0.0",
     "@vitest/coverage-v8": "^4.1.12",
     "angular-eslint": "21.4.0",

@@ -92,7 +92,7 @@ UI text is translated with [Transloco](https://jsverse.gitbook.io/transloco):
 | `public/i18n/en.json`       | Public pages in English, with the same keys |
 | `public/i18n/admin/hu.json` | Admin pages, which are only in Hungarian    |
 
-A key that exists in only one of `hu.json` and `en.json` fails the tests.
+The tests fail when a key exists in only one of `hu.json` and `en.json`, and when text with Hungarian accents is written directly in a template or TypeScript file. Folders that still have such text are on the allowlist in `src/app/i18n/no-inline-hungarian.spec.ts`.
 
 The language saved in `localStorage.language` wins. Without one, a Hungarian browser gets Hungarian and every other browser gets English. In code, read the language from `LanguageService` and change it with `use()`.
 
