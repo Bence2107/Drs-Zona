@@ -1,0 +1,10 @@
+{
+  "paginator": {
+    "itemsPerPage": "Elemek oldalanként:",
+    "nextPage": "Következő oldal",
+    "previousPage": "Előző oldal",
+    "firstPage": "Első oldal",
+    "lastPage": "Utolsó oldal",
+    "range": "{{page}} / {{total}}. oldal"
+  }
+}

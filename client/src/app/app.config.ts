@@ -4,15 +4,12 @@ import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
 import { provideApiConfiguration } from './api/api-configuration';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import localeHu from '@angular/common/locales/hu';
-import { registerLocaleData } from '@angular/common';
 import { authInterceptor } from './interceptors/auth.interceptor';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatPaginatorIntl } from '@angular/material/paginator';
-import { getHungarianPaginatorIntl } from './shared/getHungarianPaginator';
+import { TranslatedPaginatorIntl } from './services/translated-paginator-intl';
 import { errorInterceptor } from './services/error-interceptor.service';
-
-registerLocaleData(localeHu);
+import { provideI18n } from './i18n/provide-i18n';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -33,7 +30,9 @@ export const appConfig: ApplicationConfig = {
     ),
     // Relative URLs: the dev proxy forwards them to the API on whatever port it runs, prod serves both from one origin
     provideApiConfiguration(''),
+    provideI18n(),
+    // Cannot change at runtime; only the datepickers of the Hungarian-only admin dialogs still read it
     { provide: LOCALE_ID, useValue: 'hu-HU' },
-    { provide: MatPaginatorIntl, useValue: getHungarianPaginatorIntl() },
+    { provide: MatPaginatorIntl, useClass: TranslatedPaginatorIntl },
   ],
 };

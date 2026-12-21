@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { provideTranslocoScope } from '@jsverse/transloco';
 import { HomeComponent } from './pages/home/home.component';
 import { ArticlesComponent } from './pages/articles/articles.component';
 import { ArticleComponent } from './pages/article/article.component';
@@ -31,6 +32,7 @@ export const routes: Routes = [
   {
     path: 'admin',
     canActivate: [editorGuard],
+    providers: [provideTranslocoScope('admin')],
     children: [
       { path: 'championships', component: ChampionshipsComponent },
       { path: 'participations', component: ParticipationsComponent },
@@ -53,6 +55,7 @@ export const routes: Routes = [
   {
     path: 'admin/articles',
     canActivate: [authorGuard],
+    providers: [provideTranslocoScope('admin')],
     children: [
       { path: 'create', component: ArticleManageComponent },
       { path: 'update/:slug', component: ArticleManageComponent },
