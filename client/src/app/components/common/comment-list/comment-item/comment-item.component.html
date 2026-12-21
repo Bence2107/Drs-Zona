@@ -12,7 +12,7 @@
       <div class="comment-header">
         <span class="author-name">{{ comment.username }}</span>
         <span class="dot-separator">•</span>
-        <span class="timestamp">{{ comment.dateCreated | date: 'yyyy.MM.dd HH:mm' }}</span>
+        <span class="timestamp">{{ comment.dateCreated | localDate: 'dateTime' }}</span>
       </div>
       <div class="comment-body">
         @if (!isEditing) {
