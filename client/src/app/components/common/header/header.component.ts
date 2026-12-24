@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, inject, OnInit, Output } from '@angular/core';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatButton, MatIconButton } from '@angular/material/button';
 
@@ -12,6 +12,7 @@ import { ConnectionService } from '../../../services/api/connection-service.serv
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { profileAvatar } from '../../../shared/avatar';
 import { NAV_LINKS } from '../../../shared/nav-links';
+import { ThemeService } from '../../../services/theme.service';
 
 @Component({
   selector: 'app-header',
@@ -34,7 +35,7 @@ import { NAV_LINKS } from '../../../shared/nav-links';
 export class HeaderComponent implements OnInit {
   // A copy: under the unit-test build the shared array assigned as is reads back as undefined.
   protected readonly navLinks = [...NAV_LINKS];
-  isDarkMode: boolean = localStorage.getItem('theme') === 'dark';
+  private readonly themeService = inject(ThemeService);
 
   @Output() toggleSidenav = new EventEmitter<void>();
   isScreenSmall = false;
@@ -76,7 +77,7 @@ export class HeaderComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.initializeTheme();
+    this.themeService.restore();
     this.verifyServerAndAuth();
   }
 
@@ -102,17 +103,12 @@ export class HeaderComponent implements OnInit {
     this.toggleSidenav.emit();
   }
 
-  private initializeTheme(): void {
-    const savedTheme = localStorage.getItem('theme') ?? 'light';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    this.isDarkMode = savedTheme === 'dark';
+  get isDarkMode(): boolean {
+    return this.themeService.theme() === 'dark';
   }
 
   toggleTheme() {
-    this.isDarkMode = !this.isDarkMode;
-    const theme = this.isDarkMode ? 'dark' : 'light';
-    localStorage.setItem('theme', theme);
-    document.documentElement.setAttribute('data-theme', theme);
+    this.themeService.use(this.isDarkMode ? 'light' : 'dark');
   }
 
   isLoggedIn() {
