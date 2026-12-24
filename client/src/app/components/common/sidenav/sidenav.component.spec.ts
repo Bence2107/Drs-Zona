@@ -6,10 +6,13 @@ import { of } from 'rxjs';
 import { SidenavComponent } from './sidenav.component';
 import { AuthService } from '../../../services/api/auth.service';
 import { SeriesService } from '../../../services/api/series.service';
+import { TranslocoService } from '@jsverse/transloco';
+import { translocoTesting } from '../../../i18n/transloco-testing';
 
 describe('SidenavComponent', () => {
   async function render(inputs: { mobileOverlay?: boolean; smallScreen?: boolean }) {
     TestBed.configureTestingModule({
+      imports: [translocoTesting()],
       providers: [
         provideRouter([]),
         provideNoopAnimations(),
@@ -54,5 +57,17 @@ describe('SidenavComponent', () => {
     el.querySelector<HTMLElement>('li')!.click();
 
     expect(navigated).toHaveBeenCalledTimes(1);
+  });
+
+  it('switches its texts to English', async () => {
+    const { fixture, el, texts } = await render({ mobileOverlay: true, smallScreen: true });
+
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(texts()).toContain('Log in');
+    expect(el.textContent).toContain('CATEGORIES');
+    expect(el.textContent).toContain('OFFICIAL SITES');
   });
 });

@@ -6,5 +6,23 @@
     "firstPage": "Első oldal",
     "lastPage": "Utolsó oldal",
     "range": "{{page}} / {{total}}. oldal"
+  },
+  "account": {
+    "profile": "Profilom",
+    "myArticles": "Cikkeim",
+    "logout": "Kijelentkezés",
+    "login": "Bejelentkezés",
+    "loginHint": "Jelentkezz be!"
+  },
+  "header": {
+    "lightMode": "Világos mód",
+    "darkMode": "Sötét mód",
+    "switchToLight": "Váltás világos módra",
+    "switchToDark": "Váltás sötét módra"
+  },
+  "sidenav": {
+    "user": "Felhasználó",
+    "categories": "KATEGÓRIÁK",
+    "officialSites": "HIVATALOS OLDALAK"
   }
 }

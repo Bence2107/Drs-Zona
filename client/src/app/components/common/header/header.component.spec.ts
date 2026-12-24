@@ -5,6 +5,8 @@ import { By } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { TranslocoService } from '@jsverse/transloco';
+import { translocoTesting } from '../../../i18n/transloco-testing';
 
 describe('HeaderComponent - US-05: Dark/Light Mode Toggle', () => {
   let component: HeaderComponent;
@@ -16,7 +18,7 @@ describe('HeaderComponent - US-05: Dark/Light Mode Toggle', () => {
     localStorage.clear();
 
     await TestBed.configureTestingModule({
-      imports: [HeaderComponent, BrowserAnimationsModule],
+      imports: [HeaderComponent, BrowserAnimationsModule, translocoTesting()],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
@@ -68,7 +70,7 @@ describe('HeaderComponent - US-05: Dark/Light Mode Toggle', () => {
 describe('HeaderComponent - main links', () => {
   it('shows the shared main links on wide screens', async () => {
     TestBed.configureTestingModule({
-      imports: [HeaderComponent, BrowserAnimationsModule],
+      imports: [HeaderComponent, BrowserAnimationsModule, translocoTesting()],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
     const fixture = TestBed.createComponent(HeaderComponent);
@@ -79,5 +81,26 @@ describe('HeaderComponent - main links', () => {
       (fixture.nativeElement as HTMLElement).querySelectorAll('.nav_links li a'),
     ).map((a) => a.textContent?.trim());
     expect(labels).toEqual(['Főoldal', 'Hírek', 'Összefoglalók', 'Eredmények']);
+  });
+});
+
+describe('HeaderComponent - translations', () => {
+  it('labels the theme toggle in the active language', async () => {
+    localStorage.clear();
+    TestBed.configureTestingModule({
+      imports: [HeaderComponent, BrowserAnimationsModule, translocoTesting()],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+    });
+    const fixture = TestBed.createComponent(HeaderComponent);
+    fixture.detectChanges();
+    const toggle = () =>
+      (fixture.nativeElement as HTMLElement).querySelector('.theme-toggle')?.ariaLabel;
+    expect(toggle()).toBe('Váltás sötét módra');
+
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(toggle()).toBe('Switch to dark mode');
   });
 });

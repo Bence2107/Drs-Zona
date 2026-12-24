@@ -1,4 +1,4 @@
-<ul class="nav-list">
+<ul class="nav-list" *transloco="let t">
   @if (mobileOverlay()) {
     @for (link of navLinks; track link.path) {
       <li [routerLink]="link.path" routerLinkActive="activeLink" (click)="navigated.emit()">
@@ -15,7 +15,7 @@
           <mat-expansion-panel-header>
             <mat-panel-title class="nav-panel-title">
               <mat-icon>person</mat-icon>
-              <span>Felhasználó</span>
+              <span>{{ t('sidenav.user') }}</span>
             </mat-panel-title>
           </mat-expansion-panel-header>
 
@@ -26,7 +26,7 @@
               (click)="navigated.emit()"
             >
               <mat-icon>manage_accounts</mat-icon>
-              <a>Profilom</a>
+              <a>{{ t('account.profile') }}</a>
             </li>
 
             @if (isAuthor()) {
@@ -36,7 +36,7 @@
                 (click)="navigated.emit()"
               >
                 <mat-icon>article</mat-icon>
-                <a>Cikkeim</a>
+                <a>{{ t('account.myArticles') }}</a>
               </li>
             }
 
@@ -44,7 +44,7 @@
 
             <li (click)="logout(); navigated.emit()" class="logout-item">
               <mat-icon class="warn-icon">logout</mat-icon>
-              <a>Kijelentkezés</a>
+              <a>{{ t('account.logout') }}</a>
             </li>
           </ul>
         </mat-expansion-panel>
@@ -52,7 +52,7 @@
     } @else {
       <li routerLink="auth" routerLinkActive="activeLink">
         <mat-icon>person</mat-icon>
-        <a>Bejelentkezés</a>
+        <a>{{ t('account.login') }}</a>
       </li>
     }
   }
@@ -63,7 +63,7 @@
   <mat-accordion multi="true" class="menu-accordion">
     <mat-expansion-panel expanded="true" class="menu-panel">
       <mat-expansion-panel-header>
-        <mat-panel-title class="panel-title">KATEGÓRIÁK</mat-panel-title>
+        <mat-panel-title class="panel-title">{{ t('sidenav.categories') }}</mat-panel-title>
       </mat-expansion-panel-header>
 
       <ul class="nav-list inner-list">
@@ -85,7 +85,7 @@
     </mat-expansion-panel>
     <mat-expansion-panel expanded="true" class="menu-panel">
       <mat-expansion-panel-header>
-        <mat-panel-title class="panel-title">HIVATALOS OLDALAK</mat-panel-title>
+        <mat-panel-title class="panel-title">{{ t('sidenav.officialSites') }}</mat-panel-title>
       </mat-expansion-panel-header>
 
       <ul class="nav-list inner-list">

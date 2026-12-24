@@ -6,5 +6,23 @@
     "firstPage": "First page",
     "lastPage": "Last page",
     "range": "Page {{page}} of {{total}}"
+  },
+  "account": {
+    "profile": "My profile",
+    "myArticles": "My articles",
+    "logout": "Log out",
+    "login": "Log in",
+    "loginHint": "Log in to your account"
+  },
+  "header": {
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
+  },
+  "sidenav": {
+    "user": "Account",
+    "categories": "CATEGORIES",
+    "officialSites": "OFFICIAL SITES"
   }
 }

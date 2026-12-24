@@ -13,6 +13,7 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { profileAvatar } from '../../../shared/avatar';
 import { NAV_LINKS } from '../../../shared/nav-links';
 import { ThemeService } from '../../../services/theme.service';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-header',
@@ -28,6 +29,7 @@ import { ThemeService } from '../../../services/theme.service';
     MatDivider,
     MatMenuTrigger,
     MatProgressSpinner,
+    TranslocoDirective,
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',

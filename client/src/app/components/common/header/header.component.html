@@ -1,5 +1,5 @@
 <meta charset="UTF-8" />
-<header>
+<header *transloco="let t">
   <button mat-icon-button class="header-menu-toggle" (click)="toggleSidebar()">
     <mat-icon>menu</mat-icon>
   </button>
@@ -48,13 +48,13 @@
         <mat-menu #userMenu="matMenu" class="header-menu">
           <button mat-menu-item class="header-menu-item" [routerLink]="['/profile']">
             <mat-icon>manage_accounts</mat-icon>
-            <span>Profilom</span>
+            <span>{{ t('account.profile') }}</span>
           </button>
 
           @if (isAuthor()) {
             <button mat-menu-item routerLink="/my-articles" class="header-menu-item">
               <mat-icon>article</mat-icon>
-              <span>Cikkeim</span>
+              <span>{{ t('account.myArticles') }}</span>
             </button>
           }
 
@@ -62,12 +62,17 @@
 
           <button mat-menu-item (click)="logout()" class="header-menu-item">
             <mat-icon color="warn">logout</mat-icon>
-            <span>Kijelentkezés</span>
+            <span>{{ t('account.logout') }}</span>
           </button>
         </mat-menu>
       } @else if (!isAuthLoading && !isAvatarLoading) {
-        <button matTooltip="Jelentkezz be!" class="login-button" routerLink="/auth" mat-flat-button>
-          Bejelentkezés
+        <button
+          [matTooltip]="t('account.loginHint')"
+          class="login-button"
+          routerLink="/auth"
+          mat-flat-button
+        >
+          {{ t('account.login') }}
         </button>
       }
     </div>
@@ -76,8 +81,8 @@
     mat-icon-button
     class="theme-toggle"
     (click)="toggleTheme()"
-    [matTooltip]="isDarkMode ? 'Világos mód' : 'Sötét mód'"
-    [attr.aria-label]="isDarkMode ? 'Váltás világos módra' : 'Váltás sötét módra'"
+    [matTooltip]="isDarkMode ? t('header.lightMode') : t('header.darkMode')"
+    [attr.aria-label]="isDarkMode ? t('header.switchToLight') : t('header.switchToDark')"
   >
     <mat-icon>{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
   </button>

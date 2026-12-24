@@ -12,6 +12,7 @@ import { AuthService } from '../../../services/api/auth.service';
 import { SeriesService } from '../../../services/api/series.service';
 import { SeriesListDto } from '../../../api/models/series-list-dto';
 import { NAV_LINKS } from '../../../shared/nav-links';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 /** The contents of the side menu: main links and user menu on narrow screens, series, official sites. */
 @Component({
@@ -25,6 +26,7 @@ import { NAV_LINKS } from '../../../shared/nav-links';
     MatExpansionPanel,
     MatExpansionPanelHeader,
     MatExpansionPanelTitle,
+    TranslocoDirective,
   ],
   templateUrl: './sidenav.component.html',
   styleUrl: './sidenav.component.scss',
