@@ -5,10 +5,11 @@ import { signal } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { GrandsPrixService } from '../../../../services/api/grands-prix.service';
 import { ImagePreloadService } from '../../../../services/image-preload.service';
+import { LocalDatePipe } from '../../../../pipes/local-date.pipe';
 
 @Component({
   selector: 'app-circuit-info',
-  imports: [LoadingStateComponent, MatIcon],
+  imports: [LoadingStateComponent, LocalDatePipe, MatIcon],
   templateUrl: './circuit-info.component.html',
   styleUrl: './circuit-info.component.scss',
 })
@@ -53,9 +54,5 @@ export class CircuitInfoComponent implements OnChanges {
 
   formatLength(length: number): string {
     return length.toFixed(3) + ' km';
-  }
-
-  formatDate(dateStr: string): string {
-    return new Date(dateStr).toLocaleDateString('hu-HU', { month: 'short', day: 'numeric' });
   }
 }

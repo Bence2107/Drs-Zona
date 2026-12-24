@@ -11,6 +11,6 @@
     }
     <h2 class="news-label">{{ item.title }}</h2>
     <p class="news-desc">{{ item.lead }}</p>
-    <p class="news-date">{{ item.datePublished | date: 'yyyy. MMMM d. – HH:mm' }}</p>
+    <p class="news-date">{{ item.datePublished | localDate: 'longDateTime' }}</p>
   </mat-card-content>
 </mat-card>

@@ -1,21 +1,21 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { UserProfileResponse } from '../../../../../../api/models/user-profile-response';
 import { MatCard } from '@angular/material/card';
 import { MatList, MatListItem } from '@angular/material/list';
 import { MatIcon } from '@angular/material/icon';
-import { DatePipe } from '@angular/common';
+import { LocalDatePipe } from '../../../../../../pipes/local-date.pipe';
 
 @Component({
   selector: 'app-profile-general',
   imports: [MatCard, MatListItem, MatList, MatIcon],
-  providers: [DatePipe],
+  providers: [LocalDatePipe],
   templateUrl: './profile-general.component.html',
   styleUrl: './profile-general.component.scss',
 })
 export class ProfileGeneralComponent {
   @Input() userData: UserProfileResponse | null = null;
 
-  constructor(private datePipe: DatePipe) {}
+  private readonly localDate = inject(LocalDatePipe);
 
   get profileFields() {
     return [
@@ -24,7 +24,7 @@ export class ProfileGeneralComponent {
       { label: 'Email Cím:', value: this.userData?.email, icon: 'email' },
       {
         label: 'Létrehozva:',
-        value: this.datePipe.transform(this.userData?.createdAt, 'yyyy. MM. dd. HH:mm'),
+        value: this.localDate.transform(this.userData?.createdAt, 'spacedDateTime'),
         icon: 'calendar_today',
       },
     ];

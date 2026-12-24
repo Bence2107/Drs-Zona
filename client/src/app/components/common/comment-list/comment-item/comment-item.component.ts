@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { UIComment } from '../../../../models/ui-comment';
 import { CommentService } from '../../../../services/api/comment.service';
-import { DatePipe } from '@angular/common';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import {
@@ -20,13 +19,14 @@ import { HttpValidationError } from '../../../../services/error-interceptor.serv
 import { avatarOrDefault, profileAvatar } from '../../../../shared/avatar';
 import { CommentComposerComponent } from '../../comment-composer/comment-composer.component';
 import { AutoResizeDirective } from '../../../../directives/auto-resize.directive';
+import { LocalDatePipe } from '../../../../pipes/local-date.pipe';
 
 @Component({
   selector: 'app-comment-item',
   imports: [
     CommentComposerComponent,
     AutoResizeDirective,
-    DatePipe,
+    LocalDatePipe,
     MatIconButton,
     MatIcon,
     MatExpansionPanel,

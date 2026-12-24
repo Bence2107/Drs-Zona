@@ -65,7 +65,8 @@ src/
 ├── app/
 │   ├── api/            Generated API client, do not edit
 │   ├── services/api/   Services built on the generated client, one per area
-│   ├── services/       Error interceptor, form error and image preload helpers
+│   ├── services/       Language choice, error interceptor, form error and image preload helpers
+│   ├── i18n/           Transloco setup and the translation file checks
 │   ├── interceptors/   Adds the JWT to outgoing requests
 │   ├── guards/         Route guards for signed-in users, guests, authors and editors
 │   ├── components/     Shared UI: ui/ building blocks (loading and error states), common/ (header, lists), dialogs/
@@ -73,13 +74,27 @@ src/
 │   ├── directives/     Form directives
 │   ├── pipes/          Display pipes
 │   ├── models/         UI-only models
-│   ├── shared/         Shared helpers, such as the Hungarian paginator labels
+│   ├── shared/         Shared helpers, such as the main menu links
 │   ├── app.config.ts   Application providers
 │   └── app.routes.ts   Route table
 ├── index.html
 └── styles.scss         Global styles and the light and dark theme variables
-public/                 Static images and the favicon
+public/                 Static images, the favicon and the translation files (i18n/)
 ```
+
+## Translations
+
+UI text is translated with [Transloco](https://jsverse.gitbook.io/transloco):
+
+| File                        | Used for                                    |
+| --------------------------- | ------------------------------------------- |
+| `public/i18n/hu.json`       | Public pages in Hungarian                   |
+| `public/i18n/en.json`       | Public pages in English, with the same keys |
+| `public/i18n/admin/hu.json` | Admin pages, which are only in Hungarian    |
+
+The tests fail when a key exists in only one of `hu.json` and `en.json`, and when text with Hungarian accents is written directly in a template or TypeScript file. Folders that still have such text are on the allowlist in `src/app/i18n/no-inline-hungarian.spec.ts`.
+
+The language saved in `localStorage.language` wins. Without one, a Hungarian browser gets Hungarian and every other browser gets English. In code, read the language from `LanguageService` and change it with `use()`.
 
 ## API client
 

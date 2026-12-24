@@ -58,7 +58,8 @@
         <div class="stat-body">
           <span class="stat-label">Időszak</span>
           <span class="stat-value"
-            >{{ formatDate(gp.startTime!) }} – {{ formatDate(gp.endTime!) }}</span
+            >{{ gp.startTime | localDate: 'dayMonth' }} –
+            {{ gp.endTime | localDate: 'dayMonth' }}</span
           >
         </div>
       </div>

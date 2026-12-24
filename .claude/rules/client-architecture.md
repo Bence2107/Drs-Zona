@@ -59,8 +59,9 @@ These patterns apply to new code and to files the ticket already changes. Do not
 
 ## Language and locale
 
-- UI text is Hungarian. The app locale is `hu-HU` and the paginator labels come from `shared/getHungarianPaginator.ts`.
-- Format dates and numbers with Angular pipes so they follow the locale.
+- UI text comes from Transloco: `public/i18n/hu.json` and `en.json` with the same keys, and the Hungarian-only admin scope in `public/i18n/admin/hu.json`. Do not add inline text. Folders on the guard spec's allowlist still have some; when you change one, move its text to the translation files and take it off the list.
+- `LanguageService` owns the active language. Read its signals; do not read `localStorage` or `navigator.language` elsewhere.
+- Format dates with the `localDate` pipe and its named formats, not with `date` or `toLocaleDateString`.
 
 ## Dependencies
 

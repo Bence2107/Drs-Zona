@@ -14,7 +14,7 @@ From `CONTRIBUTING.md`, enforced by `.github/workflows/pr-policy.yml`:
 ## Code and docs style
 
 - **Comments explain why, never what.** Comment a constraint, an edge case or a decision that the code cannot show. No comments or XML docs that restate the code.
-- **Language:** code, comments, commits and docs are in English. Everything the user sees (UI text, validation and error messages from the API) is in Hungarian.
+- **Language:** code, comments, commits and docs are in English. UI text lives in the translation files, never in templates or TypeScript: public pages in Hungarian and English, admin pages in Hungarian only. Hungarian UI text uses the informal "te". Validation and error messages from the API are in Hungarian.
 - **READMEs describe local development only.** The repository is public: never add production server details (hosts, service units, deploy paths, credentials) to any file in it.
 - Keep `README.md`, `server/README.md` and `client/README.md` in sync when you change setup, scripts, configuration or ports.
 

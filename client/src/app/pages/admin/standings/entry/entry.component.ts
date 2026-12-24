@@ -14,9 +14,9 @@ import {
 } from '@angular/material/card';
 import { MatButton } from '@angular/material/button';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { DatePipe } from '@angular/common';
 import { SeriesLookupDto } from '../../../../api/models/series-lookup-dto';
 import { CountryFlagPipe } from '../../../../pipes/country-flag.pipe';
+import { LocalDatePipe } from '../../../../pipes/local-date.pipe';
 import { StandingsService } from '../../../../services/api/standings.service';
 import { YearLookupDto } from '../../../../api/models/year-lookup-dto';
 import { GrandPrixLookupDto } from '../../../../api/models/grand-prix-lookup-dto';
@@ -49,7 +49,7 @@ import { SeriesFilterComponent } from '../../../../components/common/series-filt
     MatCardActions,
     MatButton,
     RouterLink,
-    DatePipe,
+    LocalDatePipe,
     CountryFlagPipe,
   ],
   templateUrl: './entry.component.html',
