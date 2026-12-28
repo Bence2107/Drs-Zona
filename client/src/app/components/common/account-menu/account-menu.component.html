@@ -50,7 +50,7 @@
               [attr.aria-pressed]="option === language()"
               (click)="setLanguage(option)"
             >
-              <mat-icon>{{ option === language() ? 'check' : '' }}</mat-icon>
+              <mat-icon class="selected-dot">{{ option === language() ? 'circle' : '' }}</mat-icon>
               <span>{{ t('settings.languages.' + option) }}</span>
             </button>
           </li>
@@ -72,7 +72,9 @@
               [attr.aria-pressed]="option === themePreference()"
               (click)="setTheme(option)"
             >
-              <mat-icon>{{ option === themePreference() ? 'check' : '' }}</mat-icon>
+              <mat-icon class="selected-dot">{{
+                option === themePreference() ? 'circle' : ''
+              }}</mat-icon>
               <span>{{ t('settings.themes.' + option) }}</span>
             </button>
           </li>

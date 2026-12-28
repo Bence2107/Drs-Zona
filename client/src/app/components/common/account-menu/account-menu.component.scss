@@ -58,6 +58,21 @@
   outline-offset: -2px;
 }
 
+// The dot keeps the 24px icon box so the option labels stay aligned with the other rows
+.nav-list li mat-icon.selected-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.625rem;
+  color: var(--color-accent);
+}
+
+// Keyed on aria-pressed so the look always matches what assistive tech announces
+.nav-list li.link-row button[aria-pressed='true'] {
+  font-weight: 600;
+  color: var(--color-accent-text);
+}
+
 .logout-item button,
 .logout-item mat-icon {
   color: var(--color-accent-text) !important;
