@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { AdminPageComponent } from './admin-page.component';
+import { translocoTesting } from '../../../i18n/transloco-testing';
 
 @Component({
   imports: [AdminPageComponent],
@@ -27,7 +28,10 @@ class HostComponent {
 
 describe('AdminPageComponent', () => {
   async function render(loading: boolean, empty: boolean) {
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    TestBed.configureTestingModule({
+      imports: [translocoTesting()],
+      providers: [provideRouter([])],
+    });
     const fixture = TestBed.createComponent(HostComponent);
     fixture.componentInstance.loading.set(loading);
     fixture.componentInstance.empty.set(empty);

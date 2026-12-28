@@ -3,7 +3,12 @@
   @if (item.primaryImageUrl) {
     <img mat-card-image [src]="item.primaryImageUrl" [alt]="item.title" />
   } @else {
-    <img mat-card-image src="img/articles/image-not-found.png" alt="No image" />
+    <img
+      *transloco="let t"
+      mat-card-image
+      src="img/articles/image-not-found.png"
+      [alt]="t('common.noImage')"
+    />
   }
   <mat-card-content class="text-content">
     @if (item.tag) {

@@ -3,10 +3,14 @@ import { provideRouter } from '@angular/router';
 
 import { ArticleCardComponent } from './article-card.component';
 import { ArticleListDto } from '../../../api/models/article-list-dto';
+import { translocoTesting } from '../../../i18n/transloco-testing';
 
 describe('ArticleCardComponent', () => {
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    TestBed.configureTestingModule({
+      imports: [translocoTesting()],
+      providers: [provideRouter([])],
+    });
   });
 
   async function render(article: ArticleListDto, size?: 'lg' | 'md') {
@@ -38,6 +42,7 @@ describe('ArticleCardComponent', () => {
     const el = await render({ slug: 'x', title: 'X' }, 'md');
 
     expect(el.querySelector('img')?.getAttribute('src')).toBe('img/articles/image-not-found.png');
+    expect(el.querySelector('img')?.alt).toBe('Nincs kép');
     expect(el.querySelector('app-series-tag')).toBeNull();
     expect(el.classList).toContain('md');
   });

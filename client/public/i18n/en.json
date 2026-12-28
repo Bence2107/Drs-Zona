@@ -41,5 +41,19 @@
       "results": "Results"
     },
     "loggedOut": "Logged out"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "saving": "Saving...",
+    "back": "Back",
+    "retry": "Try again",
+    "noImage": "No image",
+    "editorPlaceholder": "Type your text here...",
+    "serverUnavailable": {
+      "title": "The server is currently unavailable",
+      "message": "Try again later or check your connection."
+    }
   }
 }

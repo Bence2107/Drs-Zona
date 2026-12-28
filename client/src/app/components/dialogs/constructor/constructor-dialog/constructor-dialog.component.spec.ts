@@ -6,6 +6,7 @@ import { ConstructorDialogComponent } from './constructor-dialog.component';
 import { ConstructorsService } from '../../../../services/api/constructors.service';
 import { BrandsService } from '../../../../services/api/brands.service';
 import { ConstructorDetailDto } from '../../../../api/models/constructor-detail-dto';
+import { translocoTesting } from '../../../../i18n/transloco-testing';
 
 describe('ConstructorDialogComponent', () => {
   const team: ConstructorDetailDto = {
@@ -34,6 +35,7 @@ describe('ConstructorDialogComponent', () => {
       updateConstructor: vi.fn(() => of({})),
     };
     TestBed.configureTestingModule({
+      imports: [translocoTesting()],
       providers: [
         { provide: ConstructorsService, useValue: constructorService },
         { provide: BrandsService, useValue: { getAllBrands: () => of([]) } },

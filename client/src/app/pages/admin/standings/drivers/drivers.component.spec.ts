@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { DriversComponent } from './drivers.component';
+import { translocoTesting } from '../../../../i18n/transloco-testing';
 
 describe('DriversComponent', () => {
   let component: DriversComponent;
@@ -9,7 +10,7 @@ describe('DriversComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DriversComponent],
+      imports: [DriversComponent, translocoTesting()],
       providers: [provideRouter([])],
     }).compileComponents();
 

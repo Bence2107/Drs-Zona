@@ -1,8 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
 import { DialogActionsComponent } from './dialog-actions.component';
+import { translocoTesting } from '../../../i18n/transloco-testing';
 
 describe('DialogActionsComponent', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ imports: [translocoTesting()] });
+  });
+
   async function render(inputs: Record<string, unknown>) {
     const fixture = TestBed.createComponent(DialogActionsComponent);
     for (const [name, value] of Object.entries({ submitLabel: 'Mentés', ...inputs })) {
@@ -37,6 +42,12 @@ describe('DialogActionsComponent', () => {
 
     expect(submit.textContent?.trim()).toBe('Létrehozás...');
     expect(submit.disabled).toBe(true);
+  });
+
+  it('has a default busy label', async () => {
+    const { submit } = await render({ submitting: true });
+
+    expect(submit.textContent?.trim()).toBe('Mentés...');
   });
 
   it('disables submit when told to', async () => {

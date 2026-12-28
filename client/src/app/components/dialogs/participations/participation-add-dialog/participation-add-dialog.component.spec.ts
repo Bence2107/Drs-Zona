@@ -4,6 +4,7 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 import { ParticipationAddDialogComponent } from './participation-add-dialog.component';
+import { translocoTesting } from '../../../../i18n/transloco-testing';
 
 describe('ParticipationAddDialogComponent', () => {
   let component: ParticipationAddDialogComponent;
@@ -11,7 +12,7 @@ describe('ParticipationAddDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ParticipationAddDialogComponent],
+      imports: [ParticipationAddDialogComponent, translocoTesting()],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),

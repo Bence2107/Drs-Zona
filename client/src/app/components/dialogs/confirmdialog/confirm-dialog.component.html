@@ -2,9 +2,9 @@
 <mat-dialog-content>
   {{ data.message }}
 </mat-dialog-content>
-<mat-dialog-actions align="end">
-  <button mat-button (click)="onNoClick()">{{ data.cancelText || 'Mégse' }}</button>
+<mat-dialog-actions align="end" *transloco="let t">
+  <button mat-button (click)="onNoClick()">{{ data.cancelText || t('common.cancel') }}</button>
   <button mat-flat-button color="warn" [mat-dialog-close]="true">
-    {{ data.confirmText || 'Törlés' }}
+    {{ data.confirmText || t('common.delete') }}
   </button>
 </mat-dialog-actions>

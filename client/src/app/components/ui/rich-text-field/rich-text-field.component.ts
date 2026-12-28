@@ -1,5 +1,6 @@
 import { Component, inject, input } from '@angular/core';
 import { ControlContainer, ReactiveFormsModule } from '@angular/forms';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { AngularEditorConfig, AngularEditorModule } from '@kolkov/angular-editor';
 
 export const EDITOR_CONFIG: AngularEditorConfig = {
@@ -13,7 +14,6 @@ export const EDITOR_CONFIG: AngularEditorConfig = {
   translate: 'yes',
   enableToolbar: true,
   showToolbar: true,
-  placeholder: 'Írd be a szöveget ide...',
   defaultParagraphSeparator: 'p',
   defaultFontName: ' Roboto, Helvetica Neue, sans-serif;',
   defaultFontSize: '',
@@ -31,7 +31,7 @@ export const EDITOR_CONFIG: AngularEditorConfig = {
  */
 @Component({
   selector: 'app-rich-text-field',
-  imports: [ReactiveFormsModule, AngularEditorModule],
+  imports: [ReactiveFormsModule, AngularEditorModule, TranslocoDirective],
   templateUrl: './rich-text-field.component.html',
   styleUrl: './rich-text-field.component.scss',
   // Hands the parent's form group (or formGroupName) to formControlName in this template.

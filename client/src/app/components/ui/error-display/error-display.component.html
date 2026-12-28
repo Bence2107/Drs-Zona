@@ -1,7 +1,7 @@
-<div class="server-error-container">
+<div class="server-error-container" *transloco="let t">
   <mat-icon color="warn" class="error-icon">cloud_off</mat-icon>
-  <h2>{{ title }}</h2>
-  <p>{{ message }}</p>
+  <h2>{{ title() ?? t('common.serverUnavailable.title') }}</h2>
+  <p>{{ message() ?? t('common.serverUnavailable.message') }}</p>
 
-  <button mat-flat-button (click)="onRetry()">Újrapróbálkozás</button>
+  <button mat-flat-button (click)="onRetry()">{{ t('common.retry') }}</button>
 </div>
