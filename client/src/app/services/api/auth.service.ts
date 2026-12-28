@@ -2,6 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { AuthResponse } from '../../api/models/auth-response';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
 import { LoginRequest } from '../../api/models/login-request';
 import { Observable, tap } from 'rxjs';
 import {
@@ -37,6 +38,7 @@ export class AuthService {
   private readonly router = inject(Router);
   private readonly apiConfig = inject(ApiConfiguration);
   private readonly notification = inject(NotificationService);
+  private readonly transloco = inject(TranslocoService);
 
   register(request: RegisterRequest): Observable<AuthResponse> {
     return apiAuthRegisterPost$Json(this.http, this.apiConfig.rootUrl, { body: request }).pipe(
@@ -61,7 +63,7 @@ export class AuthService {
   }
 
   logout(): void {
-    this.notification.show('Kijelentkezve');
+    this.notification.show(this.transloco.translate('shell.loggedOut'));
     apiAuthLogoutPost(this.http, this.apiConfig.rootUrl).subscribe({
       complete: () => {
         this.clearSession();

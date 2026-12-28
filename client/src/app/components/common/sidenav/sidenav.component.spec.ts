@@ -80,7 +80,9 @@ describe('SidenavComponent', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    expect(texts()).toContain('Log in');
+    expect(texts()).toEqual(
+      expect.arrayContaining(['Home', 'News', 'Reviews', 'Results', 'Log in']),
+    );
     expect(el.textContent).toContain('CATEGORIES');
     expect(el.textContent).toContain('OFFICIAL SITES');
   });

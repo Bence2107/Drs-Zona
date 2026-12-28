@@ -3,6 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
 import { AuthService } from './auth.service';
+import { translocoTesting } from '../../i18n/transloco-testing';
 import { NotificationService } from '../notification.service';
 
 describe('AuthServiceService', () => {
@@ -13,6 +14,7 @@ describe('AuthServiceService', () => {
   beforeEach(() => {
     show.mockReset();
     TestBed.configureTestingModule({
+      imports: [translocoTesting()],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),

@@ -28,7 +28,6 @@ const ALLOWED = [
   'pages/home',
   'pages/serie',
   'pages/standings',
-  'shared/nav-links.ts',
 ];
 
 function isAllowed(file: string): boolean {

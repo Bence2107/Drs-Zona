@@ -14,7 +14,7 @@
       <ul class="nav_links">
         @for (link of navLinks; track link.path) {
           <li routerLinkActive="activeLink" [routerLink]="link.path">
-            <a routerLinkActive="activeLink">{{ link.label }}</a>
+            <a routerLinkActive="activeLink">{{ t(link.labelKey) }}</a>
             <mat-icon routerLinkActive="activeLink">{{ link.icon }}</mat-icon>
           </li>
         }
@@ -53,7 +53,7 @@
         >
           <img
             [src]="avatarUrl"
-            alt="avatar"
+            [alt]="t('sidenav.user')"
             class="account-icon"
             (load)="onAvatarLoad()"
             (error)="onAvatarError()"

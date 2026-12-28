@@ -5,6 +5,7 @@ import { provideRouter } from '@angular/router';
 
 import { CommentItemComponent } from './comment-item.component';
 import { UIComment } from '../../../../models/ui-comment';
+import { translocoTesting } from '../../../../i18n/transloco-testing';
 
 describe('CommentItemComponent', () => {
   let component: CommentItemComponent;
@@ -21,7 +22,7 @@ describe('CommentItemComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CommentItemComponent],
+      imports: [CommentItemComponent, translocoTesting()],
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     }).compileComponents();
 

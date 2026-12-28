@@ -32,5 +32,14 @@
       "dark": "Dark",
       "system": "System"
     }
+  },
+  "shell": {
+    "nav": {
+      "home": "Home",
+      "news": "News",
+      "reviews": "Reviews",
+      "results": "Results"
+    },
+    "loggedOut": "Logged out"
   }
 }

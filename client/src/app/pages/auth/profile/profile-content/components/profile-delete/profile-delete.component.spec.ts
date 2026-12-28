@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ProfileDeleteComponent } from './profile-delete.component';
+import { translocoTesting } from '../../../../../../i18n/transloco-testing';
 
 describe('ProfileDeleteComponent', () => {
   let component: ProfileDeleteComponent;
@@ -8,7 +9,7 @@ describe('ProfileDeleteComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProfileDeleteComponent],
+      imports: [ProfileDeleteComponent, translocoTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProfileDeleteComponent);

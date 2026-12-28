@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AuthComponent } from './auth.component';
+import { translocoTesting } from '../../../i18n/transloco-testing';
 
 describe('AuthComponent', () => {
   let component: AuthComponent;
@@ -8,7 +9,7 @@ describe('AuthComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AuthComponent],
+      imports: [AuthComponent, translocoTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AuthComponent);

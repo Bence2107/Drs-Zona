@@ -4,6 +4,7 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 import { PollVoteDialogComponent } from './poll-vote-dialog.component';
+import { translocoTesting } from '../../../../i18n/transloco-testing';
 
 describe('PollVoteDialogComponent', () => {
   let component: PollVoteDialogComponent;
@@ -11,7 +12,7 @@ describe('PollVoteDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PollVoteDialogComponent],
+      imports: [PollVoteDialogComponent, translocoTesting()],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),

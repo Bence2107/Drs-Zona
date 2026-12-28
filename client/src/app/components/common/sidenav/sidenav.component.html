@@ -3,7 +3,7 @@
     @for (link of navLinks; track link.path) {
       <li [routerLink]="link.path" routerLinkActive="activeLink" (click)="navigated.emit()">
         <mat-icon>{{ link.icon }}</mat-icon>
-        <a>{{ link.label }}</a>
+        <a>{{ t(link.labelKey) }}</a>
       </li>
     }
   }

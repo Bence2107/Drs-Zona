@@ -32,5 +32,14 @@
       "dark": "Sötét",
       "system": "Rendszer"
     }
+  },
+  "shell": {
+    "nav": {
+      "home": "Főoldal",
+      "news": "Hírek",
+      "reviews": "Összefoglalók",
+      "results": "Eredmények"
+    },
+    "loggedOut": "Kijelentkezve"
   }
 }

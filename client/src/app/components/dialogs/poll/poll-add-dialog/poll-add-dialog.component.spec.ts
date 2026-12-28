@@ -5,6 +5,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { provideNativeDateAdapter } from '@angular/material/core';
 
 import { PollAddDialogComponent } from './poll-add-dialog.component';
+import { translocoTesting } from '../../../../i18n/transloco-testing';
 
 describe('PollAddDialogComponent', () => {
   let component: PollAddDialogComponent;
@@ -12,7 +13,7 @@ describe('PollAddDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PollAddDialogComponent],
+      imports: [PollAddDialogComponent, translocoTesting()],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
