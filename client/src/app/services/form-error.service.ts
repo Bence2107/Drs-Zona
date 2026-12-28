@@ -1,18 +1,23 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { AbstractControl, FormGroup } from '@angular/forms';
+import { TranslocoService } from '@jsverse/transloco';
 import { HttpValidationError } from './error-interceptor.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class FormErrorService {
+  private readonly transloco = inject(TranslocoService);
+
   applyServerErrors(
     form: FormGroup,
     error: HttpValidationError,
     fieldMap: Record<string, string>,
   ): void {
     if (!error?.fieldErrors) {
-      form.get('email')?.setErrors({ serverError: error?.title ?? 'Ismeretlen hiba' });
+      form.get('email')?.setErrors({
+        serverError: error?.title ?? this.transloco.translate('common.errors.unknown'),
+      });
       return;
     }
 

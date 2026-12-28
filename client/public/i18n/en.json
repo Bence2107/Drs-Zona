@@ -54,6 +54,14 @@
     "serverUnavailable": {
       "title": "The server is currently unavailable",
       "message": "Try again later or check your connection."
+    },
+    "errors": {
+      "notFound": "Resource not found",
+      "server": "Internal server error",
+      "status": "Server returned code {{status}}",
+      "validation": "Validation error occurred",
+      "generic": "An error occurred",
+      "unknown": "Unknown error"
     }
   }
 }

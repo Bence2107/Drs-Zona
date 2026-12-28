@@ -1,4 +1,6 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { catchError, throwError } from 'rxjs';
 
 export interface HttpValidationError {
@@ -7,17 +9,25 @@ export interface HttpValidationError {
 }
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
+  const transloco = inject(TranslocoService);
+
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
       if (error.status === 400 || error.status === 401) {
-        return throwError(() => parseValidationErrors(error.error));
+        return throwError(() => parseValidationErrors(error.error, transloco));
       } else if (error.status === 404) {
-        return throwError(() => ({ title: 'Resource not found', fieldErrors: {} }));
+        return throwError(() => ({
+          title: transloco.translate('common.errors.notFound'),
+          fieldErrors: {},
+        }));
       } else if (error.status === 500) {
-        return throwError(() => ({ title: 'Internal server error', fieldErrors: {} }));
+        return throwError(() => ({
+          title: transloco.translate('common.errors.server'),
+          fieldErrors: {},
+        }));
       } else {
         return throwError(() => ({
-          title: `Server returned code ${error.status}`,
+          title: transloco.translate('common.errors.status', { status: error.status }),
           fieldErrors: {},
         }));
       }
@@ -25,7 +35,10 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   );
 };
 
-function parseValidationErrors(errorResponse: any): HttpValidationError {
+function parseValidationErrors(
+  errorResponse: any,
+  transloco: TranslocoService,
+): HttpValidationError {
   try {
     let errorObj = errorResponse;
     if (typeof errorResponse === 'string') {
@@ -48,10 +61,11 @@ function parseValidationErrors(errorResponse: any): HttpValidationError {
     }
 
     return {
-      title: errorObj?.title || errorObj?.message || 'Validation error occurred',
+      title:
+        errorObj?.title || errorObj?.message || transloco.translate('common.errors.validation'),
       fieldErrors,
     };
   } catch (e) {
-    return { title: 'An error occurred', fieldErrors: {} };
+    return { title: transloco.translate('common.errors.generic'), fieldErrors: {} };
   }
 }
