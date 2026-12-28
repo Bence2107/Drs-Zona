@@ -1,0 +1,3 @@
+# Prettier and dotnet format expect LF. Without this, a Windows checkout with core.autocrlf=true
+# gets CRLF files and the format checks fail locally while CI on Linux passes.
+* text=auto eol=lf

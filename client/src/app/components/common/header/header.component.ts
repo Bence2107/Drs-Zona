@@ -1,9 +1,20 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  computed,
+  EventEmitter,
+  inject,
+  input,
+  OnInit,
+  Output,
+  output,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatButton, MatIconButton } from '@angular/material/button';
 
 import { MatIcon } from '@angular/material/icon';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { isActive, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { MatTooltip } from '@angular/material/tooltip';
 import { AuthService } from '../../../services/api/auth.service';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
@@ -12,6 +23,9 @@ import { ConnectionService } from '../../../services/api/connection-service.serv
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { profileAvatar } from '../../../shared/avatar';
 import { NAV_LINKS } from '../../../shared/nav-links';
+import { THEMES, ThemePreference, ThemeService } from '../../../services/theme.service';
+import { Language, LANGUAGES, LanguageService } from '../../../services/language.service';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-header',
@@ -27,6 +41,7 @@ import { NAV_LINKS } from '../../../shared/nav-links';
     MatDivider,
     MatMenuTrigger,
     MatProgressSpinner,
+    TranslocoDirective,
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
@@ -34,9 +49,27 @@ import { NAV_LINKS } from '../../../shared/nav-links';
 export class HeaderComponent implements OnInit {
   // A copy: under the unit-test build the shared array assigned as is reads back as undefined.
   protected readonly navLinks = [...NAV_LINKS];
-  isDarkMode: boolean = localStorage.getItem('theme') === 'dark';
+  private readonly themeService = inject(ThemeService);
+  private readonly languageService = inject(LanguageService);
+
+  protected readonly languages = [...LANGUAGES];
+  protected readonly themes = [...THEMES];
+  protected readonly language = this.languageService.language;
+  protected readonly themePreference = this.themeService.preference;
+  protected readonly isDarkMode = computed(() => this.themeService.theme() === 'dark');
+  protected readonly isProfilePage = isActive('/profile', inject(Router));
 
   @Output() toggleSidenav = new EventEmitter<void>();
+  /** Up to 1280px the account entries and settings live in a drawer instead of header menus. */
+  readonly toggleAccountMenu = output<void>();
+  readonly accountMenuOpen = input(false);
+
+  protected readonly isCompact = toSignal(
+    inject(BreakpointObserver)
+      .observe('(max-width: 1280px)')
+      .pipe(map((state) => state.matches)),
+    { initialValue: false },
+  );
   isScreenSmall = false;
 
   isAuthLoading = true;
@@ -76,7 +109,6 @@ export class HeaderComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.initializeTheme();
     this.verifyServerAndAuth();
   }
 
@@ -102,17 +134,12 @@ export class HeaderComponent implements OnInit {
     this.toggleSidenav.emit();
   }
 
-  private initializeTheme(): void {
-    const savedTheme = localStorage.getItem('theme') ?? 'light';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    this.isDarkMode = savedTheme === 'dark';
+  protected setLanguage(language: Language): void {
+    this.languageService.use(language);
   }
 
-  toggleTheme() {
-    this.isDarkMode = !this.isDarkMode;
-    const theme = this.isDarkMode ? 'dark' : 'light';
-    localStorage.setItem('theme', theme);
-    document.documentElement.setAttribute('data-theme', theme);
+  protected setTheme(preference: ThemePreference): void {
+    this.themeService.use(preference);
   }
 
   isLoggedIn() {

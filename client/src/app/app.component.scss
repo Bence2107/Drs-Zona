@@ -27,6 +27,13 @@ body {
   z-index: 1 !important;
 }
 
+// Not .sidebar: its z-index would put this drawer behind the page
+.account-drawer {
+  width: min(300px, 85vw);
+  background-color: var(--color-surface-raised);
+  border-left: 1px solid var(--color-border);
+}
+
 .main-content-host {
   z-index: 10 !important;
   overflow: auto !important;

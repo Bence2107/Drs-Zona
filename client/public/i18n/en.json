@@ -6,5 +6,31 @@
     "firstPage": "First page",
     "lastPage": "Last page",
     "range": "Page {{page}} of {{total}}"
+  },
+  "account": {
+    "profile": "My profile",
+    "myArticles": "My articles",
+    "logout": "Log out",
+    "login": "Log in",
+    "loginHint": "Log in to your account"
+  },
+  "sidenav": {
+    "user": "Account",
+    "categories": "CATEGORIES",
+    "officialSites": "OFFICIAL SITES"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Appearance",
+    "languages": {
+      "hu": "Magyar",
+      "en": "English"
+    },
+    "themes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    }
   }
 }

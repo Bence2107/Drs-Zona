@@ -1,4 +1,8 @@
-<app-header (toggleSidenav)="sidenav.toggle()"></app-header>
+<app-header
+  [accountMenuOpen]="accountDrawer.opened"
+  (toggleSidenav)="sidenav.toggle()"
+  (toggleAccountMenu)="accountDrawer.toggle()"
+></app-header>
 
 @if (!isSmallScreen) {
   <button
@@ -11,18 +15,29 @@
   </button>
 }
 
-<mat-sidenav-container class="app-container" [hasBackdrop]="isMobileOverlay">
+<mat-sidenav-container class="app-container">
   <mat-sidenav
     #sidenav
     [mode]="isMobileOverlay ? 'over' : 'side'"
     [opened]="!isMobileOverlay"
     class="sidebar"
+    (openedStart)="isMobileOverlay && accountDrawer.close()"
   >
     <app-sidenav
       [mobileOverlay]="isMobileOverlay"
       [smallScreen]="isSmallScreen"
       (navigated)="isMobileOverlay ? sidenav.close() : null"
     />
+  </mat-sidenav>
+
+  <mat-sidenav
+    #accountDrawer
+    position="end"
+    mode="over"
+    class="account-drawer"
+    (openedStart)="isMobileOverlay && sidenav.close()"
+  >
+    <app-account-menu (navigated)="accountDrawer.close()" />
   </mat-sidenav>
 
   <mat-sidenav-content class="main-content-host" [class.menu-closed]="!sidenav.opened">

@@ -118,7 +118,14 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 1px 0 5px 4px color-mix(in srgb, var(--color-accent) 75%, transparent);
+  // Same shadow shape in every state so the hover only fades the colour, instead of growing from none
+  box-shadow: 1px 0 5px 4px transparent;
+  transition: box-shadow 0.1s ease-in-out;
+
+  &:hover,
+  &.active {
+    box-shadow: 1px 0 5px 4px color-mix(in srgb, var(--color-accent) 75%, transparent);
+  }
 }
 
 .account-icon {
@@ -134,8 +141,19 @@ header {
 }
 
 .header-menu-item {
+  --mat-menu-item-label-text-size: var(--font-size-body);
+  --mat-menu-item-icon-color: var(--color-accent-fill);
   background-color: var(--color-surface-raised);
   color: var(--color-text);
+
+  // The settings button sits at the right edge, so the submenus open to the left: the arrow sits
+  // on that side and points there
+  ::ng-deep .mat-mdc-menu-submenu-icon {
+    order: -1;
+    padding-left: 0;
+    padding-right: var(--mat-menu-item-spacing, 12px);
+    transform: scaleX(-1);
+  }
 }
 
 @include bp.between(lg, xl) {
@@ -176,7 +194,6 @@ header {
   }
 
   .account-button,
-  .account-icon,
   .nav_links,
   .login-button {
     display: none;
@@ -190,6 +207,26 @@ header {
   }
 }
 
-.theme-toggle {
+.settings-button,
+.drawer-button {
   color: var(--color-text);
+}
+
+// The icon button's padding is sized for a 24px icon; an avatar would sit off-centre in it
+.drawer-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+
+  .account-icon {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+  }
+}
+
+.current-value {
+  margin-left: var(--space-3);
+  color: var(--color-text-muted);
 }

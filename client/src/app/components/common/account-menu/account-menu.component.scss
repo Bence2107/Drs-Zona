@@ -1,0 +1,83 @@
+@use 'side-menu';
+
+:host {
+  display: block;
+  min-height: 100%;
+  background-color: var(--color-surface-raised);
+}
+
+@include side-menu.styles;
+
+// Only what the left menu has no counterpart for: the profile row, the title and button rows
+
+.nav-list li.account-header,
+.nav-list li.menu-title {
+  cursor: default;
+}
+
+.account-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.account-name {
+  overflow: hidden;
+  font-family: 'Kanit', sans-serif;
+  font-size: var(--font-size-title);
+  text-overflow: ellipsis;
+}
+
+.nav-list li.menu-title {
+  height: 40px;
+  padding: 0 15px;
+}
+
+// Settings and logout are actions, so they are buttons; they look like the link rows
+.nav-list li.link-row button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 12px 15px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  font-family: 'Kanit', sans-serif;
+  font-size: var(--font-size-title);
+  font-weight: 400;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-list li.link-row a:focus-visible,
+.nav-list li.link-row button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+// The dot keeps the 24px icon box so the option labels stay aligned with the other rows
+.nav-list li mat-icon.selected-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.625rem;
+  color: var(--color-accent);
+}
+
+// Keyed on aria-pressed so the look always matches what assistive tech announces
+.nav-list li.link-row button[aria-pressed='true'] {
+  font-weight: 600;
+  color: var(--color-accent-text);
+}
+
+.logout-item button,
+.logout-item mat-icon {
+  color: var(--color-accent-text) !important;
+}
+
+mat-divider {
+  margin: 5px 0;
+}

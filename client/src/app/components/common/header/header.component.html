@@ -1,11 +1,11 @@
 <meta charset="UTF-8" />
-<header>
+<header *transloco="let t">
   <button mat-icon-button class="header-menu-toggle" (click)="toggleSidebar()">
     <mat-icon>menu</mat-icon>
   </button>
 
   <img
-    [src]="!isDarkMode ? 'img/header/logo-light.png' : 'img/header/logo-dark.png'"
+    [src]="!isDarkMode() ? 'img/header/logo-light.png' : 'img/header/logo-dark.png'"
     alt="Drs Zone"
     class="logo"
   />
@@ -21,7 +21,21 @@
       </ul>
     </nav>
   }
-  @if (!isScreenSmall) {
+  @if (isCompact()) {
+    <button
+      mat-icon-button
+      class="drawer-button"
+      [attr.aria-expanded]="accountMenuOpen()"
+      [attr.aria-label]="isLoggedIn() ? t('sidenav.user') : t('settings.title')"
+      (click)="toggleAccountMenu.emit()"
+    >
+      @if (isLoggedIn()) {
+        <img [src]="avatarUrl" alt="" class="account-icon" />
+      } @else {
+        <mat-icon>settings</mat-icon>
+      }
+    </button>
+  } @else {
     <div class="auth-container">
       @if (showSpinner) {
         <div class="loader-wrapper">
@@ -34,6 +48,7 @@
           mat-icon-button
           [matMenuTriggerFor]="userMenu"
           class="account-button"
+          [class.active]="isProfilePage()"
           [style.display]="isAvatarLoading ? 'none' : 'flex'"
         >
           <img
@@ -48,37 +63,101 @@
         <mat-menu #userMenu="matMenu" class="header-menu">
           <button mat-menu-item class="header-menu-item" [routerLink]="['/profile']">
             <mat-icon>manage_accounts</mat-icon>
-            <span>Profilom</span>
+            <span>{{ t('account.profile') }}</span>
           </button>
 
           @if (isAuthor()) {
             <button mat-menu-item routerLink="/my-articles" class="header-menu-item">
               <mat-icon>article</mat-icon>
-              <span>Cikkeim</span>
+              <span>{{ t('account.myArticles') }}</span>
             </button>
           }
 
           <mat-divider />
 
+          <button mat-menu-item class="header-menu-item" [matMenuTriggerFor]="languageMenu">
+            <mat-icon>translate</mat-icon>
+            <span>{{ t('settings.language') }}</span>
+            <span class="current-value">{{ t('settings.languages.' + language()) }}</span>
+          </button>
+          <button mat-menu-item class="header-menu-item" [matMenuTriggerFor]="themeMenu">
+            <mat-icon>palette</mat-icon>
+            <span>{{ t('settings.theme') }}</span>
+            <span class="current-value">{{ t('settings.themes.' + themePreference()) }}</span>
+          </button>
+
+          <mat-divider />
+
           <button mat-menu-item (click)="logout()" class="header-menu-item">
             <mat-icon color="warn">logout</mat-icon>
-            <span>Kijelentkezés</span>
+            <span>{{ t('account.logout') }}</span>
           </button>
         </mat-menu>
       } @else if (!isAuthLoading && !isAvatarLoading) {
-        <button matTooltip="Jelentkezz be!" class="login-button" routerLink="/auth" mat-flat-button>
-          Bejelentkezés
+        <button
+          [matTooltip]="t('account.loginHint')"
+          class="login-button"
+          routerLink="/auth"
+          mat-flat-button
+        >
+          {{ t('account.login') }}
         </button>
       }
     </div>
+
+    @if (!canShowUserMenu()) {
+      <button
+        mat-icon-button
+        class="settings-button"
+        [matMenuTriggerFor]="settingsMenu"
+        [matTooltip]="t('settings.title')"
+        [attr.aria-label]="t('settings.title')"
+      >
+        <mat-icon>settings</mat-icon>
+      </button>
+    }
   }
-  <button
-    mat-icon-button
-    class="theme-toggle"
-    (click)="toggleTheme()"
-    [matTooltip]="isDarkMode ? 'Világos mód' : 'Sötét mód'"
-    [attr.aria-label]="isDarkMode ? 'Váltás világos módra' : 'Váltás sötét módra'"
-  >
-    <mat-icon>{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
-  </button>
+
+  <mat-menu #settingsMenu="matMenu" class="header-menu">
+    <button mat-menu-item class="header-menu-item" [matMenuTriggerFor]="languageMenu">
+      <mat-icon>translate</mat-icon>
+      <span>{{ t('settings.language') }}</span>
+      <span class="current-value">{{ t('settings.languages.' + language()) }}</span>
+    </button>
+    <button mat-menu-item class="header-menu-item" [matMenuTriggerFor]="themeMenu">
+      <mat-icon>palette</mat-icon>
+      <span>{{ t('settings.theme') }}</span>
+      <span class="current-value">{{ t('settings.themes.' + themePreference()) }}</span>
+    </button>
+  </mat-menu>
+
+  <mat-menu #languageMenu="matMenu" class="header-menu" xPosition="before">
+    @for (option of languages; track option) {
+      <button
+        mat-menu-item
+        role="menuitemradio"
+        class="header-menu-item"
+        [attr.aria-checked]="option === language()"
+        (click)="setLanguage(option)"
+      >
+        <mat-icon>{{ option === language() ? 'check' : '' }}</mat-icon>
+        <span>{{ t('settings.languages.' + option) }}</span>
+      </button>
+    }
+  </mat-menu>
+
+  <mat-menu #themeMenu="matMenu" class="header-menu" xPosition="before">
+    @for (option of themes; track option) {
+      <button
+        mat-menu-item
+        role="menuitemradio"
+        class="header-menu-item"
+        [attr.aria-checked]="option === themePreference()"
+        (click)="setTheme(option)"
+      >
+        <mat-icon>{{ option === themePreference() ? 'check' : '' }}</mat-icon>
+        <span>{{ t('settings.themes.' + option) }}</span>
+      </button>
+    }
+  </mat-menu>
 </header>

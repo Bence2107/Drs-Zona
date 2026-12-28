@@ -1,0 +1,96 @@
+<ul class="nav-list" *transloco="let t">
+  @if (isLoggedIn()) {
+    <li class="account-header">
+      <img [src]="avatarUrl" alt="" class="account-avatar" />
+      <span class="account-name">{{ username }}</span>
+    </li>
+
+    <li class="link-row">
+      <a
+        class="menu-row"
+        routerLink="/profile"
+        routerLinkActive="activeLink"
+        (click)="navigated.emit()"
+      >
+        <mat-icon>manage_accounts</mat-icon>
+        <span>{{ t('account.profile') }}</span>
+      </a>
+    </li>
+    @if (isAuthor()) {
+      <li class="link-row">
+        <a
+          class="menu-row"
+          routerLink="/my-articles"
+          routerLinkActive="activeLink"
+          (click)="navigated.emit()"
+        >
+          <mat-icon>article</mat-icon>
+          <span>{{ t('account.myArticles') }}</span>
+        </a>
+      </li>
+    }
+
+    <mat-divider />
+  } @else {
+    <li class="menu-title panel-title">{{ t('settings.title') }}</li>
+  }
+
+  <mat-accordion multi="true" class="menu-accordion">
+    <mat-expansion-panel expanded="true" class="menu-panel">
+      <mat-expansion-panel-header>
+        <mat-panel-title class="panel-title">{{ t('settings.language') }}</mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <ul class="nav-list inner-list" role="group" [attr.aria-label]="t('settings.language')">
+        @for (option of languages; track option) {
+          <li class="link-row">
+            <button
+              type="button"
+              class="menu-row"
+              [attr.aria-pressed]="option === language()"
+              (click)="setLanguage(option)"
+            >
+              <mat-icon class="selected-dot">{{ option === language() ? 'circle' : '' }}</mat-icon>
+              <span>{{ t('settings.languages.' + option) }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel expanded="true" class="menu-panel">
+      <mat-expansion-panel-header>
+        <mat-panel-title class="panel-title">{{ t('settings.theme') }}</mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <ul class="nav-list inner-list" role="group" [attr.aria-label]="t('settings.theme')">
+        @for (option of themes; track option) {
+          <li class="link-row">
+            <button
+              type="button"
+              class="menu-row"
+              [attr.aria-pressed]="option === themePreference()"
+              (click)="setTheme(option)"
+            >
+              <mat-icon class="selected-dot">{{
+                option === themePreference() ? 'circle' : ''
+              }}</mat-icon>
+              <span>{{ t('settings.themes.' + option) }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  @if (isLoggedIn()) {
+    <mat-divider />
+
+    <li class="link-row logout-item">
+      <button type="button" class="menu-row" (click)="logout(); navigated.emit()">
+        <mat-icon>logout</mat-icon>
+        <span>{{ t('account.logout') }}</span>
+      </button>
+    </li>
+  }
+</ul>

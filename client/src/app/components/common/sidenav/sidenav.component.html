@@ -1,4 +1,4 @@
-<ul class="nav-list">
+<ul class="nav-list" *transloco="let t">
   @if (mobileOverlay()) {
     @for (link of navLinks; track link.path) {
       <li [routerLink]="link.path" routerLinkActive="activeLink" (click)="navigated.emit()">
@@ -8,53 +8,13 @@
     }
   }
 
-  @if (smallScreen()) {
-    @if (isLoggedIn()) {
-      <mat-accordion multi="true" class="menu-accordion">
-        <mat-expansion-panel expanded="false" class="nav-panel">
-          <mat-expansion-panel-header>
-            <mat-panel-title class="nav-panel-title">
-              <mat-icon>person</mat-icon>
-              <span>Felhasználó</span>
-            </mat-panel-title>
-          </mat-expansion-panel-header>
-
-          <ul class="profile-nav-list inner-list">
-            <li
-              [routerLink]="['/profile', username]"
-              routerLinkActive="activeLink"
-              (click)="navigated.emit()"
-            >
-              <mat-icon>manage_accounts</mat-icon>
-              <a>Profilom</a>
-            </li>
-
-            @if (isAuthor()) {
-              <li
-                routerLink="/my-articles"
-                routerLinkActive="activeLink"
-                (click)="navigated.emit()"
-              >
-                <mat-icon>article</mat-icon>
-                <a>Cikkeim</a>
-              </li>
-            }
-
-            <mat-divider class="nav-divider"></mat-divider>
-
-            <li (click)="logout(); navigated.emit()" class="logout-item">
-              <mat-icon class="warn-icon">logout</mat-icon>
-              <a>Kijelentkezés</a>
-            </li>
-          </ul>
-        </mat-expansion-panel>
-      </mat-accordion>
-    } @else {
-      <li routerLink="auth" routerLinkActive="activeLink">
+  @if (smallScreen() && !isLoggedIn()) {
+    <li class="link-row">
+      <a routerLink="/auth" routerLinkActive="activeLink" (click)="navigated.emit()">
         <mat-icon>person</mat-icon>
-        <a>Bejelentkezés</a>
-      </li>
-    }
+        <span>{{ t('account.login') }}</span>
+      </a>
+    </li>
   }
   @if (mobileOverlay()) {
     <mat-divider></mat-divider>
@@ -63,7 +23,7 @@
   <mat-accordion multi="true" class="menu-accordion">
     <mat-expansion-panel expanded="true" class="menu-panel">
       <mat-expansion-panel-header>
-        <mat-panel-title class="panel-title">KATEGÓRIÁK</mat-panel-title>
+        <mat-panel-title class="panel-title">{{ t('sidenav.categories') }}</mat-panel-title>
       </mat-expansion-panel-header>
 
       <ul class="nav-list inner-list">
@@ -85,7 +45,7 @@
     </mat-expansion-panel>
     <mat-expansion-panel expanded="true" class="menu-panel">
       <mat-expansion-panel-header>
-        <mat-panel-title class="panel-title">HIVATALOS OLDALAK</mat-panel-title>
+        <mat-panel-title class="panel-title">{{ t('sidenav.officialSites') }}</mat-panel-title>
       </mat-expansion-panel-header>
 
       <ul class="nav-list inner-list">

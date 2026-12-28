@@ -6,5 +6,31 @@
     "firstPage": "Első oldal",
     "lastPage": "Utolsó oldal",
     "range": "{{page}} / {{total}}. oldal"
+  },
+  "account": {
+    "profile": "Profilom",
+    "myArticles": "Cikkeim",
+    "logout": "Kijelentkezés",
+    "login": "Bejelentkezés",
+    "loginHint": "Jelentkezz be!"
+  },
+  "sidenav": {
+    "user": "Felhasználó",
+    "categories": "KATEGÓRIÁK",
+    "officialSites": "HIVATALOS OLDALAK"
+  },
+  "settings": {
+    "title": "Beállítások",
+    "language": "Nyelv",
+    "theme": "Megjelenés",
+    "languages": {
+      "hu": "Magyar",
+      "en": "English"
+    },
+    "themes": {
+      "light": "Világos",
+      "dark": "Sötét",
+      "system": "Rendszer"
+    }
   }
 }

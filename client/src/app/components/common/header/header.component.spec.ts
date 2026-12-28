@@ -1,76 +1,96 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { HeaderComponent } from './header.component';
 import { provideRouter } from '@angular/router';
-import { By } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
+import { MatMenuHarness } from '@angular/material/menu/testing';
+import { translocoTesting } from '../../../i18n/transloco-testing';
+import { LanguageService } from '../../../services/language.service';
+import { AuthService } from '../../../services/api/auth.service';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { of } from 'rxjs';
 
-describe('HeaderComponent - US-05: Dark/Light Mode Toggle', () => {
-  let component: HeaderComponent;
-  let fixture: ComponentFixture<HeaderComponent>;
+function configure() {
+  TestBed.configureTestingModule({
+    imports: [HeaderComponent, BrowserAnimationsModule, translocoTesting()],
+    providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+  });
+}
 
+describe('HeaderComponent - settings menu', () => {
   const currentTheme = () => document.documentElement.getAttribute('data-theme');
 
-  beforeEach(async () => {
+  beforeEach(() => {
     localStorage.clear();
-
-    await TestBed.configureTestingModule({
-      imports: [HeaderComponent, BrowserAnimationsModule],
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(HeaderComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+    configure();
   });
 
-  it('AC1: Should immediately switch the theme attribute when toggle is switched', () => {
-    expect(component.isDarkMode).toBe(false);
-    expect(currentTheme()).toBe('light');
+  afterEach(() => localStorage.clear());
 
-    component.toggleTheme();
+  async function openSettings() {
+    const fixture = TestBed.createComponent(HeaderComponent);
     fixture.detectChanges();
+    const loader = TestbedHarnessEnvironment.loader(fixture);
+    const menu = await loader.getHarness(MatMenuHarness.with({ selector: '.settings-button' }));
+    return { fixture, menu };
+  }
 
-    expect(component.isDarkMode).toBe(true);
+  it('offers the settings to a visitor who is not logged in', async () => {
+    const { fixture, menu } = await openSettings();
+    const button = (fixture.nativeElement as HTMLElement).querySelector('.settings-button');
+    expect(button?.ariaLabel).toBe('Beállítások');
+
+    await menu.open();
+    const items = await Promise.all((await menu.getItems()).map((item) => item.getText()));
+
+    expect(items).toEqual([
+      expect.stringContaining('Nyelv'),
+      expect.stringContaining('Megjelenés'),
+    ]);
+    expect(items[1]).toContain('Rendszer');
+  });
+
+  it('applies and saves a theme picked from the menu', async () => {
+    const { menu } = await openSettings();
+
+    await menu.clickItem({ text: /Megjelenés/ }, { text: /Sötét/ });
+
     expect(currentTheme()).toBe('dark');
-  });
-
-  it('AC1: Clicking the UI element (theme toggle button) triggers theme toggle', () => {
-    vi.spyOn(component, 'toggleTheme');
-
-    const toggle = fixture.debugElement.query(By.css('.theme-toggle'));
-
-    toggle.triggerEventHandler('click', null);
-    fixture.detectChanges();
-
-    expect(component.toggleTheme).toHaveBeenCalled();
-  });
-
-  it('AC2: Selected theme should be saved to localStorage', () => {
-    component.toggleTheme();
-    fixture.detectChanges();
-
     expect(localStorage.getItem('theme')).toBe('dark');
   });
 
-  it('AC2: Should load saved theme from localStorage on initialization (ngOnInit)', () => {
-    localStorage.setItem('theme', 'dark');
+  it('marks the current theme in the submenu', async () => {
+    localStorage.setItem('theme', 'light');
+    const { menu } = await openSettings();
 
-    component.ngOnInit();
-    fixture.detectChanges();
+    await menu.open();
+    const [themeItem] = await menu.getItems({ text: /Megjelenés/ });
+    const themeMenu = await themeItem.getSubmenu();
+    await themeMenu?.open();
+    const checked = await Promise.all(
+      ((await themeMenu?.getItems()) ?? []).map(async (item) =>
+        (await item.host()).getAttribute('aria-checked'),
+      ),
+    );
 
-    expect(component.isDarkMode).toBe(true);
-    expect(currentTheme()).toBe('dark');
+    expect(checked).toEqual(['true', 'false', 'false']);
+  });
+
+  it('switches the language from the menu', async () => {
+    const use = vi.spyOn(TestBed.inject(LanguageService), 'use');
+    const { menu } = await openSettings();
+
+    await menu.clickItem({ text: /Nyelv/ }, { text: /English/ });
+
+    expect(use).toHaveBeenCalledWith('en');
   });
 });
 
 describe('HeaderComponent - main links', () => {
   it('shows the shared main links on wide screens', async () => {
-    TestBed.configureTestingModule({
-      imports: [HeaderComponent, BrowserAnimationsModule],
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
-    });
+    configure();
     const fixture = TestBed.createComponent(HeaderComponent);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -79,5 +99,60 @@ describe('HeaderComponent - main links', () => {
       (fixture.nativeElement as HTMLElement).querySelectorAll('.nav_links li a'),
     ).map((a) => a.textContent?.trim());
     expect(labels).toEqual(['Főoldal', 'Hírek', 'Összefoglalók', 'Eredmények']);
+  });
+});
+
+describe('HeaderComponent - up to 1280px', () => {
+  async function render(loggedIn: boolean) {
+    TestBed.configureTestingModule({
+      imports: [HeaderComponent, BrowserAnimationsModule, translocoTesting()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        {
+          provide: BreakpointObserver,
+          useValue: {
+            observe: (query: string | string[]) =>
+              of({ matches: query === '(max-width: 1280px)', breakpoints: {} }),
+          },
+        },
+        {
+          provide: AuthService,
+          useValue: { isLoggedIn: () => loggedIn, currentProfile: () => null, logout: vi.fn() },
+        },
+      ],
+    });
+    const fixture = TestBed.createComponent(HeaderComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    return { fixture, el, button: el.querySelector<HTMLButtonElement>('.drawer-button') };
+  }
+
+  it('shows one settings button that toggles the account menu', async () => {
+    const { fixture, el, button } = await render(false);
+    const toggled = vi.fn();
+    fixture.componentInstance.toggleAccountMenu.subscribe(toggled);
+
+    expect(button?.ariaLabel).toBe('Beállítások');
+    expect(button?.textContent).toContain('settings');
+    expect(el.querySelector('.settings-button, .auth-container')).toBeNull();
+
+    button?.click();
+    expect(toggled).toHaveBeenCalledTimes(1);
+
+    expect(button?.getAttribute('aria-expanded')).toBe('false');
+    fixture.componentRef.setInput('accountMenuOpen', true);
+    fixture.detectChanges();
+    expect(button?.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('shows the avatar instead of the gear when logged in', async () => {
+    const { button } = await render(true);
+
+    expect(button?.ariaLabel).toBe('Felhasználó');
+    expect(button?.querySelector('img.account-icon')).toBeTruthy();
+    expect(button?.textContent).not.toContain('settings');
   });
 });
