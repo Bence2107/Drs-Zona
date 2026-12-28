@@ -32,5 +32,36 @@
       "dark": "Sötét",
       "system": "Rendszer"
     }
+  },
+  "shell": {
+    "nav": {
+      "home": "Főoldal",
+      "news": "Hírek",
+      "reviews": "Összefoglalók",
+      "results": "Eredmények"
+    },
+    "loggedOut": "Kijelentkezve"
+  },
+  "common": {
+    "ok": "Rendben",
+    "cancel": "Mégse",
+    "delete": "Törlés",
+    "saving": "Mentés...",
+    "back": "Vissza",
+    "retry": "Újrapróbálkozás",
+    "noImage": "Nincs kép",
+    "editorPlaceholder": "Írd be a szöveget ide...",
+    "serverUnavailable": {
+      "title": "A szerver jelenleg nem elérhető",
+      "message": "Próbáld újra később, vagy ellenőrizd a kapcsolatot."
+    },
+    "errors": {
+      "notFound": "A keresett elem nem található",
+      "server": "Szerverhiba történt",
+      "status": "A szerver hibát jelzett (kód: {{status}})",
+      "validation": "Hibás adatokat adtál meg",
+      "generic": "Hiba történt",
+      "unknown": "Ismeretlen hiba"
+    }
   }
 }

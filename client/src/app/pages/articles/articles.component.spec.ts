@@ -7,10 +7,12 @@ import { of } from 'rxjs';
 import { ArticlesComponent } from './articles.component';
 import { ArticleListComponent } from './components/article-list/article-list.component';
 import { ArticleService } from '../../services/api/article.service';
+import { translocoTesting } from '../../i18n/transloco-testing';
 
 describe('ArticlesComponent', () => {
   it('passes the list kind from the route data to the list', async () => {
     TestBed.configureTestingModule({
+      imports: [translocoTesting()],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),

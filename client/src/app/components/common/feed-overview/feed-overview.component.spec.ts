@@ -4,10 +4,12 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 
 import { FeedOverviewComponent } from './feed-overview.component';
+import { translocoTesting } from '../../../i18n/transloco-testing';
 
 describe('FeedOverviewComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
+      imports: [translocoTesting()],
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
   });

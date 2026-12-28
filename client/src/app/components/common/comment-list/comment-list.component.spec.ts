@@ -4,6 +4,7 @@ import { CommentListComponent } from './comment-list.component';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
+import { translocoTesting } from '../../../i18n/transloco-testing';
 
 describe('CommentListComponent', () => {
   let component: CommentListComponent;
@@ -11,7 +12,7 @@ describe('CommentListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CommentListComponent],
+      imports: [CommentListComponent, translocoTesting()],
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     }).compileComponents();
 

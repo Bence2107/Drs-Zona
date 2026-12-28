@@ -5,6 +5,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 import { RichTextFieldComponent } from './rich-text-field.component';
+import { translocoTesting } from '../../../i18n/transloco-testing';
 
 @Component({
   imports: [ReactiveFormsModule, RichTextFieldComponent],
@@ -29,6 +30,7 @@ class HostComponent {
 describe('RichTextFieldComponent', () => {
   async function render() {
     TestBed.configureTestingModule({
+      imports: [translocoTesting()],
       // The editor asks HttpClient for its image upload setup.
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
@@ -48,6 +50,9 @@ describe('RichTextFieldComponent', () => {
 
     expect(fixture.nativeElement.querySelector('label').textContent).toContain('Második');
     expect(fixture.nativeElement.querySelector('angular-editor')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.angular-editor-placeholder').textContent).toBe(
+      'Írd be a szöveget ide...',
+    );
     control.setValue('<p>Szöveg</p>');
     expect(control.valid).toBe(true);
   });

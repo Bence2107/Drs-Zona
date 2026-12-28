@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PollListComponent } from './polls-list.component';
+import { translocoTesting } from '../../../i18n/transloco-testing';
 
 describe('PollsListComponent', () => {
   let component: PollListComponent;
@@ -8,7 +9,7 @@ describe('PollsListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PollListComponent],
+      imports: [PollListComponent, translocoTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PollListComponent);

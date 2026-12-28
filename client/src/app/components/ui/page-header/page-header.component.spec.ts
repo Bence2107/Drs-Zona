@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { PageHeaderComponent } from './page-header.component';
+import { translocoTesting } from '../../../i18n/transloco-testing';
 
 @Component({
   imports: [PageHeaderComponent],
@@ -19,7 +20,10 @@ class HostComponent {
 
 describe('PageHeaderComponent', () => {
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    TestBed.configureTestingModule({
+      imports: [translocoTesting()],
+      providers: [provideRouter([])],
+    });
   });
 
   it('shows the title and the projected actions without a back button by default', async () => {
@@ -44,5 +48,6 @@ describe('PageHeaderComponent', () => {
 
     expect(el.querySelector('.page-subtitle')?.textContent).toBe('F1');
     expect(el.querySelector('a')?.getAttribute('href')).toBe('/admin/results/entry/gp-1');
+    expect(el.querySelector('a')?.ariaLabel).toBe('Vissza');
   });
 });

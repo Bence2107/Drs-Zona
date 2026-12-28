@@ -6,6 +6,7 @@ import { ContractDialogComponent, ContractDialogData } from './contract-dialog.c
 import { ContractsService } from '../../../../services/api/contracts.service';
 import { DriverService } from '../../../../services/api/driver.service';
 import { ConstructorsService } from '../../../../services/api/constructors.service';
+import { translocoTesting } from '../../../../i18n/transloco-testing';
 
 describe('ContractDialogComponent', () => {
   let contractsService: {
@@ -19,6 +20,7 @@ describe('ContractDialogComponent', () => {
       updateContract: vi.fn(() => of(undefined)),
     };
     TestBed.configureTestingModule({
+      imports: [translocoTesting()],
       providers: [
         { provide: ContractsService, useValue: contractsService },
         { provide: DriverService, useValue: { getAllDrivers: () => of([]) } },

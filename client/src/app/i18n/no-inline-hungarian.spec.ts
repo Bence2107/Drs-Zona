@@ -13,14 +13,12 @@ const ALLOWED = [
   'components/common/recent-news-list',
   'components/common/series-filter',
   'components/dialogs/championship',
-  'components/dialogs/confirmdialog',
   'components/dialogs/constructor',
   'components/dialogs/contract',
   'components/dialogs/driver',
   'components/dialogs/grand-prix',
   'components/dialogs/participations',
   'components/dialogs/poll',
-  'components/ui',
   'pages/admin',
   'pages/article',
   'pages/articles',
@@ -28,7 +26,6 @@ const ALLOWED = [
   'pages/home',
   'pages/serie',
   'pages/standings',
-  'shared/nav-links.ts',
 ];
 
 function isAllowed(file: string): boolean {

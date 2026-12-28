@@ -4,6 +4,7 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 import { ChampionshipCreateDialogComponent } from './championship-create-dialog.component';
+import { translocoTesting } from '../../../../i18n/transloco-testing';
 
 describe('ChampionshipcreatedialogComponent', () => {
   let component: ChampionshipCreateDialogComponent;
@@ -11,7 +12,7 @@ describe('ChampionshipcreatedialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ChampionshipCreateDialogComponent],
+      imports: [ChampionshipCreateDialogComponent, translocoTesting()],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),

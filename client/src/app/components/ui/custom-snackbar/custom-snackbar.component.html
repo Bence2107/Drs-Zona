@@ -1,4 +1,4 @@
-<div class="custom-snackbar">
+<div class="custom-snackbar" *transloco="let t">
   <span>{{ data.message }}</span>
-  <button mat-flat-button (click)="dismiss()">{{ data.actionLabel }}</button>
+  <button mat-flat-button (click)="dismiss()">{{ data.actionLabel ?? t('common.ok') }}</button>
 </div>

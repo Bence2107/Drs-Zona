@@ -4,6 +4,7 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 
 import { ParticipationsComponent } from './participations.component';
+import { translocoTesting } from '../../../../i18n/transloco-testing';
 
 describe('ParticipationsComponent', () => {
   let component: ParticipationsComponent;
@@ -11,7 +12,7 @@ describe('ParticipationsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ParticipationsComponent],
+      imports: [ParticipationsComponent, translocoTesting()],
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     }).compileComponents();
 

@@ -1,7 +1,9 @@
 <label class="editor-label">{{ label() }}</label>
 <angular-editor
+  *transloco="let t"
   [formControlName]="controlName()"
   [config]="config"
+  [placeholder]="t('common.editorPlaceholder')"
   (blur)="onBlur()"
 ></angular-editor>
 @let field = control;

@@ -3,6 +3,7 @@ import { ArticleComponent } from './article.component';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
+import { translocoTesting } from '../../i18n/transloco-testing';
 
 describe('ArticleComponent', () => {
   let component: ArticleComponent;
@@ -10,7 +11,7 @@ describe('ArticleComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ArticleComponent],
+      imports: [ArticleComponent, translocoTesting()],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),

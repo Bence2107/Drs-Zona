@@ -1,5 +1,11 @@
 @if (backLink(); as link) {
-  <a mat-icon-button [routerLink]="link" matTooltip="Vissza" aria-label="Vissza">
+  <a
+    *transloco="let t"
+    mat-icon-button
+    [routerLink]="link"
+    [matTooltip]="t('common.back')"
+    [attr.aria-label]="t('common.back')"
+  >
     <mat-icon>arrow_back</mat-icon>
   </a>
 }

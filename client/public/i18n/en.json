@@ -32,5 +32,36 @@
       "dark": "Dark",
       "system": "System"
     }
+  },
+  "shell": {
+    "nav": {
+      "home": "Home",
+      "news": "News",
+      "reviews": "Reviews",
+      "results": "Results"
+    },
+    "loggedOut": "Logged out"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "saving": "Saving...",
+    "back": "Back",
+    "retry": "Try again",
+    "noImage": "No image",
+    "editorPlaceholder": "Type your text here...",
+    "serverUnavailable": {
+      "title": "The server is currently unavailable",
+      "message": "Try again later or check your connection."
+    },
+    "errors": {
+      "notFound": "Resource not found",
+      "server": "Internal server error",
+      "status": "Server returned code {{status}}",
+      "validation": "Validation error occurred",
+      "generic": "An error occurred",
+      "unknown": "Unknown error"
+    }
   }
 }

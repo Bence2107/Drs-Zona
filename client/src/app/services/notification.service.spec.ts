@@ -16,11 +16,11 @@ describe('NotificationService', () => {
     service = TestBed.inject(NotificationService);
   });
 
-  it('opens the custom snackbar with the default action label', () => {
+  it('opens the custom snackbar and leaves the default action label to it', () => {
     service.show('Mentve');
 
     expect(openFromComponent).toHaveBeenCalledWith(CustomSnackbarComponent, {
-      data: { message: 'Mentve', actionLabel: 'Rendben' },
+      data: { message: 'Mentve', actionLabel: undefined },
       duration: 3000,
       horizontalPosition: 'center',
     });

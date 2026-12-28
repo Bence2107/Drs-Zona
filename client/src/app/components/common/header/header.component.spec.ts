@@ -6,6 +6,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { MatMenuHarness } from '@angular/material/menu/testing';
+import { TranslocoService } from '@jsverse/transloco';
 import { translocoTesting } from '../../../i18n/transloco-testing';
 import { LanguageService } from '../../../services/language.service';
 import { AuthService } from '../../../services/api/auth.service';
@@ -95,10 +96,17 @@ describe('HeaderComponent - main links', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const labels = Array.from(
-      (fixture.nativeElement as HTMLElement).querySelectorAll('.nav_links li a'),
-    ).map((a) => a.textContent?.trim());
-    expect(labels).toEqual(['Főoldal', 'Hírek', 'Összefoglalók', 'Eredmények']);
+    const labels = () =>
+      Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.nav_links li a')).map(
+        (a) => a.textContent?.trim(),
+      );
+    expect(labels()).toEqual(['Főoldal', 'Hírek', 'Összefoglalók', 'Eredmények']);
+
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(labels()).toEqual(['Home', 'News', 'Reviews', 'Results']);
   });
 });
 

@@ -6,6 +6,7 @@ import { of } from 'rxjs';
 import { DriverDialogComponent } from './driver-dialog.component';
 import { DriverService } from '../../../../services/api/driver.service';
 import { DriverDetailDto } from '../../../../api/models/driver-detail-dto';
+import { translocoTesting } from '../../../../i18n/transloco-testing';
 
 describe('DriverDialogComponent', () => {
   const driver: DriverDetailDto = {
@@ -31,6 +32,7 @@ describe('DriverDialogComponent', () => {
     driverService = { createDriver: vi.fn(() => of({})), updateDriver: vi.fn(() => of({})) };
     dialogRef = { close: vi.fn() };
     TestBed.configureTestingModule({
+      imports: [translocoTesting()],
       providers: [
         provideNativeDateAdapter(),
         { provide: DriverService, useValue: driverService },

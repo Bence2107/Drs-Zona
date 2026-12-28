@@ -11,7 +11,7 @@ import {
 export class NotificationService {
   private readonly snackBar = inject(MatSnackBar);
 
-  show(message: string, actionLabel = 'Rendben'): void {
+  show(message: string, actionLabel?: string): void {
     this.snackBar.openFromComponent<CustomSnackbarComponent, SnackbarData>(
       CustomSnackbarComponent,
       {

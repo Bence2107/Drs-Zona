@@ -9,6 +9,7 @@ import { EntryCreateComponent } from './entry-create.component';
 import { StandingsService } from '../../../../../services/api/standings.service';
 import { ChampionshipService } from '../../../../../services/api/championship.service';
 import { NotificationService } from '../../../../../services/notification.service';
+import { translocoTesting } from '../../../../../i18n/transloco-testing';
 
 describe('EntryCreateComponent', () => {
   let component: EntryCreateComponent;
@@ -16,7 +17,7 @@ describe('EntryCreateComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EntryCreateComponent],
+      imports: [EntryCreateComponent, translocoTesting()],
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     }).compileComponents();
 
@@ -34,7 +35,7 @@ describe('EntryCreateComponent - saving', () => {
   it('sends the pole flag under the field name the API reads', async () => {
     const insertResults = vi.fn(() => of(undefined));
     TestBed.configureTestingModule({
-      imports: [EntryCreateComponent],
+      imports: [EntryCreateComponent, translocoTesting()],
       providers: [
         provideRouter([]),
         provideNoopAnimations(),

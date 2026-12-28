@@ -8,6 +8,7 @@ import { PageEvent } from '@angular/material/paginator';
 
 import { ArticleListComponent, ArticleListKind } from './article-list.component';
 import { ArticleService } from '../../../../services/api/article.service';
+import { translocoTesting } from '../../../../i18n/transloco-testing';
 
 describe('ArticleListComponent', () => {
   let articleService: {
@@ -22,6 +23,7 @@ describe('ArticleListComponent', () => {
     };
 
     TestBed.configureTestingModule({
+      imports: [translocoTesting()],
       providers: [
         { provide: ArticleService, useValue: articleService },
         provideHttpClient(),

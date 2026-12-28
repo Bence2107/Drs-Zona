@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ProfileHeaderComponent } from './profile-header.component';
+import { translocoTesting } from '../../../../i18n/transloco-testing';
 
 describe('ProfileHeaderComponent', () => {
   let component: ProfileHeaderComponent;
@@ -8,7 +9,7 @@ describe('ProfileHeaderComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProfileHeaderComponent],
+      imports: [ProfileHeaderComponent, translocoTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProfileHeaderComponent);

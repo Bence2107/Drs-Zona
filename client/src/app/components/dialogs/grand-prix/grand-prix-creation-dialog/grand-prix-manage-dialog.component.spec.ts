@@ -4,6 +4,7 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 import { GrandPixManageDialogComponent } from './grand-prix-manage-dialog.component';
+import { translocoTesting } from '../../../../i18n/transloco-testing';
 
 describe('GrandPrixManageDialogComponent', () => {
   let component: GrandPixManageDialogComponent;
@@ -11,7 +12,7 @@ describe('GrandPrixManageDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GrandPixManageDialogComponent],
+      imports: [GrandPixManageDialogComponent, translocoTesting()],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
