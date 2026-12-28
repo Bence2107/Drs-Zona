@@ -14,15 +14,23 @@
     "login": "Log in",
     "loginHint": "Log in to your account"
   },
-  "header": {
-    "lightMode": "Light mode",
-    "darkMode": "Dark mode",
-    "switchToLight": "Switch to light mode",
-    "switchToDark": "Switch to dark mode"
-  },
   "sidenav": {
     "user": "Account",
     "categories": "CATEGORIES",
     "officialSites": "OFFICIAL SITES"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Appearance",
+    "languages": {
+      "hu": "Magyar",
+      "en": "English"
+    },
+    "themes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    }
   }
 }

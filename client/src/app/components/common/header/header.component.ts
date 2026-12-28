@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, OnInit, Output } from '@angular/core';
+import { Component, computed, EventEmitter, inject, OnInit, Output } from '@angular/core';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatButton, MatIconButton } from '@angular/material/button';
 
@@ -12,7 +12,8 @@ import { ConnectionService } from '../../../services/api/connection-service.serv
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { profileAvatar } from '../../../shared/avatar';
 import { NAV_LINKS } from '../../../shared/nav-links';
-import { ThemeService } from '../../../services/theme.service';
+import { THEMES, ThemePreference, ThemeService } from '../../../services/theme.service';
+import { Language, LANGUAGES, LanguageService } from '../../../services/language.service';
 import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
@@ -31,6 +32,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
     MatProgressSpinner,
     TranslocoDirective,
   ],
+  // A choice changes the menu texts; during the close animation the panel would visibly jump
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
@@ -38,6 +40,13 @@ export class HeaderComponent implements OnInit {
   // A copy: under the unit-test build the shared array assigned as is reads back as undefined.
   protected readonly navLinks = [...NAV_LINKS];
   private readonly themeService = inject(ThemeService);
+  private readonly languageService = inject(LanguageService);
+
+  protected readonly languages = [...LANGUAGES];
+  protected readonly themes = [...THEMES];
+  protected readonly language = this.languageService.language;
+  protected readonly themePreference = this.themeService.preference;
+  protected readonly isDarkMode = computed(() => this.themeService.theme() === 'dark');
 
   @Output() toggleSidenav = new EventEmitter<void>();
   isScreenSmall = false;
@@ -79,7 +88,6 @@ export class HeaderComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.themeService.restore();
     this.verifyServerAndAuth();
   }
 
@@ -105,12 +113,12 @@ export class HeaderComponent implements OnInit {
     this.toggleSidenav.emit();
   }
 
-  get isDarkMode(): boolean {
-    return this.themeService.theme() === 'dark';
+  protected setLanguage(language: Language): void {
+    this.languageService.use(language);
   }
 
-  toggleTheme() {
-    this.themeService.use(this.isDarkMode ? 'light' : 'dark');
+  protected setTheme(preference: ThemePreference): void {
+    this.themeService.use(preference);
   }
 
   isLoggedIn() {

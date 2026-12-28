@@ -134,8 +134,19 @@ header {
 }
 
 .header-menu-item {
+  --mat-menu-item-label-text-size: var(--font-size-body);
+  --mat-menu-item-icon-color: var(--color-accent-fill);
   background-color: var(--color-surface-raised);
   color: var(--color-text);
+
+  // The settings button sits at the right edge, so the submenus open to the left: the arrow sits
+  // on that side and points there
+  ::ng-deep .mat-mdc-menu-submenu-icon {
+    order: -1;
+    padding-left: 0;
+    padding-right: var(--mat-menu-item-spacing, 12px);
+    transform: scaleX(-1);
+  }
 }
 
 @include bp.between(lg, xl) {
@@ -190,6 +201,18 @@ header {
   }
 }
 
-.theme-toggle {
+.settings-button {
   color: var(--color-text);
+}
+
+// Above xl the avatar menu shows and carries the same settings; below it CSS hides the avatar
+@include bp.up(xl) {
+  .settings-button.beside-account-menu {
+    display: none;
+  }
+}
+
+.current-value {
+  margin-left: var(--space-3);
+  color: var(--color-text-muted);
 }

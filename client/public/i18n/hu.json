@@ -14,15 +14,23 @@
     "login": "Bejelentkezés",
     "loginHint": "Jelentkezz be!"
   },
-  "header": {
-    "lightMode": "Világos mód",
-    "darkMode": "Sötét mód",
-    "switchToLight": "Váltás világos módra",
-    "switchToDark": "Váltás sötét módra"
-  },
   "sidenav": {
     "user": "Felhasználó",
     "categories": "KATEGÓRIÁK",
     "officialSites": "HIVATALOS OLDALAK"
+  },
+  "settings": {
+    "title": "Beállítások",
+    "language": "Nyelv",
+    "theme": "Megjelenés",
+    "languages": {
+      "hu": "Magyar",
+      "en": "English"
+    },
+    "themes": {
+      "light": "Világos",
+      "dark": "Sötét",
+      "system": "Rendszer"
+    }
   }
 }

@@ -57,6 +57,49 @@
     }
   }
   @if (mobileOverlay()) {
+    <mat-accordion class="menu-accordion">
+      <mat-expansion-panel class="nav-panel settings-panel">
+        <mat-expansion-panel-header>
+          <mat-panel-title class="nav-panel-title">
+            <mat-icon>settings</mat-icon>
+            <span>{{ t('settings.title') }}</span>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <div class="settings-group" role="group" aria-labelledby="sidenav-settings-language">
+          <span id="sidenav-settings-language" class="settings-label">{{
+            t('settings.language')
+          }}</span>
+          @for (option of languages; track option) {
+            <button
+              type="button"
+              class="settings-option"
+              [attr.aria-pressed]="option === language()"
+              (click)="setLanguage(option)"
+            >
+              <mat-icon>{{ option === language() ? 'check' : '' }}</mat-icon>
+              <span>{{ t('settings.languages.' + option) }}</span>
+            </button>
+          }
+        </div>
+
+        <div class="settings-group" role="group" aria-labelledby="sidenav-settings-theme">
+          <span id="sidenav-settings-theme" class="settings-label">{{ t('settings.theme') }}</span>
+          @for (option of themes; track option) {
+            <button
+              type="button"
+              class="settings-option"
+              [attr.aria-pressed]="option === themePreference()"
+              (click)="setTheme(option)"
+            >
+              <mat-icon>{{ option === themePreference() ? 'check' : '' }}</mat-icon>
+              <span>{{ t('settings.themes.' + option) }}</span>
+            </button>
+          }
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+
     <mat-divider></mat-divider>
   }
 

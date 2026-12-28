@@ -8,13 +8,18 @@ import { AuthService } from '../../../services/api/auth.service';
 import { SeriesService } from '../../../services/api/series.service';
 import { TranslocoService } from '@jsverse/transloco';
 import { translocoTesting } from '../../../i18n/transloco-testing';
+import { LanguageService } from '../../../services/language.service';
+import { ThemeService } from '../../../services/theme.service';
 
 describe('SidenavComponent', () => {
+  afterEach(() => localStorage.clear());
+
   async function render(inputs: { mobileOverlay?: boolean; smallScreen?: boolean }) {
     TestBed.configureTestingModule({
       imports: [translocoTesting()],
       providers: [
-        provideRouter([]),
+        // The links navigate when clicked; a catch-all keeps that from failing a later test
+        provideRouter([{ path: '**', children: [] }]),
         provideNoopAnimations(),
         {
           provide: SeriesService,
@@ -69,5 +74,34 @@ describe('SidenavComponent', () => {
     expect(texts()).toContain('Log in');
     expect(el.textContent).toContain('CATEGORIES');
     expect(el.textContent).toContain('OFFICIAL SITES');
+  });
+
+  it('offers the settings only in the overlay menu', async () => {
+    const wide = await render({ smallScreen: true });
+    expect(wide.el.querySelector('.settings-panel')).toBeNull();
+    TestBed.resetTestingModule();
+
+    const { el } = await render({ mobileOverlay: true, smallScreen: true });
+
+    expect(el.querySelector('.settings-panel')?.textContent).toContain('Beállítások');
+  });
+
+  it('changes the language and theme from its buttons', async () => {
+    const { fixture, el } = await render({ mobileOverlay: true, smallScreen: true });
+    const setLanguage = vi.spyOn(TestBed.inject(LanguageService), 'use');
+    const setTheme = vi.spyOn(TestBed.inject(ThemeService), 'use');
+    const option = (label: string) =>
+      Array.from(el.querySelectorAll<HTMLButtonElement>('.settings-option')).find((button) =>
+        button.textContent?.includes(label),
+      );
+    expect(option('Rendszer')?.getAttribute('aria-pressed')).toBe('true');
+
+    option('English')?.click();
+    option('Sötét')?.click();
+    fixture.detectChanges();
+
+    expect(setLanguage).toHaveBeenCalledWith('en');
+    expect(setTheme).toHaveBeenCalledWith('dark');
+    expect(option('Sötét')?.getAttribute('aria-pressed')).toBe('true');
   });
 });

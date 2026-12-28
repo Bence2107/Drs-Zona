@@ -5,7 +5,7 @@
   </button>
 
   <img
-    [src]="!isDarkMode ? 'img/header/logo-light.png' : 'img/header/logo-dark.png'"
+    [src]="!isDarkMode() ? 'img/header/logo-light.png' : 'img/header/logo-dark.png'"
     alt="Drs Zone"
     class="logo"
   />
@@ -60,6 +60,19 @@
 
           <mat-divider />
 
+          <button mat-menu-item class="header-menu-item" [matMenuTriggerFor]="languageMenu">
+            <mat-icon>translate</mat-icon>
+            <span>{{ t('settings.language') }}</span>
+            <span class="current-value">{{ t('settings.languages.' + language()) }}</span>
+          </button>
+          <button mat-menu-item class="header-menu-item" [matMenuTriggerFor]="themeMenu">
+            <mat-icon>palette</mat-icon>
+            <span>{{ t('settings.theme') }}</span>
+            <span class="current-value">{{ t('settings.themes.' + themePreference()) }}</span>
+          </button>
+
+          <mat-divider />
+
           <button mat-menu-item (click)="logout()" class="header-menu-item">
             <mat-icon color="warn">logout</mat-icon>
             <span>{{ t('account.logout') }}</span>
@@ -79,11 +92,55 @@
   }
   <button
     mat-icon-button
-    class="theme-toggle"
-    (click)="toggleTheme()"
-    [matTooltip]="isDarkMode ? t('header.lightMode') : t('header.darkMode')"
-    [attr.aria-label]="isDarkMode ? t('header.switchToLight') : t('header.switchToDark')"
+    class="settings-button"
+    [class.beside-account-menu]="canShowUserMenu()"
+    [matMenuTriggerFor]="settingsMenu"
+    [matTooltip]="t('settings.title')"
+    [attr.aria-label]="t('settings.title')"
   >
-    <mat-icon>{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    <mat-icon>settings</mat-icon>
   </button>
+
+  <mat-menu #settingsMenu="matMenu" class="header-menu">
+    <button mat-menu-item class="header-menu-item" [matMenuTriggerFor]="languageMenu">
+      <mat-icon>translate</mat-icon>
+      <span>{{ t('settings.language') }}</span>
+      <span class="current-value">{{ t('settings.languages.' + language()) }}</span>
+    </button>
+    <button mat-menu-item class="header-menu-item" [matMenuTriggerFor]="themeMenu">
+      <mat-icon>palette</mat-icon>
+      <span>{{ t('settings.theme') }}</span>
+      <span class="current-value">{{ t('settings.themes.' + themePreference()) }}</span>
+    </button>
+  </mat-menu>
+
+  <mat-menu #languageMenu="matMenu" class="header-menu" xPosition="before">
+    @for (option of languages; track option) {
+      <button
+        mat-menu-item
+        role="menuitemradio"
+        class="header-menu-item"
+        [attr.aria-checked]="option === language()"
+        (click)="setLanguage(option)"
+      >
+        <mat-icon>{{ option === language() ? 'check' : '' }}</mat-icon>
+        <span>{{ t('settings.languages.' + option) }}</span>
+      </button>
+    }
+  </mat-menu>
+
+  <mat-menu #themeMenu="matMenu" class="header-menu" xPosition="before">
+    @for (option of themes; track option) {
+      <button
+        mat-menu-item
+        role="menuitemradio"
+        class="header-menu-item"
+        [attr.aria-checked]="option === themePreference()"
+        (click)="setTheme(option)"
+      >
+        <mat-icon>{{ option === themePreference() ? 'check' : '' }}</mat-icon>
+        <span>{{ t('settings.themes.' + option) }}</span>
+      </button>
+    }
+  </mat-menu>
 </header>
