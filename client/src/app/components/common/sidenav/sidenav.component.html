@@ -8,98 +8,18 @@
     }
   }
 
-  @if (smallScreen()) {
-    @if (isLoggedIn()) {
-      <mat-accordion multi="true" class="menu-accordion">
-        <mat-expansion-panel expanded="false" class="nav-panel">
-          <mat-expansion-panel-header>
-            <mat-panel-title class="nav-panel-title">
-              <mat-icon>person</mat-icon>
-              <span>{{ t('sidenav.user') }}</span>
-            </mat-panel-title>
-          </mat-expansion-panel-header>
-
-          <ul class="profile-nav-list inner-list">
-            <li
-              [routerLink]="['/profile', username]"
-              routerLinkActive="activeLink"
-              (click)="navigated.emit()"
-            >
-              <mat-icon>manage_accounts</mat-icon>
-              <a>{{ t('account.profile') }}</a>
-            </li>
-
-            @if (isAuthor()) {
-              <li
-                routerLink="/my-articles"
-                routerLinkActive="activeLink"
-                (click)="navigated.emit()"
-              >
-                <mat-icon>article</mat-icon>
-                <a>{{ t('account.myArticles') }}</a>
-              </li>
-            }
-
-            <mat-divider class="nav-divider"></mat-divider>
-
-            <li (click)="logout(); navigated.emit()" class="logout-item">
-              <mat-icon class="warn-icon">logout</mat-icon>
-              <a>{{ t('account.logout') }}</a>
-            </li>
-          </ul>
-        </mat-expansion-panel>
-      </mat-accordion>
-    } @else {
-      <li routerLink="auth" routerLinkActive="activeLink">
-        <mat-icon>person</mat-icon>
-        <a>{{ t('account.login') }}</a>
-      </li>
-    }
+  @if (smallScreen() && !isLoggedIn()) {
+    <li routerLink="auth" routerLinkActive="activeLink">
+      <mat-icon>person</mat-icon>
+      <a>{{ t('account.login') }}</a>
+    </li>
   }
+  <app-account-menu
+    [showAccount]="smallScreen()"
+    [showSettings]="mobileOverlay()"
+    (navigated)="navigated.emit()"
+  />
   @if (mobileOverlay()) {
-    <mat-accordion class="menu-accordion">
-      <mat-expansion-panel class="nav-panel settings-panel">
-        <mat-expansion-panel-header>
-          <mat-panel-title class="nav-panel-title">
-            <mat-icon>settings</mat-icon>
-            <span>{{ t('settings.title') }}</span>
-          </mat-panel-title>
-        </mat-expansion-panel-header>
-
-        <div class="settings-group" role="group" aria-labelledby="sidenav-settings-language">
-          <span id="sidenav-settings-language" class="settings-label">{{
-            t('settings.language')
-          }}</span>
-          @for (option of languages; track option) {
-            <button
-              type="button"
-              class="settings-option"
-              [attr.aria-pressed]="option === language()"
-              (click)="setLanguage(option)"
-            >
-              <mat-icon>{{ option === language() ? 'check' : '' }}</mat-icon>
-              <span>{{ t('settings.languages.' + option) }}</span>
-            </button>
-          }
-        </div>
-
-        <div class="settings-group" role="group" aria-labelledby="sidenav-settings-theme">
-          <span id="sidenav-settings-theme" class="settings-label">{{ t('settings.theme') }}</span>
-          @for (option of themes; track option) {
-            <button
-              type="button"
-              class="settings-option"
-              [attr.aria-pressed]="option === themePreference()"
-              (click)="setTheme(option)"
-            >
-              <mat-icon>{{ option === themePreference() ? 'check' : '' }}</mat-icon>
-              <span>{{ t('settings.themes.' + option) }}</span>
-            </button>
-          }
-        </div>
-      </mat-expansion-panel>
-    </mat-accordion>
-
     <mat-divider></mat-divider>
   }
 
