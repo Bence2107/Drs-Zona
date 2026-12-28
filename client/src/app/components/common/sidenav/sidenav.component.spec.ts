@@ -8,13 +8,14 @@ import { AuthService } from '../../../services/api/auth.service';
 import { SeriesService } from '../../../services/api/series.service';
 import { TranslocoService } from '@jsverse/transloco';
 import { translocoTesting } from '../../../i18n/transloco-testing';
-import { LanguageService } from '../../../services/language.service';
-import { ThemeService } from '../../../services/theme.service';
 
 describe('SidenavComponent', () => {
   afterEach(() => localStorage.clear());
 
-  async function render(inputs: { mobileOverlay?: boolean; smallScreen?: boolean }) {
+  async function render(
+    inputs: { mobileOverlay?: boolean; smallScreen?: boolean },
+    loggedIn = false,
+  ) {
     TestBed.configureTestingModule({
       imports: [translocoTesting()],
       providers: [
@@ -27,7 +28,7 @@ describe('SidenavComponent', () => {
         },
         {
           provide: AuthService,
-          useValue: { isLoggedIn: () => false, currentProfile: () => null, logout: vi.fn() },
+          useValue: { isLoggedIn: () => loggedIn, currentProfile: () => null, logout: vi.fn() },
         },
       ],
     });
@@ -38,7 +39,15 @@ describe('SidenavComponent', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
-    const texts = () => Array.from(el.querySelectorAll('li a')).map((a) => a.textContent?.trim());
+    // Icon ligatures are text too; leave them out so labels compare as shown
+    const texts = () =>
+      Array.from(el.querySelectorAll('li a')).map((a) =>
+        Array.from(a.childNodes)
+          .filter((node) => node.nodeName !== 'MAT-ICON')
+          .map((node) => node.textContent)
+          .join('')
+          .trim(),
+      );
     return { fixture, el, texts };
   }
 
@@ -76,32 +85,29 @@ describe('SidenavComponent', () => {
     expect(el.textContent).toContain('OFFICIAL SITES');
   });
 
-  it('offers the settings only in the overlay menu', async () => {
-    const wide = await render({ smallScreen: true });
-    expect(wide.el.querySelector('.settings-panel')).toBeNull();
+  it('offers the login on narrow screens only when logged out, and reports a tap', async () => {
+    const { fixture, el, texts } = await render({ smallScreen: true });
+    const navigated = vi.fn();
+    fixture.componentInstance.navigated.subscribe(navigated);
+    const login = Array.from(el.querySelectorAll<HTMLAnchorElement>('li a')).find((a) =>
+      a.textContent?.includes('Bejelentkezés'),
+    );
+    expect(login?.getAttribute('href')).toBe('/auth');
+    expect(texts()).toContain('Bejelentkezés');
+
+    login?.click();
+
+    expect(navigated).toHaveBeenCalledTimes(1);
     TestBed.resetTestingModule();
-
-    const { el } = await render({ mobileOverlay: true, smallScreen: true });
-
-    expect(el.querySelector('.settings-panel')?.textContent).toContain('Beállítások');
+    const loggedIn = await render({ smallScreen: true }, true);
+    expect(loggedIn.texts()).not.toContain('Bejelentkezés');
   });
 
-  it('changes the language and theme from its buttons', async () => {
-    const { fixture, el } = await render({ mobileOverlay: true, smallScreen: true });
-    const setLanguage = vi.spyOn(TestBed.inject(LanguageService), 'use');
-    const setTheme = vi.spyOn(TestBed.inject(ThemeService), 'use');
-    const option = (label: string) =>
-      Array.from(el.querySelectorAll<HTMLButtonElement>('.settings-option')).find((button) =>
-        button.textContent?.includes(label),
-      );
-    expect(option('Rendszer')?.getAttribute('aria-pressed')).toBe('true');
+  it('leaves the account entries and settings to the account menu', async () => {
+    const { el } = await render({ mobileOverlay: true, smallScreen: true }, true);
 
-    option('English')?.click();
-    option('Sötét')?.click();
-    fixture.detectChanges();
-
-    expect(setLanguage).toHaveBeenCalledWith('en');
-    expect(setTheme).toHaveBeenCalledWith('dark');
-    expect(option('Sötét')?.getAttribute('aria-pressed')).toBe('true');
+    expect(el.querySelector('app-account-menu')).toBeNull();
+    expect(el.textContent).not.toContain('Profilom');
+    expect(el.textContent).not.toContain('Beállítások');
   });
 });

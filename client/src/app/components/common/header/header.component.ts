@@ -1,4 +1,15 @@
-import { Component, computed, EventEmitter, inject, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  computed,
+  EventEmitter,
+  inject,
+  input,
+  OnInit,
+  Output,
+  output,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatButton, MatIconButton } from '@angular/material/button';
 
@@ -32,7 +43,6 @@ import { TranslocoDirective } from '@jsverse/transloco';
     MatProgressSpinner,
     TranslocoDirective,
   ],
-  // A choice changes the menu texts; during the close animation the panel would visibly jump
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
@@ -49,6 +59,16 @@ export class HeaderComponent implements OnInit {
   protected readonly isDarkMode = computed(() => this.themeService.theme() === 'dark');
 
   @Output() toggleSidenav = new EventEmitter<void>();
+  /** Up to 1280px the account entries and settings live in a drawer instead of header menus. */
+  readonly toggleAccountMenu = output<void>();
+  readonly accountMenuOpen = input(false);
+
+  protected readonly isCompact = toSignal(
+    inject(BreakpointObserver)
+      .observe('(max-width: 1280px)')
+      .pipe(map((state) => state.matches)),
+    { initialValue: false },
+  );
   isScreenSmall = false;
 
   isAuthLoading = true;

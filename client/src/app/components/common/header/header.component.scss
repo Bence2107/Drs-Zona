@@ -187,7 +187,6 @@ header {
   }
 
   .account-button,
-  .account-icon,
   .nav_links,
   .login-button {
     display: none;
@@ -201,14 +200,22 @@ header {
   }
 }
 
-.settings-button {
+.settings-button,
+.drawer-button {
   color: var(--color-text);
 }
 
-// Above xl the avatar menu shows and carries the same settings; below it CSS hides the avatar
-@include bp.up(xl) {
-  .settings-button.beside-account-menu {
-    display: none;
+// The icon button's padding is sized for a 24px icon; an avatar would sit off-centre in it
+.drawer-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+
+  .account-icon {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
   }
 }
 

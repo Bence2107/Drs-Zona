@@ -1,4 +1,4 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatIcon } from '@angular/material/icon';
 import { MatDivider } from '@angular/material/list';
@@ -12,8 +12,9 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { AuthService } from '../../../services/api/auth.service';
 import { Language, LANGUAGES, LanguageService } from '../../../services/language.service';
 import { THEMES, ThemePreference, ThemeService } from '../../../services/theme.service';
+import { profileAvatar } from '../../../shared/avatar';
 
-/** The account entries and the language and theme settings of the narrow-screen menu. */
+/** The right-hand menu on narrow screens: account entries when logged in, language and theme. */
 @Component({
   selector: 'app-account-menu',
   imports: [
@@ -35,9 +36,6 @@ export class AccountMenuComponent {
   private readonly languageService = inject(LanguageService);
   private readonly themeService = inject(ThemeService);
 
-  readonly showAccount = input(false);
-  readonly showSettings = input(false);
-
   /** Emitted when an entry is chosen, so the menu around it can close. */
   readonly navigated = output<void>();
 
@@ -49,6 +47,10 @@ export class AccountMenuComponent {
 
   protected get username(): string | null {
     return this.authService.currentProfile()?.username ?? null;
+  }
+
+  protected get avatarUrl(): string {
+    return profileAvatar(this.authService.currentProfile());
   }
 
   protected isLoggedIn() {

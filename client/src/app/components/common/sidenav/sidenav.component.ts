@@ -13,9 +13,8 @@ import { SeriesService } from '../../../services/api/series.service';
 import { SeriesListDto } from '../../../api/models/series-list-dto';
 import { NAV_LINKS } from '../../../shared/nav-links';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { AccountMenuComponent } from '../account-menu/account-menu.component';
 
-/** The contents of the side menu: main links, user menu and settings on narrow screens, series, official sites. */
+/** The contents of the side menu: main links and login on narrow screens, series, official sites. */
 @Component({
   selector: 'app-sidenav',
   imports: [
@@ -28,7 +27,6 @@ import { AccountMenuComponent } from '../account-menu/account-menu.component';
     MatExpansionPanelHeader,
     MatExpansionPanelTitle,
     TranslocoDirective,
-    AccountMenuComponent,
   ],
   templateUrl: './sidenav.component.html',
   styleUrl: './sidenav.component.scss',
@@ -39,7 +37,7 @@ export class SidenavComponent implements OnInit {
 
   /** Below 990px the menu floats over the page and shows the main links itself. */
   readonly mobileOverlay = input(false);
-  /** Below 1280px the sidenav also offers the user menu. */
+  /** Below 1280px the sidenav also offers the login. */
   readonly smallScreen = input(false);
 
   /** Emitted when an entry is chosen, so the overlay menu can close. */

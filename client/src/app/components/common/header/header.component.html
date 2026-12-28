@@ -21,7 +21,21 @@
       </ul>
     </nav>
   }
-  @if (!isScreenSmall) {
+  @if (isCompact()) {
+    <button
+      mat-icon-button
+      class="drawer-button"
+      [attr.aria-expanded]="accountMenuOpen()"
+      [attr.aria-label]="isLoggedIn() ? t('sidenav.user') : t('settings.title')"
+      (click)="toggleAccountMenu.emit()"
+    >
+      @if (isLoggedIn()) {
+        <img [src]="avatarUrl" alt="" class="account-icon" />
+      } @else {
+        <mat-icon>settings</mat-icon>
+      }
+    </button>
+  } @else {
     <div class="auth-container">
       @if (showSpinner) {
         <div class="loader-wrapper">
@@ -89,17 +103,19 @@
         </button>
       }
     </div>
+
+    @if (!canShowUserMenu()) {
+      <button
+        mat-icon-button
+        class="settings-button"
+        [matMenuTriggerFor]="settingsMenu"
+        [matTooltip]="t('settings.title')"
+        [attr.aria-label]="t('settings.title')"
+      >
+        <mat-icon>settings</mat-icon>
+      </button>
+    }
   }
-  <button
-    mat-icon-button
-    class="settings-button"
-    [class.beside-account-menu]="canShowUserMenu()"
-    [matMenuTriggerFor]="settingsMenu"
-    [matTooltip]="t('settings.title')"
-    [attr.aria-label]="t('settings.title')"
-  >
-    <mat-icon>settings</mat-icon>
-  </button>
 
   <mat-menu #settingsMenu="matMenu" class="header-menu">
     <button mat-menu-item class="header-menu-item" [matMenuTriggerFor]="languageMenu">

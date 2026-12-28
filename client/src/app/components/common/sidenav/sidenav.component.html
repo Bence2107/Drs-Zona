@@ -9,16 +9,13 @@
   }
 
   @if (smallScreen() && !isLoggedIn()) {
-    <li routerLink="auth" routerLinkActive="activeLink">
-      <mat-icon>person</mat-icon>
-      <a>{{ t('account.login') }}</a>
+    <li class="link-row">
+      <a routerLink="/auth" routerLinkActive="activeLink" (click)="navigated.emit()">
+        <mat-icon>person</mat-icon>
+        <span>{{ t('account.login') }}</span>
+      </a>
     </li>
   }
-  <app-account-menu
-    [showAccount]="smallScreen()"
-    [showSettings]="mobileOverlay()"
-    (navigated)="navigated.emit()"
-  />
   @if (mobileOverlay()) {
     <mat-divider></mat-divider>
   }
