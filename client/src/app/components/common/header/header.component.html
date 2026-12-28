@@ -48,6 +48,7 @@
           mat-icon-button
           [matMenuTriggerFor]="userMenu"
           class="account-button"
+          [class.active]="isProfilePage()"
           [style.display]="isAvatarLoading ? 'none' : 'flex'"
         >
           <img

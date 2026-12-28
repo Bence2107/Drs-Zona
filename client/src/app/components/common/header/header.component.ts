@@ -14,7 +14,7 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatButton, MatIconButton } from '@angular/material/button';
 
 import { MatIcon } from '@angular/material/icon';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { isActive, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { MatTooltip } from '@angular/material/tooltip';
 import { AuthService } from '../../../services/api/auth.service';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
@@ -57,6 +57,7 @@ export class HeaderComponent implements OnInit {
   protected readonly language = this.languageService.language;
   protected readonly themePreference = this.themeService.preference;
   protected readonly isDarkMode = computed(() => this.themeService.theme() === 'dark');
+  protected readonly isProfilePage = isActive('/profile', inject(Router));
 
   @Output() toggleSidenav = new EventEmitter<void>();
   /** Up to 1280px the account entries and settings live in a drawer instead of header menus. */

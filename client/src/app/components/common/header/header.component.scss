@@ -118,7 +118,14 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 1px 0 5px 4px color-mix(in srgb, var(--color-accent) 75%, transparent);
+  // Same shadow shape in every state so the hover only fades the colour, instead of growing from none
+  box-shadow: 1px 0 5px 4px transparent;
+  transition: box-shadow 0.1s ease-in-out;
+
+  &:hover,
+  &.active {
+    box-shadow: 1px 0 5px 4px color-mix(in srgb, var(--color-accent) 75%, transparent);
+  }
 }
 
 .account-icon {
