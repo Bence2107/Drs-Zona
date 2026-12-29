@@ -62,6 +62,43 @@
       "validation": "Hibás adatokat adtál meg",
       "generic": "Hiba történt",
       "unknown": "Ismeretlen hiba"
+    },
+    "avatar": "Avatar",
+    "series": "Széria"
+  },
+  "comments": {
+    "placeholder": "Írj hozzászólást...",
+    "send": "Küldés",
+    "loginPrompt": "A hozzászóláshoz",
+    "loginLink": "jelentkezz be",
+    "empty": "Még nem érkezett hozzászólás.",
+    "editPlaceholder": "Módosítsd a hozzászólásod...",
+    "save": "Mentés",
+    "edit": "Szerkesztés",
+    "goToArticle": "Ugrás a cikkhez",
+    "reply": "Válasz",
+    "replyPlaceholder": "Írj választ...",
+    "showReplies": "{{count}} válasz megjelenítése",
+    "hideReplies": "Válaszok elrejtése",
+    "replyCount": "{{count}} válasz",
+    "errors": {
+      "send": "Hiba történt a küldés során",
+      "save": "Hiba történt a mentés során",
+      "reply": "Hiba történt a válasz küldése során"
     }
+  },
+  "polls": {
+    "create": "ÚJ SZAVAZÁS",
+    "empty": "Jelenleg nem található szavazás.",
+    "loginToVote": "Jelentkezz be a szavazáshoz!",
+    "alreadyVoted": "Már szavaztál",
+    "close": "BEZÁRÁS"
+  },
+  "feed": {
+    "polls": "Aktuális Szavazások:",
+    "seriesPolls": "Aktuális {{series}} szavazások:",
+    "news": "Friss hírek:",
+    "seriesNews": "Friss hírek ({{series}}):",
+    "noNews": "Nem találtunk híreket."
   }
 }

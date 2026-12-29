@@ -1,14 +1,14 @@
-<div class="comments-wrapper">
+<div class="comments-wrapper" *transloco="let t">
   @if (isLoogedIn()) {
     <app-comment-composer
       class="main-comment-form"
       [text]="newCommentText"
       (textChange)="newCommentText = $event; commentError = ''"
       [avatarUrl]="avatarUrl"
-      placeholder="Írj hozzászólást..."
+      [placeholder]="t('comments.placeholder')"
       [error]="commentError"
       [submitting]="isSubmitting"
-      submitLabel="Küldés"
+      [submitLabel]="t('comments.send')"
       (submitted)="submitComment()"
       (cancelled)="newCommentText = ''; commentError = ''"
     />
@@ -16,8 +16,8 @@
     <div class="offline-state-container">
       <mat-icon>lock_open</mat-icon>
       <p>
-        A hozzászóláshoz
-        <a [routerLink]="'/auth'" class="login-link">jelentkezz be</a>!
+        {{ t('comments.loginPrompt') }}
+        <a [routerLink]="'/auth'" class="login-link">{{ t('comments.loginLink') }}</a>!
       </p>
     </div>
   }
@@ -35,7 +35,7 @@
       } @empty {
         <div class="no-comments">
           <mat-icon>history</mat-icon>
-          <p>Még nem érkezett hozzászólás.</p>
+          <p>{{ t('comments.empty') }}</p>
         </div>
       }
 

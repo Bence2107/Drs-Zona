@@ -1,10 +1,15 @@
-<div class="comment-layout" [class.is-reply-node]="isReply" [style.--depth]="depth">
+<div
+  *transloco="let t"
+  class="comment-layout"
+  [class.is-reply-node]="isReply"
+  [style.--depth]="depth"
+>
   <div class="avatar-column">
     <img
       [src]="avatarUrl"
       [class.mini-avatar]="!isReply"
       [class.reply-avatar]="isReply"
-      alt="avatar"
+      [alt]="t('common.avatar')"
     />
   </div>
   <div class="content-column">
@@ -26,16 +31,18 @@
                 [(ngModel)]="editText"
                 (input)="editError = ''"
                 rows="1"
-                placeholder="Módosítsd a hozzászólásod..."
+                [placeholder]="t('comments.editPlaceholder')"
               ></textarea>
             </div>
             @if (editError) {
               <span class="comment-error">{{ editError }}</span>
             }
             <div class="edit-actions">
-              <button class="edit-btn cancel" (click)="cancelEdit()">Mégse</button>
+              <button class="edit-btn cancel" (click)="cancelEdit()">
+                {{ t('common.cancel') }}
+              </button>
               <button class="edit-btn save" (click)="saveEdit()" [disabled]="!editText.trim()">
-                Mentés
+                {{ t('comments.save') }}
               </button>
             </div>
           </div>
@@ -76,7 +83,7 @@
       @if (!isOnProfileSite) {
         <div class="footer-action" (click)="toggleReplyForm()">
           <mat-icon>chat_bubble_outline</mat-icon>
-          <span>Válasz</span>
+          <span>{{ t('comments.reply') }}</span>
         </div>
       }
 
@@ -94,18 +101,18 @@
           class="header-menu-item"
           [routerLink]="['/article', comment.articleSlug]"
         >
-          <span>Ugrás a cikkhez</span>
+          <span>{{ t('comments.goToArticle') }}</span>
           <mat-icon>article</mat-icon>
         </button>
       }
 
       <button mat-menu-item class="header-menu-item" (click)="editComment()">
-        <span>Szerkesztés</span>
+        <span>{{ t('comments.edit') }}</span>
         <mat-icon>edit</mat-icon>
       </button>
 
       <button mat-menu-item class="header-menu-item" (click)="deleteComment(comment.id!)">
-        <span class="warn-text">Törlés</span>
+        <span class="warn-text">{{ t('common.delete') }}</span>
         <mat-icon color="warn">delete_outline</mat-icon>
       </button>
     </mat-menu>
@@ -115,7 +122,7 @@
         class="reply-form-container"
         [(text)]="replyText"
         [avatarUrl]="avatarReplierUrl"
-        placeholder="Írj választ..."
+        [placeholder]="t('comments.replyPlaceholder')"
         [error]="replyError"
         [actionsWhenEmpty]="true"
         (submitted)="submitReply()"
@@ -131,7 +138,7 @@
         <mat-expansion-panel-header>
           <mat-panel-title>
             <mat-icon>add_circle_outline</mat-icon>
-            {{ comment.replyCount }} válasz megjelenítése
+            {{ t('comments.showReplies', { count: comment.replyCount }) }}
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="nested-replies">
@@ -149,7 +156,11 @@
       <div class="mobile-replies mobile-only">
         <button class="show-replies-btn" (click)="loadReplies(); repliesVisible = !repliesVisible">
           <mat-icon>{{ repliesVisible ? 'expand_less' : 'expand_more' }}</mat-icon>
-          {{ repliesVisible ? 'Válaszok elrejtése' : comment.replyCount + ' válasz' }}
+          {{
+            repliesVisible
+              ? t('comments.hideReplies')
+              : t('comments.replyCount', { count: comment.replyCount })
+          }}
         </button>
 
         @if (repliesVisible) {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { UIComment } from '../../../../models/ui-comment';
 import { CommentService } from '../../../../services/api/comment.service';
 import { MatIconButton } from '@angular/material/button';
@@ -15,6 +15,7 @@ import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { CommentContentUpdateDto } from '../../../../api/models/comment-content-update-dto';
 import { CommentUpdateVoteDto } from '../../../../api/models/comment-update-vote-dto';
 import { RouterLink } from '@angular/router';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { HttpValidationError } from '../../../../services/error-interceptor.service';
 import { avatarOrDefault, profileAvatar } from '../../../../shared/avatar';
 import { CommentComposerComponent } from '../../comment-composer/comment-composer.component';
@@ -37,11 +38,14 @@ import { LocalDatePipe } from '../../../../pipes/local-date.pipe';
     MatMenuItem,
     MatMenuTrigger,
     RouterLink,
+    TranslocoDirective,
   ],
   templateUrl: './comment-item.component.html',
   styleUrl: './comment-item.component.scss',
 })
 export class CommentItemComponent {
+  private readonly transloco = inject(TranslocoService);
+
   @Input() comment!: UIComment;
   @Input() articleId: string | null = null;
 
@@ -163,7 +167,9 @@ export class CommentItemComponent {
       },
       error: (err: HttpValidationError) => {
         this.editError =
-          err?.fieldErrors?.['content']?.[0] ?? err?.title ?? 'Hiba történt a mentés során';
+          err?.fieldErrors?.['content']?.[0] ??
+          err?.title ??
+          this.transloco.translate('comments.errors.save');
       },
     });
   }
@@ -246,7 +252,9 @@ export class CommentItemComponent {
       },
       error: (err: HttpValidationError) => {
         this.replyError =
-          err?.fieldErrors?.['content']?.[0] ?? err?.title ?? 'Hiba történt a válasz küldése során';
+          err?.fieldErrors?.['content']?.[0] ??
+          err?.title ??
+          this.transloco.translate('comments.errors.reply');
       },
     });
   }

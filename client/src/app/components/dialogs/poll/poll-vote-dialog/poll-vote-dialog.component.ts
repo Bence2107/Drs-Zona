@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { PollDto } from '../../../../api/models/poll-dto';
 import { PollService } from '../../../../services/api/poll.service';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { AuthService } from '../../../../services/api/auth.service';
 import { NotificationService } from '../../../../services/notification.service';
 
@@ -25,6 +26,7 @@ export interface PollDialogData {
     MatMenuTrigger,
     MatMenu,
     MatMenuItem,
+    TranslocoDirective,
   ],
   templateUrl: './poll-vote-dialog.component.html',
   styleUrl: './poll-vote-dialog.component.scss',
@@ -34,6 +36,7 @@ export class PollVoteDialogComponent {
   userId: string | null;
 
   private readonly notification = inject(NotificationService);
+  private readonly transloco = inject(TranslocoService);
 
   constructor(
     public dialogRef: MatDialogRef<PollVoteDialogComponent>,
@@ -65,7 +68,7 @@ export class PollVoteDialogComponent {
     this.pollService.vote(this.poll.id!, optionId).subscribe({
       next: () => this.refreshData(),
       error: () => {
-        this.notification.show('Ön már szavazott');
+        this.notification.show(this.transloco.translate('polls.alreadyVoted'));
       },
     });
   }

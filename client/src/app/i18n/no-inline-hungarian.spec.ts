@@ -6,19 +6,13 @@ const APP = join(process.cwd(), 'src/app');
 
 // These still have inline text. Remove an entry once its text is in the translation files; never add one.
 const ALLOWED = [
-  'components/common/comment-composer',
-  'components/common/comment-list',
-  'components/common/feed-overview',
-  'components/common/polls-list',
-  'components/common/recent-news-list',
-  'components/common/series-filter',
   'components/dialogs/championship',
   'components/dialogs/constructor',
   'components/dialogs/contract',
   'components/dialogs/driver',
   'components/dialogs/grand-prix',
   'components/dialogs/participations',
-  'components/dialogs/poll',
+  'components/dialogs/poll/poll-add-dialog',
   'pages/admin',
   'pages/article',
   'pages/articles',

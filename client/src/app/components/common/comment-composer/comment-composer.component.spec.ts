@@ -1,8 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
 import { CommentComposerComponent } from './comment-composer.component';
+import { translocoTesting } from '../../../i18n/transloco-testing';
 
 describe('CommentComposerComponent', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ imports: [translocoTesting()] });
+  });
+
   async function render(inputs: Record<string, unknown> = {}) {
     const fixture = TestBed.createComponent(CommentComposerComponent);
     const all = { avatarUrl: 'a.jpg', placeholder: 'Írj hozzászólást...', ...inputs };

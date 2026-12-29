@@ -1,53 +1,55 @@
-<div class="poll-dialog-container">
-  @if (poll) {
-    <h2 mat-dialog-title>{{ poll.title }}</h2>
+<ng-container *transloco="let t">
+  <div class="poll-dialog-container">
+    @if (poll) {
+      <h2 mat-dialog-title>{{ poll.title }}</h2>
 
-    <mat-dialog-content>
-      <p class="poll-desc">{{ poll.description }}</p>
+      <mat-dialog-content>
+        <p class="poll-desc">{{ poll.description }}</p>
 
-      <div class="options-list" [class.already-voted]="voted" [class.read-only]="!userId">
-        @for (option of poll.pollOptions; track option.id) {
-          <div
-            class="poll-option-row"
-            [class.selected]="option.isUserChoice"
-            (click)="onVote(option.id!)"
-          >
-            <div class="option-header">
-              <div class="radio-indicator">
-                @if (option.isUserChoice) {
-                  <div class="inner-circle"></div>
-                }
+        <div class="options-list" [class.already-voted]="voted" [class.read-only]="!userId">
+          @for (option of poll.pollOptions; track option.id) {
+            <div
+              class="poll-option-row"
+              [class.selected]="option.isUserChoice"
+              (click)="onVote(option.id!)"
+            >
+              <div class="option-header">
+                <div class="radio-indicator">
+                  @if (option.isUserChoice) {
+                    <div class="inner-circle"></div>
+                  }
+                </div>
+                <span class="option-text">{{ option.text }}</span>
+                <span class="percentage-text">{{ option.votePercentage }}%</span>
               </div>
-              <span class="option-text">{{ option.text }}</span>
-              <span class="percentage-text">{{ option.votePercentage }}%</span>
-            </div>
 
-            <div class="progress-container">
-              <div class="progress-fill" [style.width.%]="option.votePercentage"></div>
+              <div class="progress-container">
+                <div class="progress-fill" [style.width.%]="option.votePercentage"></div>
+              </div>
             </div>
-          </div>
+          }
+        </div>
+
+        @if (!userId) {
+          <p class="login-warning">{{ t('polls.loginToVote') }}</p>
         }
-      </div>
-
-      @if (!userId) {
-        <p class="login-warning">Jelentkezz be a szavazáshoz!</p>
-      }
-    </mat-dialog-content>
-  }
-
-  <mat-dialog-actions align="end">
-    @if (isMyPoll(poll.authorId)) {
-      <button mat-icon-button [matMenuTriggerFor]="pollsMenu" class="mini-menu-btn">
-        <mat-icon>more_horiz</mat-icon>
-      </button>
+      </mat-dialog-content>
     }
-    <button mat-flat-button (click)="dialogRef.close()">BEZÁRÁS</button>
-  </mat-dialog-actions>
-</div>
 
-<mat-menu #pollsMenu="matMenu" class="header-menu polls-menu-panel">
-  <button mat-menu-item class="header-menu-item" (click)="removePoll()">
-    <span>Törlés</span>
-    <mat-icon>delete_outline</mat-icon>
-  </button>
-</mat-menu>
+    <mat-dialog-actions align="end">
+      @if (isMyPoll(poll.authorId)) {
+        <button mat-icon-button [matMenuTriggerFor]="pollsMenu" class="mini-menu-btn">
+          <mat-icon>more_horiz</mat-icon>
+        </button>
+      }
+      <button mat-flat-button (click)="dialogRef.close()">{{ t('polls.close') }}</button>
+    </mat-dialog-actions>
+  </div>
+
+  <mat-menu #pollsMenu="matMenu" class="header-menu polls-menu-panel">
+    <button mat-menu-item class="header-menu-item" (click)="removePoll()">
+      <span>{{ t('common.delete') }}</span>
+      <mat-icon>delete_outline</mat-icon>
+    </button>
+  </mat-menu>
+</ng-container>

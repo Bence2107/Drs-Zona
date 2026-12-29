@@ -62,6 +62,43 @@
       "validation": "Validation error occurred",
       "generic": "An error occurred",
       "unknown": "Unknown error"
+    },
+    "avatar": "Avatar",
+    "series": "Series"
+  },
+  "comments": {
+    "placeholder": "Write a comment...",
+    "send": "Send",
+    "loginPrompt": "To comment,",
+    "loginLink": "log in",
+    "empty": "No comments yet.",
+    "editPlaceholder": "Edit your comment...",
+    "save": "Save",
+    "edit": "Edit",
+    "goToArticle": "Go to article",
+    "reply": "Reply",
+    "replyPlaceholder": "Write a reply...",
+    "showReplies": "Show replies ({{count}})",
+    "hideReplies": "Hide replies",
+    "replyCount": "Replies ({{count}})",
+    "errors": {
+      "send": "Your comment could not be sent",
+      "save": "Your changes could not be saved",
+      "reply": "Your reply could not be sent"
     }
+  },
+  "polls": {
+    "create": "NEW POLL",
+    "empty": "There are no polls right now.",
+    "loginToVote": "Log in to vote!",
+    "alreadyVoted": "You have already voted",
+    "close": "CLOSE"
+  },
+  "feed": {
+    "polls": "Current polls:",
+    "seriesPolls": "Current {{series}} polls:",
+    "news": "Latest news:",
+    "seriesNews": "Latest news ({{series}}):",
+    "noNews": "No news found."
   }
 }
