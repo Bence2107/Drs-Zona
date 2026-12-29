@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { MatCard } from '@angular/material/card';
 import { CommentService } from '../../../services/api/comment.service';
 import { UIComment } from '../../../models/ui-comment';
@@ -9,6 +9,7 @@ import { AuthService } from '../../../services/api/auth.service';
 import { CommentCreateDto } from '../../../api/models/comment-create-dto';
 import { HttpValidationError } from '../../../services/error-interceptor.service';
 import { RouterLink } from '@angular/router';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { ImagePreloadService } from '../../../services/image-preload.service';
 import { LoadingStateComponent } from '../../ui/loading-state/loading-state.component';
 import { profileAvatar } from '../../../shared/avatar';
@@ -24,11 +25,18 @@ import { CommentComposerComponent } from '../comment-composer/comment-composer.c
     CommentComposerComponent,
     RouterLink,
     LoadingStateComponent,
+    TranslocoDirective,
   ],
   templateUrl: './comment-list.component.html',
   styleUrl: './comment-list.component.scss',
 })
 export class CommentListComponent implements OnInit {
+  private readonly commentService = inject(CommentService);
+  private readonly authService = inject(AuthService);
+  private readonly imagePreload = inject(ImagePreloadService);
+
+  private readonly transloco = inject(TranslocoService);
+
   @Input() articleId!: string;
   @Input() articleUrl!: string;
   newCommentText = '';
@@ -57,7 +65,9 @@ export class CommentListComponent implements OnInit {
       },
       error: (err: HttpValidationError) => {
         this.commentError =
-          err?.fieldErrors?.['content']?.[0] ?? err?.title ?? 'Hiba történt a küldés során';
+          err?.fieldErrors?.['content']?.[0] ??
+          err?.title ??
+          this.transloco.translate('comments.errors.send');
         this.isSubmitting = false;
       },
     });
@@ -72,12 +82,6 @@ export class CommentListComponent implements OnInit {
   get avatarUrl(): string {
     return profileAvatar(this.authService.currentProfile());
   }
-
-  constructor(
-    private commentService: CommentService,
-    private authService: AuthService,
-    private imagePreload: ImagePreloadService,
-  ) {}
 
   ngOnInit() {
     this.loadMainComments();

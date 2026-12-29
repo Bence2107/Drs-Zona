@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration } from '../../api/api-configuration';
 import {
@@ -13,10 +13,8 @@ import { map } from 'rxjs/operators';
   providedIn: 'root',
 })
 export class ArticleImageService {
-  constructor(
-    private http: HttpClient,
-    private apiConfig: ApiConfiguration,
-  ) {}
+  private readonly http = inject(HttpClient);
+  private readonly apiConfig = inject(ApiConfiguration);
 
   uploadDraftImage(draftId: string, slot: string, file: Blob): Observable<string> {
     return apiArticleImageDraftIdImagesSlotPost(this.http, this.apiConfig.rootUrl, {

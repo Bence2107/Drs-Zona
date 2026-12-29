@@ -8,6 +8,7 @@ import { ArticleService } from '../../services/api/article.service';
 import { PollService } from '../../services/api/poll.service';
 import { ImagePreloadService } from '../../services/image-preload.service';
 import { SeriesDetailDto } from '../../api/models/series-detail-dto';
+import { translocoTesting } from '../../i18n/transloco-testing';
 
 describe('CategoryComponent', () => {
   let component: SerieComponent;
@@ -28,7 +29,7 @@ describe('CategoryComponent', () => {
     detailResponses = {};
 
     await TestBed.configureTestingModule({
-      imports: [SerieComponent],
+      imports: [SerieComponent, translocoTesting()],
       providers: [
         provideRouter([]),
         { provide: ActivatedRoute, useValue: { params: params$ } },

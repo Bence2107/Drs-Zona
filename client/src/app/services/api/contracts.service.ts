@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration } from '../../api/api-configuration';
 import {
@@ -16,10 +16,8 @@ import { ContractCreateDto } from '../../api/models/contract-create-dto';
   providedIn: 'root',
 })
 export class ContractsService {
-  constructor(
-    protected http: HttpClient,
-    protected apiConfig: ApiConfiguration,
-  ) {}
+  protected readonly http = inject(HttpClient);
+  protected readonly apiConfig = inject(ApiConfiguration);
 
   getAllContracts(): Observable<DriverListDto[]> {
     return apiContractsGetAllGet$Json(this.http, this.apiConfig.rootUrl).pipe(

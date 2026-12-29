@@ -48,10 +48,15 @@ export interface GrandPrixDialogData {
   styleUrl: './grand-prix-manage-dialog.component.scss',
 })
 export class GrandPixManageDialogComponent implements OnInit {
+  private readonly fb = inject(FormBuilder);
+  private readonly dialogRef = inject<MatDialogRef<GrandPixManageDialogComponent>>(MatDialogRef);
+  private readonly formErrorService = inject(FormErrorService);
+  private readonly grandPrixService = inject(GrandsPrixService);
+
   circuits = signal<CircuitListDto[]>([]);
 
   form: FormGroup;
-  data = inject(MAT_DIALOG_DATA) as GrandPrixDialogData;
+  readonly data = inject(MAT_DIALOG_DATA) as GrandPrixDialogData;
   isSubmitting = false;
   isEditMode = false;
 
@@ -68,12 +73,7 @@ export class GrandPixManageDialogComponent implements OnInit {
     lapscompleted: 'lapsCompleted',
   };
 
-  constructor(
-    private fb: FormBuilder,
-    private dialogRef: MatDialogRef<GrandPixManageDialogComponent>,
-    private formErrorService: FormErrorService,
-    private grandPrixService: GrandsPrixService,
-  ) {
+  constructor() {
     this.form = this.fb.group({
       seriesId: ['', Validators.required],
       circuitId: ['', Validators.required],

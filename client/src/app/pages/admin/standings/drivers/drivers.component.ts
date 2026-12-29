@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DriverService } from '../../../../services/api/driver.service';
 import { DriverListDto } from '../../../../api/models/driver-list-dto';
@@ -39,13 +39,11 @@ import { AdminFabComponent } from '../../../../components/common/admin-fab/admin
   styleUrl: './drivers.component.scss',
 })
 export class DriversComponent implements OnInit {
+  private readonly dialog = inject(MatDialog);
+  private readonly driverService = inject(DriverService);
+
   drivers = signal<DriverListDto[]>([]);
   isLoading = signal(false);
-
-  constructor(
-    private dialog: MatDialog,
-    private driverService: DriverService,
-  ) {}
 
   ngOnInit() {
     this.loadDrivers();

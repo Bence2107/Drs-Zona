@@ -11,6 +11,7 @@ import { catchError, forkJoin, from, map, of, Subject, switchMap } from 'rxjs';
 import { LoadingStateComponent } from '../../components/ui/loading-state/loading-state.component';
 import { ErrorDisplayComponent } from '../../components/ui/error-display/error-display.component';
 import { MatCard, MatCardContent, MatCardImage } from '@angular/material/card';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { ImagePreloadService } from '../../services/image-preload.service';
 import { FeedOverviewComponent } from '../../components/common/feed-overview/feed-overview.component';
 
@@ -23,11 +24,18 @@ import { FeedOverviewComponent } from '../../components/common/feed-overview/fee
     MatCard,
     MatCardContent,
     MatCardImage,
+    TranslocoDirective,
   ],
   templateUrl: './serie.component.html',
   styleUrl: './serie.component.scss',
 })
 export class SerieComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  private readonly seriesService = inject(SeriesService);
+  private readonly articleService = inject(ArticleService);
+  private readonly pollService = inject(PollService);
+  private readonly imagePreload = inject(ImagePreloadService);
+
   seriesName!: string;
   seriesDetail?: SeriesDetailDto;
   articles: ArticleListDto[] = [];
@@ -40,14 +48,6 @@ export class SerieComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   // Every (re)load goes through this stream, switchMap drops responses of outdated requests
   private readonly load$ = new Subject<string>();
-
-  constructor(
-    private route: ActivatedRoute,
-    private seriesService: SeriesService,
-    private articleService: ArticleService,
-    private pollService: PollService,
-    private imagePreload: ImagePreloadService,
-  ) {}
 
   ngOnInit() {
     this.load$

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ChampionshipRowDto } from '../../api/models/championship-row-dto';
 import {
@@ -29,10 +29,8 @@ import { ApiConfiguration } from '../../api/api-configuration';
   providedIn: 'root',
 })
 export class ChampionshipService {
-  constructor(
-    protected http: HttpClient,
-    protected apiConfig: ApiConfiguration,
-  ) {}
+  protected readonly http = inject(HttpClient);
+  protected readonly apiConfig = inject(ApiConfiguration);
 
   getAllChampionshipsBySeries(seriesId: string): Observable<ChampionshipRowDto[]> {
     return apiChampionshipGetAllChampionshipsBySeriesSeriesIdGet$Json(

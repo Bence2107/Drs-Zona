@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { MatCard, MatCardContent, MatCardFooter } from '@angular/material/card';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
@@ -14,6 +14,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDialog } from '@angular/material/dialog';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { ConfirmDialogComponent } from '../../components/dialogs/confirmdialog/confirm-dialog.component';
 import { ImagePreloadService } from '../../services/image-preload.service';
 import { avatarOrDefault } from '../../shared/avatar';
@@ -36,23 +37,24 @@ import { avatarOrDefault } from '../../shared/avatar';
     MatMenuTrigger,
     MatMenu,
     MatMenuItem,
+    TranslocoDirective,
   ],
   templateUrl: './article.component.html',
   styleUrl: './article.component.scss',
 })
 export class ArticleComponent implements OnInit {
+  private readonly articleService = inject(ArticleService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly authService = inject(AuthService);
+  private readonly dialog = inject(MatDialog);
+  private readonly imagePreload = inject(ImagePreloadService);
+
+  private readonly transloco = inject(TranslocoService);
+
   @Input() article: ArticleDetailDto | any;
   isLoading = false;
   errorOccurred = false;
-
-  constructor(
-    private articleService: ArticleService,
-    private route: ActivatedRoute,
-    private router: Router,
-    private authService: AuthService,
-    private dialog: MatDialog,
-    private imagePreload: ImagePreloadService,
-  ) {}
 
   ngOnInit() {
     this.fetchArticle();
@@ -111,8 +113,8 @@ export class ArticleComponent implements OnInit {
   deleteArticle() {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       data: {
-        title: 'Cikk törlése',
-        message: 'Biztosan törölni szeretnéd ezt a cikket? A művelet nem vonható vissza.',
+        title: this.transloco.translate('article.deleteDialog.title'),
+        message: this.transloco.translate('article.deleteDialog.message'),
       },
     });
 

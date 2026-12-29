@@ -16,6 +16,7 @@ import { ConstructorSeasonResultDto } from '../../../api/models/constructor-seas
 import { SeriesLookupDto } from '../../../api/models/series-lookup-dto';
 import { map } from 'rxjs/operators';
 import { filterSupportedSeries } from '../../../shared/supported-series';
+import { isQualifying } from './session';
 
 export type ViewMode = 'results' | 'drivers' | 'constructors';
 export const ALL_GP_ID = 'all-season-overview';
@@ -62,8 +63,7 @@ export class StandingsStateService implements OnInit {
   isLoading = signal(true);
 
   raceColumns = computed(() => {
-    const session = this.selectedSession()?.toLowerCase() || '';
-    const isQualy = session.includes('időmérő');
+    const isQualy = isQualifying(this.selectedSession());
 
     const isF1 = this.seriesList()
       .find((s) => s.id === this.selectedSeriesId())

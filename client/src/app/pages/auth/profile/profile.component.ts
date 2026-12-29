@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ProfileHeaderComponent } from './profile-header/profile-header.component';
 import { ProfileContentComponent } from './profile-content/profile-content.component';
 import { UserProfileResponse } from '../../../api/models/user-profile-response';
@@ -14,13 +14,11 @@ import { profileAvatar } from '../../../shared/avatar';
   styleUrl: './profile.component.scss',
 })
 export class ProfileComponent implements OnInit {
+  private readonly authService = inject(AuthService);
+  private readonly imagePreload = inject(ImagePreloadService);
+
   userData: UserProfileResponse | null = null;
   isLoading = true;
-
-  constructor(
-    private authService: AuthService,
-    private imagePreload: ImagePreloadService,
-  ) {}
 
   ngOnInit() {
     this.authService.getMe()?.subscribe((data) => {

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration } from '../../api/api-configuration';
 import { GrandPrixDetailDto } from '../../api/models/grand-prix-detail-dto';
@@ -18,10 +18,8 @@ import { GrandPrixUpdateDto } from '../../api/models/grand-prix-update-dto';
   providedIn: 'root',
 })
 export class GrandsPrixService {
-  constructor(
-    protected http: HttpClient,
-    protected apiConfig: ApiConfiguration,
-  ) {}
+  protected readonly http = inject(HttpClient);
+  protected readonly apiConfig = inject(ApiConfiguration);
 
   getGrandPrixById(id: string): Observable<GrandPrixDetailDto> {
     return apiGrandPrixGetGrandPrixIdGet$Json(this.http, this.apiConfig.rootUrl, {

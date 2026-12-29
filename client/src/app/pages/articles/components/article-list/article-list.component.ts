@@ -9,6 +9,7 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatFormField, MatLabel } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { ErrorDisplayComponent } from '../../../../components/ui/error-display/error-display.component';
 import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
 import { EmptyStateComponent } from '../../../../components/ui/empty-state/empty-state.component';
@@ -65,6 +66,7 @@ const CONFIG: Record<ArticleListKind, ArticleListConfig> = {
     MatLabel,
     MatSelect,
     MatOption,
+    TranslocoDirective,
   ],
   templateUrl: './article-list.component.html',
   styleUrl: './article-list.component.scss',

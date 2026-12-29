@@ -1,102 +1,113 @@
-<div class="header-section">
-  <mat-button-toggle-group
-    [ngModel]="state.selectedSeriesId()"
-    (ngModelChange)="state.onSeriesChange($event)"
-    hideSingleSelectionIndicator="true"
-    class="series-toggle"
-  >
-    @for (series of state.seriesList(); track series.id) {
-      <mat-button-toggle [value]="series.id">{{ series.name }}</mat-button-toggle>
-    }
-  </mat-button-toggle-group>
-
-  <mat-button-toggle-group
-    [ngModel]="state.viewMode()"
-    (ngModelChange)="state.onViewModeChange($event)"
-    hideSingleSelectionIndicator="true"
-    class="view-toggle"
-  >
-    <mat-button-toggle value="results">Eredmények</mat-button-toggle>
-    <mat-button-toggle value="drivers">Egyéni</mat-button-toggle>
-    <mat-button-toggle value="constructors">Csapat</mat-button-toggle>
-  </mat-button-toggle-group>
-</div>
-
-<div class="filter-row">
-  <mat-form-field appearance="outline">
-    <mat-label>Szezon</mat-label>
-    <mat-select
-      [ngModel]="state.selectedSeason()"
-      (selectionChange)="state.onSeasonChange($event.value)"
-      [compareWith]="state.compareSeasons"
+<ng-container *transloco="let t">
+  <div class="header-section">
+    <mat-button-toggle-group
+      [ngModel]="state.selectedSeriesId()"
+      (ngModelChange)="state.onSeriesChange($event)"
+      hideSingleSelectionIndicator="true"
+      class="series-toggle"
     >
-      @for (s of state.seasons(); track s.driversChampId) {
-        <mat-option [value]="s">{{ s.season }}</mat-option>
+      @for (series of state.seriesList(); track series.id) {
+        <mat-button-toggle [value]="series.id">{{ series.name }}</mat-button-toggle>
       }
-    </mat-select>
-  </mat-form-field>
+    </mat-button-toggle-group>
 
-  @if (state.viewMode() === 'results') {
+    <mat-button-toggle-group
+      [ngModel]="state.viewMode()"
+      (ngModelChange)="state.onViewModeChange($event)"
+      hideSingleSelectionIndicator="true"
+      class="view-toggle"
+    >
+      <mat-button-toggle value="results">{{ t('standings.views.results') }}</mat-button-toggle>
+      <mat-button-toggle value="drivers">{{ t('standings.views.drivers') }}</mat-button-toggle>
+      <mat-button-toggle value="constructors">{{
+        t('standings.views.constructors')
+      }}</mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+
+  <div class="filter-row">
     <mat-form-field appearance="outline">
-      <mat-label>Nagydíj</mat-label>
+      <mat-label>{{ t('standings.filters.season') }}</mat-label>
       <mat-select
-        [ngModel]="state.selectedGrandPrixId()"
-        (ngModelChange)="state.onGrandPrixChange($event)"
-        [disabled]="!state.selectedDriversChampId()"
+        [ngModel]="state.selectedSeason()"
+        (selectionChange)="state.onSeasonChange($event.value)"
+        [compareWith]="state.compareSeasons"
       >
-        <mat-option [value]="state.ALL_GP_ID">Összes (Szezon áttekintés)</mat-option>
-
-        @for (gp of state.grandsPrix(); track gp.id) {
-          <mat-option [value]="gp.id">{{ gp.name! | countryFlag }} {{ gp.name }}</mat-option>
+        @for (s of state.seasons(); track s.driversChampId) {
+          <mat-option [value]="s">{{ s.season }}</mat-option>
         }
       </mat-select>
     </mat-form-field>
 
-    @if (state.selectedGrandPrixId() !== state.ALL_GP_ID) {
+    @if (state.viewMode() === 'results') {
       <mat-form-field appearance="outline">
-        <mat-label>Esemény</mat-label>
+        <mat-label>{{ t('standings.filters.grandPrix') }}</mat-label>
         <mat-select
-          [ngModel]="state.selectedSession()"
-          (ngModelChange)="state.loadResults($event)"
-          [disabled]="!state.selectedGrandPrixId()"
+          [ngModel]="state.selectedGrandPrixId()"
+          (ngModelChange)="state.onGrandPrixChange($event)"
+          [disabled]="!state.selectedDriversChampId()"
         >
-          @for (sess of state.sessions(); track sess) {
-            <mat-option [value]="sess">{{ sess }}</mat-option>
+          <mat-option [value]="state.ALL_GP_ID">{{
+            t('standings.filters.allGrandsPrix')
+          }}</mat-option>
+
+          @for (gp of state.grandsPrix(); track gp.id) {
+            <mat-option [value]="gp.id">{{ gp.name! | countryFlag }} {{ gp.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if (state.selectedGrandPrixId() !== state.ALL_GP_ID) {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ t('standings.filters.session') }}</mat-label>
+          <mat-select
+            [ngModel]="state.selectedSession()"
+            (ngModelChange)="state.loadResults($event)"
+            [disabled]="!state.selectedGrandPrixId()"
+          >
+            @for (sess of state.sessions(); track sess) {
+              @let key = sessionKey(sess);
+              <mat-option [value]="sess">{{ key ? t(key) : sess }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      }
+    }
+
+    @if (state.viewMode() === 'drivers') {
+      <mat-form-field appearance="outline">
+        <mat-label>{{ t('standings.filters.driver') }}</mat-label>
+        <mat-select
+          [ngModel]="state.selectedDriverId()"
+          (ngModelChange)="state.onDriverFilterChange($event)"
+          [disabled]="!state.selectedDriversChampId()"
+        >
+          <mat-option [value]="state.AGGREGATED_ID">{{
+            t('standings.filters.overall')
+          }}</mat-option>
+          @for (driver of state.driverList(); track driver.id) {
+            <mat-option [value]="driver.id">{{ driver.name }}</mat-option>
           }
         </mat-select>
       </mat-form-field>
     }
-  }
 
-  @if (state.viewMode() === 'drivers') {
-    <mat-form-field appearance="outline">
-      <mat-label>Versenyző</mat-label>
-      <mat-select
-        [ngModel]="state.selectedDriverId()"
-        (ngModelChange)="state.onDriverFilterChange($event)"
-        [disabled]="!state.selectedDriversChampId()"
-      >
-        <mat-option [value]="state.AGGREGATED_ID">Összesített</mat-option>
-        @for (driver of state.driverList(); track driver.id) {
-          <mat-option [value]="driver.id">{{ driver.name }}</mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
-  }
-
-  @if (state.viewMode() === 'constructors') {
-    <mat-form-field appearance="outline">
-      <mat-label>Csapat</mat-label>
-      <mat-select
-        [ngModel]="state.selectedConstructorId()"
-        (ngModelChange)="state.onConstructorFilterChange($event)"
-        [disabled]="!state.selectedConstructorsChampId()"
-      >
-        <mat-option [value]="state.AGGREGATED_ID">Összesített</mat-option>
-        @for (constructor of state.constructorList(); track constructor.id) {
-          <mat-option [value]="constructor.id">{{ constructor.name }}</mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
-  }
-</div>
+    @if (state.viewMode() === 'constructors') {
+      <mat-form-field appearance="outline">
+        <mat-label>{{ t('standings.filters.team') }}</mat-label>
+        <mat-select
+          [ngModel]="state.selectedConstructorId()"
+          (ngModelChange)="state.onConstructorFilterChange($event)"
+          [disabled]="!state.selectedConstructorsChampId()"
+        >
+          <mat-option [value]="state.AGGREGATED_ID">{{
+            t('standings.filters.overall')
+          }}</mat-option>
+          @for (constructor of state.constructorList(); track constructor.id) {
+            <mat-option [value]="constructor.id">{{ constructor.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
+  </div>
+</ng-container>

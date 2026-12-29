@@ -1,4 +1,4 @@
-import { Component, inject, Inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import {
   FormArray,
   FormBuilder,
@@ -61,6 +61,16 @@ import { HttpValidationError } from '../../../../services/error-interceptor.serv
   styleUrl: './poll-add-dialog.component.scss',
 })
 export class PollAddDialogComponent implements OnInit {
+  private readonly fb = inject(FormBuilder);
+  private readonly pollService = inject(PollService);
+  private readonly authService = inject(AuthService);
+  private readonly seriesService = inject(SeriesService);
+  private readonly dialogRef = inject<MatDialogRef<PollAddDialogComponent>>(MatDialogRef);
+  private readonly formErrorService = inject(FormErrorService);
+  data = inject<{
+    selectedShortName?: string;
+  }>(MAT_DIALOG_DATA);
+
   pollForm: FormGroup;
   series: SeriesListDto[] = [];
   optionsError = '';
@@ -75,15 +85,7 @@ export class PollAddDialogComponent implements OnInit {
 
   private readonly notification = inject(NotificationService);
 
-  constructor(
-    private fb: FormBuilder,
-    private pollService: PollService,
-    private authService: AuthService,
-    private seriesService: SeriesService,
-    private dialogRef: MatDialogRef<PollAddDialogComponent>,
-    private formErrorService: FormErrorService,
-    @Inject(MAT_DIALOG_DATA) public data: { selectedShortName?: string },
-  ) {
+  constructor() {
     this.pollForm = this.fb.group({
       title: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(100)]],
       tag: ['', [Validators.required]],

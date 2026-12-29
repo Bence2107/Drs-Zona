@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -37,10 +37,8 @@ import {
   providedIn: 'root',
 })
 export class StandingsService {
-  constructor(
-    protected http: HttpClient,
-    protected apiConfig: ApiConfiguration,
-  ) {}
+  protected readonly http = inject(HttpClient);
+  protected readonly apiConfig = inject(ApiConfiguration);
 
   getAllSeries(): Observable<SeriesLookupDto[]> {
     return apiStandingsGetAllSeriesGet$Json(this.http, this.apiConfig.rootUrl, {}).pipe(

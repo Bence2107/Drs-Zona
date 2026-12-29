@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CircuitInfoComponent } from './circuit-info.component';
+import { translocoTesting } from '../../../../i18n/transloco-testing';
 
 describe('CircuitInfoComponent', () => {
   let component: CircuitInfoComponent;
@@ -8,7 +9,7 @@ describe('CircuitInfoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CircuitInfoComponent],
+      imports: [CircuitInfoComponent, translocoTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CircuitInfoComponent);

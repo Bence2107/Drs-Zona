@@ -76,16 +76,14 @@ import { SessionPickerComponent } from '../components/session-picker/session-pic
   styleUrl: './entry-detail.component.scss',
 })
 export class EntryDetailComponent implements OnInit {
-  private readonly notification = inject(NotificationService);
+  private readonly dialog = inject(MatDialog);
+  private readonly fb = inject(FormBuilder);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly grandPrixService = inject(GrandsPrixService);
+  private readonly standingsService = inject(StandingsService);
 
-  constructor(
-    private dialog: MatDialog,
-    private fb: FormBuilder,
-    private route: ActivatedRoute,
-    private router: Router,
-    private grandPrixService: GrandsPrixService,
-    private standingsService: StandingsService,
-  ) {}
+  private readonly notification = inject(NotificationService);
 
   gpId = signal<string>('');
   grandPrix = signal<GrandPrixDetailDto | null>(null);

@@ -62,6 +62,153 @@
       "validation": "Validation error occurred",
       "generic": "An error occurred",
       "unknown": "Unknown error"
+    },
+    "avatar": "Avatar",
+    "series": "Series"
+  },
+  "comments": {
+    "placeholder": "Write a comment...",
+    "send": "Send",
+    "loginPrompt": "To comment,",
+    "loginLink": "log in",
+    "empty": "No comments yet.",
+    "editPlaceholder": "Edit your comment...",
+    "save": "Save",
+    "edit": "Edit",
+    "goToArticle": "Go to article",
+    "reply": "Reply",
+    "replyPlaceholder": "Write a reply...",
+    "showReplies": "Show replies ({{count}})",
+    "hideReplies": "Hide replies",
+    "replyCount": "Replies ({{count}})",
+    "errors": {
+      "send": "Your comment could not be sent",
+      "save": "Your changes could not be saved",
+      "reply": "Your reply could not be sent"
+    }
+  },
+  "polls": {
+    "create": "NEW POLL",
+    "empty": "There are no polls right now.",
+    "loginToVote": "Log in to vote!",
+    "alreadyVoted": "You have already voted",
+    "close": "CLOSE"
+  },
+  "feed": {
+    "polls": "Current polls:",
+    "seriesPolls": "Current {{series}} polls:",
+    "news": "Latest news:",
+    "seriesNews": "Latest news ({{series}}):",
+    "noNews": "No news found."
+  },
+  "home": {
+    "loading": "Loading content...",
+    "welcome": {
+      "title": "Welcome to DRS Zone!",
+      "text": "This site is the biggest meeting point in the world of motorsport, where you can find out everything from WEC to F1, F2 and F3. Whether you are a seasoned petrolhead, an expert or just getting to know the sport, there is something here for everyone. This is the place for you if you want to be part of a community and live every moment of the season.",
+      "imageAlt": "2024 Miami Grand Prix - Start"
+    },
+    "news": {
+      "title": "News and key information",
+      "text": "The home page has the latest news, so you can be the first to hear about new developments. If you only follow one category, you can also filter on the home page, which makes searching and reading easier.",
+      "imageAlt": "2024 Monaco Grand Prix"
+    },
+    "reviews": {
+      "title": "Reviews and discussions",
+      "text": "Alongside our short articles you will find our event reviews, so if you miss something, don't worry: you can catch up here. You can even write yourself! On this site you are not just a reader but a creator too: you can start and join discussions, get involved in current events and comment on articles. Every opinion matters, and we want to hear yours!",
+      "imageAlt": "2025 Ferrari - Fiorano test"
+    },
+    "community": {
+      "title": "Community",
+      "text": "Our goal is to create a digital community space where every fan finds a topic that interests them, and where we can freely share our opinions with each other in a respectful way.",
+      "imageAlt": "2023 Australian Grand Prix - Restart",
+      "joinUs": "Buckle up and join us!"
+    }
+  },
+  "article": {
+    "loading": "Loading article...",
+    "comments": "Comments",
+    "backToNews": "Back to the news",
+    "admin": {
+      "tooltip": "Administration",
+      "title": "Manage article",
+      "edit": "Edit article"
+    },
+    "deleteDialog": {
+      "title": "Delete article",
+      "message": "Are you sure you want to delete this article? This cannot be undone."
+    }
+  },
+  "articles": {
+    "loading": "Loading articles...",
+    "category": "Category",
+    "allCategories": "All",
+    "empty": "No results for the selected category.",
+    "choosePage": "Choose a page",
+    "add": "Add article"
+  },
+  "serie": {
+    "loading": "Loading series data...",
+    "followUs": "Follow every {{series}} event with us!"
+  },
+  "standings": {
+    "loading": "Loading results...",
+    "empty": "There is no data to show. Choose from the filters.",
+    "views": {
+      "results": "Results",
+      "drivers": "Drivers",
+      "constructors": "Teams"
+    },
+    "filters": {
+      "season": "Season",
+      "grandPrix": "Grand Prix",
+      "allGrandsPrix": "All (Season Overview)",
+      "session": "Session",
+      "driver": "Driver",
+      "team": "Team",
+      "overall": "Overall"
+    },
+    "sessions": {
+      "race": "Race",
+      "qualifying": "Qualifying",
+      "sprint": "Sprint",
+      "sprintQualifying": "Sprint Qualifying"
+    },
+    "columns": {
+      "grandPrix": "Grand Prix",
+      "winner": "Winner",
+      "team": "Team",
+      "laps": "Laps",
+      "time": "Time",
+      "pos": "Pos.",
+      "driver": "Driver",
+      "lap": "Laps",
+      "timeOrGap": "Time/Gap",
+      "points": "Points",
+      "place": "Pos.",
+      "date": "Date",
+      "finish": "Finish"
+    },
+    "circuit": {
+      "round": "Round {{number}}",
+      "length": "Length",
+      "laps": "Laps",
+      "raceDistance": "Race distance",
+      "fastestLap": "Fastest lap",
+      "type": "Type",
+      "dates": "Dates"
+    },
+    "admin": {
+      "tooltip": "Edit",
+      "results": "Results",
+      "addResult": "Add result",
+      "championship": "Championship",
+      "manageChampionships": "Manage championships",
+      "contracts": "Contracts",
+      "participants": "Participants",
+      "masterData": "Master data",
+      "drivers": "Drivers",
+      "constructors": "Constructors"
     }
   }
 }

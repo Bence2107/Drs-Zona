@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration } from '../../api/api-configuration';
 import { Observable } from 'rxjs';
@@ -18,10 +18,8 @@ import { ConstructorUpdateDto } from '../../api/models/constructor-update-dto';
   providedIn: 'root',
 })
 export class ConstructorsService {
-  constructor(
-    protected http: HttpClient,
-    protected apiConfig: ApiConfiguration,
-  ) {}
+  protected readonly http = inject(HttpClient);
+  protected readonly apiConfig = inject(ApiConfiguration);
 
   getConstructorById(id: string): Observable<ConstructorDetailDto> {
     return apiConstructorsGetIdGet$Json(this.http, this.apiConfig.rootUrl, { id: id }).pipe(

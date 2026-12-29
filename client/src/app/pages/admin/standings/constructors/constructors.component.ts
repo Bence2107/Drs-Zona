@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ConstructorsService } from '../../../../services/api/constructors.service';
 import { ConstructorListDto } from '../../../../api/models/constructor-list-dto';
@@ -31,13 +31,11 @@ import { AdminFabComponent } from '../../../../components/common/admin-fab/admin
   styleUrl: './constructors.component.scss',
 })
 export class ConstructorsComponent implements OnInit {
+  private readonly dialog = inject(MatDialog);
+  private readonly constructorService = inject(ConstructorsService);
+
   constructors = signal<ConstructorListDto[]>([]);
   isLoading = signal(false);
-
-  constructor(
-    private dialog: MatDialog,
-    private constructorService: ConstructorsService,
-  ) {}
 
   ngOnInit() {
     this.loadConstructors();

@@ -1,4 +1,4 @@
-import { Component, inject, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { PollDto } from '../../../../api/models/poll-dto';
 import { PollService } from '../../../../services/api/poll.service';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { AuthService } from '../../../../services/api/auth.service';
 import { NotificationService } from '../../../../services/notification.service';
 
@@ -25,22 +26,26 @@ export interface PollDialogData {
     MatMenuTrigger,
     MatMenu,
     MatMenuItem,
+    TranslocoDirective,
   ],
   templateUrl: './poll-vote-dialog.component.html',
   styleUrl: './poll-vote-dialog.component.scss',
 })
 export class PollVoteDialogComponent {
+  readonly dialogRef = inject<MatDialogRef<PollVoteDialogComponent>>(MatDialogRef);
+  readonly data = inject<PollDialogData>(MAT_DIALOG_DATA);
+  private readonly pollService = inject(PollService);
+  private readonly authService = inject(AuthService);
+
   poll: PollDto;
   userId: string | null;
 
   private readonly notification = inject(NotificationService);
+  private readonly transloco = inject(TranslocoService);
 
-  constructor(
-    public dialogRef: MatDialogRef<PollVoteDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: PollDialogData,
-    private pollService: PollService,
-    private authService: AuthService,
-  ) {
+  constructor() {
+    const data = this.data;
+
     this.poll = data.poll;
     this.userId = data.userId;
   }
@@ -65,7 +70,7 @@ export class PollVoteDialogComponent {
     this.pollService.vote(this.poll.id!, optionId).subscribe({
       next: () => this.refreshData(),
       error: () => {
-        this.notification.show('Ön már szavazott');
+        this.notification.show(this.transloco.translate('polls.alreadyVoted'));
       },
     });
   }

@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
 
 import { FeedOverviewComponent } from './feed-overview.component';
 import { translocoTesting } from '../../../i18n/transloco-testing';
@@ -39,5 +40,15 @@ describe('FeedOverviewComponent', () => {
 
     expect(headings(el)).toEqual(['Aktuális F1 szavazások:', 'Friss hírek (F1):']);
     expect(el.querySelector('app-loading-state')).not.toBeNull();
+  });
+
+  it('has English headings in English mode', async () => {
+    TestBed.inject(TranslocoService).setActiveLang('en');
+
+    expect(headings(await render({}))).toEqual(['Current polls:', 'Latest news:']);
+    expect(headings(await render({ seriesShortName: 'F1' }))).toEqual([
+      'Current F1 polls:',
+      'Latest news (F1):',
+    ]);
   });
 });

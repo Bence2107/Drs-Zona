@@ -1,9 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 
 import { SeriesFilterComponent } from './series-filter.component';
+import { translocoTesting } from '../../../i18n/transloco-testing';
 
 describe('SeriesFilterComponent', () => {
   it('shows a toggle per series and emits the picked one', async () => {
+    TestBed.configureTestingModule({ imports: [translocoTesting()] });
     const fixture = TestBed.createComponent(SeriesFilterComponent);
     fixture.componentRef.setInput('series', [
       { id: 'f1', name: 'Formula 1' },

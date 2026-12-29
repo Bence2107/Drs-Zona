@@ -39,6 +39,10 @@ import { FieldErrorsComponent } from '../../../../../../components/ui/field-erro
   styleUrl: './profile-edit.component.scss',
 })
 export class ProfileEditComponent implements OnInit {
+  private readonly fb = inject(FormBuilder);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+
   @Input() userData: UserProfileResponse | null = null;
 
   profileForm!: FormGroup;
@@ -46,12 +50,6 @@ export class ProfileEditComponent implements OnInit {
   isLoading = false;
 
   private readonly notification = inject(NotificationService);
-
-  constructor(
-    private fb: FormBuilder,
-    private authService: AuthService,
-    private router: Router,
-  ) {}
 
   ngOnInit() {
     this.profileForm = this.fb.group({

@@ -1,4 +1,12 @@
-import { Component, ViewChild, ElementRef, Input, EventEmitter, Output } from '@angular/core';
+import {
+  Component,
+  ViewChild,
+  ElementRef,
+  Input,
+  EventEmitter,
+  Output,
+  inject,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PollService } from '../../../services/api/poll.service';
 import { PollListDto } from '../../../api/models/poll-list-dto';
@@ -7,6 +15,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { PollItemComponent } from './poll-item/poll-item.component';
 import { PollVoteDialogComponent } from '../../dialogs/poll/poll-vote-dialog/poll-vote-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { AuthService } from '../../../services/api/auth.service';
 import { UserProfileResponse } from '../../../api/models/user-profile-response';
 import { PollAddDialogComponent } from '../../dialogs/poll/poll-add-dialog/poll-add-dialog.component';
@@ -15,21 +24,27 @@ import { EmptyStateComponent } from '../../ui/empty-state/empty-state.component'
 @Component({
   selector: 'app-poll-list',
   standalone: true,
-  imports: [CommonModule, PollItemComponent, MatButtonModule, MatIconModule, EmptyStateComponent],
+  imports: [
+    CommonModule,
+    PollItemComponent,
+    MatButtonModule,
+    MatIconModule,
+    EmptyStateComponent,
+    TranslocoDirective,
+  ],
   templateUrl: './polls-list.component.html',
   styleUrl: './polls-list.component.scss',
 })
 export class PollListComponent {
+  private readonly pollService = inject(PollService);
+  private readonly dialog = inject(MatDialog);
+  private readonly authService = inject(AuthService);
+
   @ViewChild('carousel', { static: false }) carousel!: ElementRef;
   @Input() userData: UserProfileResponse | null = null;
   @Input() polls: PollListDto[] = [];
   @Input() currentSeriesShortName?: string;
   @Output() pollChanged = new EventEmitter<void>();
-  constructor(
-    private pollService: PollService,
-    private dialog: MatDialog,
-    private authService: AuthService,
-  ) {}
 
   get userId(): string | null {
     return this.authService.currentProfile()?.userId ?? null;

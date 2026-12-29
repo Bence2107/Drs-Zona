@@ -36,7 +36,7 @@ These patterns apply to new code and to files the ticket already changes. Do not
 | Use | Instead of |
 | --- | --- |
 | Standalone components | `NgModule` (there are none; keep it that way) |
-| `inject()` | Constructor injection (most existing code; ESLint warns via `prefer-inject`) |
+| `inject()` | Constructor injection (see `client-injection.md`) |
 | `signal`, `computed`, `toSignal` for component state | Mutable fields plus manual subscriptions |
 | Built-in control flow `@if`, `@for`, `@switch` | `*ngIf`, `*ngFor` (already removed everywhere) |
 | Functional guards and interceptors | Class-based ones |
@@ -79,7 +79,6 @@ These patterns apply to new code and to files the ticket already changes. Do not
 
 ## Known debt (do not add more, do not fix unasked)
 
-- Constructor injection in most services and components.
 - `any` in some services, e.g. `PollService.getAllActive`.
 - `provideHttpClient` and `provideRouter` are each registered more than once in `app.config.ts`, and an `ErrorHandler` provider has no implementation. Changing provider order changes interceptor behaviour, so fix it only in a dedicated ticket.
 - Accessibility warnings in templates (click handlers without key events, labels without controls).

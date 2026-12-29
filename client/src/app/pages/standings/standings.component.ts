@@ -13,6 +13,7 @@ import { AuthService } from '../../services/api/auth.service';
 import { MatTooltip } from '@angular/material/tooltip';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDivider } from '@angular/material/list';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { StandingsStateService } from './components/standings-state.service';
 import { StandingsFiltersComponent } from './components/standings-filters/standings-filters.component';
 import { StandingsTableComponent } from './components/standings-table/standings-table.component';
@@ -38,6 +39,7 @@ import { StandingsTableComponent } from './components/standings-table/standings-
     MatDivider,
     StandingsFiltersComponent,
     StandingsTableComponent,
+    TranslocoDirective,
   ],
   templateUrl: './standings.component.html',
   styleUrls: ['./standings.component.scss'],

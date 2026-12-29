@@ -1,25 +1,24 @@
-import { Component, input, OnChanges } from '@angular/core';
+import { Component, input, OnChanges, inject } from '@angular/core';
 import { GrandPrixDetailDto } from '../../../../api/models/grand-prix-detail-dto';
 import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
 import { signal } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { GrandsPrixService } from '../../../../services/api/grands-prix.service';
 import { ImagePreloadService } from '../../../../services/image-preload.service';
 import { LocalDatePipe } from '../../../../pipes/local-date.pipe';
 
 @Component({
   selector: 'app-circuit-info',
-  imports: [LoadingStateComponent, LocalDatePipe, MatIcon],
+  imports: [LoadingStateComponent, LocalDatePipe, MatIcon, TranslocoDirective],
   templateUrl: './circuit-info.component.html',
   styleUrl: './circuit-info.component.scss',
 })
 export class CircuitInfoComponent implements OnChanges {
-  grandPrixId = input.required<string>();
+  private readonly grandPrixService = inject(GrandsPrixService);
+  private readonly imagePreload = inject(ImagePreloadService);
 
-  constructor(
-    private grandPrixService: GrandsPrixService,
-    private imagePreload: ImagePreloadService,
-  ) {}
+  grandPrixId = input.required<string>();
 
   detail = signal<GrandPrixDetailDto | null>(null);
   isLoading = signal(false);

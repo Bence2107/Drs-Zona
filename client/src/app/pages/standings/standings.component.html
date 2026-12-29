@@ -1,52 +1,54 @@
-<div class="results-container">
-  <app-results-filters />
-  <app-results-table />
-</div>
+<ng-container *transloco="let t">
+  <div class="results-container">
+    <app-results-filters />
+    <app-results-table />
+  </div>
 
-@if (isAdmin()) {
-  <button
-    mat-fab
-    color="primary"
-    class="fab-edit"
-    [mat-menu-trigger-for]="adminMenu"
-    matTooltip="Szerkesztés"
-  >
-    <mat-icon>edit</mat-icon>
-  </button>
-
-  <mat-menu #adminMenu="matMenu" yPosition="above" class="admin-fab-menu">
-    <div class="admin-menu-section" (click)="$event.stopPropagation()">
-      <span class="admin-section-label">Eredmények</span>
-    </div>
-    <button mat-menu-item routerLink="/admin/results/entry">
-      <mat-icon>add_circle</mat-icon> Eredmény felvitel
+  @if (isAdmin()) {
+    <button
+      mat-fab
+      color="primary"
+      class="fab-edit"
+      [mat-menu-trigger-for]="adminMenu"
+      [matTooltip]="t('standings.admin.tooltip')"
+    >
+      <mat-icon>edit</mat-icon>
     </button>
 
-    <mat-divider></mat-divider>
+    <mat-menu #adminMenu="matMenu" yPosition="above" class="admin-fab-menu">
+      <div class="admin-menu-section" (click)="$event.stopPropagation()">
+        <span class="admin-section-label">{{ t('standings.admin.results') }}</span>
+      </div>
+      <button mat-menu-item routerLink="/admin/results/entry">
+        <mat-icon>add_circle</mat-icon> {{ t('standings.admin.addResult') }}
+      </button>
 
-    <div class="admin-menu-section" (click)="$event.stopPropagation()">
-      <span class="admin-section-label">Bajnokság</span>
-    </div>
-    <button mat-menu-item routerLink="/admin/championships">
-      <mat-icon>emoji_events</mat-icon> Bajnokság kezelés
-    </button>
-    <button mat-menu-item routerLink="/admin/contracts">
-      <mat-icon>description</mat-icon> Szerződések
-    </button>
-    <button mat-menu-item routerLink="/admin/participations">
-      <mat-icon>group</mat-icon> Résztvevők
-    </button>
+      <mat-divider></mat-divider>
 
-    <mat-divider></mat-divider>
+      <div class="admin-menu-section" (click)="$event.stopPropagation()">
+        <span class="admin-section-label">{{ t('standings.admin.championship') }}</span>
+      </div>
+      <button mat-menu-item routerLink="/admin/championships">
+        <mat-icon>emoji_events</mat-icon> {{ t('standings.admin.manageChampionships') }}
+      </button>
+      <button mat-menu-item routerLink="/admin/contracts">
+        <mat-icon>description</mat-icon> {{ t('standings.admin.contracts') }}
+      </button>
+      <button mat-menu-item routerLink="/admin/participations">
+        <mat-icon>group</mat-icon> {{ t('standings.admin.participants') }}
+      </button>
 
-    <div class="admin-menu-section" (click)="$event.stopPropagation()">
-      <span class="admin-section-label">Törzsadatok</span>
-    </div>
-    <button mat-menu-item routerLink="/admin/drivers">
-      <mat-icon>person</mat-icon> Versenyzők
-    </button>
-    <button mat-menu-item routerLink="/admin/constructors">
-      <mat-icon>directions_car</mat-icon> Konstruktőrök
-    </button>
-  </mat-menu>
-}
+      <mat-divider></mat-divider>
+
+      <div class="admin-menu-section" (click)="$event.stopPropagation()">
+        <span class="admin-section-label">{{ t('standings.admin.masterData') }}</span>
+      </div>
+      <button mat-menu-item routerLink="/admin/drivers">
+        <mat-icon>person</mat-icon> {{ t('standings.admin.drivers') }}
+      </button>
+      <button mat-menu-item routerLink="/admin/constructors">
+        <mat-icon>directions_car</mat-icon> {{ t('standings.admin.constructors') }}
+      </button>
+    </mat-menu>
+  }
+</ng-container>

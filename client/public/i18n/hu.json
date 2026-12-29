@@ -62,6 +62,153 @@
       "validation": "Hibás adatokat adtál meg",
       "generic": "Hiba történt",
       "unknown": "Ismeretlen hiba"
+    },
+    "avatar": "Avatar",
+    "series": "Széria"
+  },
+  "comments": {
+    "placeholder": "Írj hozzászólást...",
+    "send": "Küldés",
+    "loginPrompt": "A hozzászóláshoz",
+    "loginLink": "jelentkezz be",
+    "empty": "Még nem érkezett hozzászólás.",
+    "editPlaceholder": "Módosítsd a hozzászólásod...",
+    "save": "Mentés",
+    "edit": "Szerkesztés",
+    "goToArticle": "Ugrás a cikkhez",
+    "reply": "Válasz",
+    "replyPlaceholder": "Írj választ...",
+    "showReplies": "{{count}} válasz megjelenítése",
+    "hideReplies": "Válaszok elrejtése",
+    "replyCount": "{{count}} válasz",
+    "errors": {
+      "send": "Hiba történt a küldés során",
+      "save": "Hiba történt a mentés során",
+      "reply": "Hiba történt a válasz küldése során"
+    }
+  },
+  "polls": {
+    "create": "ÚJ SZAVAZÁS",
+    "empty": "Jelenleg nem található szavazás.",
+    "loginToVote": "Jelentkezz be a szavazáshoz!",
+    "alreadyVoted": "Már szavaztál",
+    "close": "BEZÁRÁS"
+  },
+  "feed": {
+    "polls": "Aktuális Szavazások:",
+    "seriesPolls": "Aktuális {{series}} szavazások:",
+    "news": "Friss hírek:",
+    "seriesNews": "Friss hírek ({{series}}):",
+    "noNews": "Nem találtunk híreket."
+  },
+  "home": {
+    "loading": "Tartalom betöltése...",
+    "welcome": {
+      "title": "Üdvözlünk a DRS Zónában!",
+      "text": "Ez az oldal az autósport világának legnagyobb gyűjtőhelye, ahol megtudhatsz mindent a WEC-től kezdve az egész F1, F2, F3 kategóriákig. Legyen szó öreg motorosról, szakértőről, vagy a sporttal most ismerkedőről, itt mindenki megtalálja, ami érdekli őt. Itt a helyed, ha Te is szeretnél egy közösség része lenni, és átéléssel követni a szezont.",
+      "imageAlt": "2024-es Miami Nagydíj - Rajt"
+    },
+    "news": {
+      "title": "Hírek és fontos információk",
+      "text": "A kezdőoldalon megtalálod a legfrissebb híreket, így elsőként értesülhetsz a legújabb fejleményekről. Amennyiben csak egy kategóriát követsz, a kezdőoldalon lehetőséged van szűrni is, ezáltal megkönnyítve a keresést és az olvasás élményét.",
+      "imageAlt": "2024-es Monaco Nagydíj"
+    },
+    "reviews": {
+      "title": "Összefoglalók, beszélgetések",
+      "text": "Rövid cikkeink mellett megtalálhatod hírösszefoglalóinkat az eseményekről így, ha lemaradnál, nincs ok aggodalomra, nálunk visszaolvashatod. Sőt, Te magad is írhatsz! Ezen az oldalon nem csak olvasó, de alkotó is lehetsz: beszélgetést kezdeményezhetsz és folytathatsz, bekapcsolódhatsz az aktuális eseményekbe, továbbá hozzászólhatsz a cikkekhez. Mindenki véleménye fontos, kíváncsiak vagyunk Rátok!",
+      "imageAlt": "2025-es Ferrari - Filoranoi teszt"
+    },
+    "community": {
+      "title": "Közösség",
+      "text": "Célunk egy olyan digitális közösségi tér létrehozása, amelyben minden rajongó megtalálja a számára érdekes témát, és szabadon megoszthatjuk egymással a véleményeinket kulturált keretek között.",
+      "imageAlt": "2023-as Ausztrál Nagydíj - Újraindítás",
+      "joinUs": "Öveket becsatolni és csatlakozz hozzánk!"
+    }
+  },
+  "article": {
+    "loading": "Információ betöltése...",
+    "comments": "Hozzászólások",
+    "backToNews": "Vissza a hírekhez",
+    "admin": {
+      "tooltip": "Adminisztráció",
+      "title": "Cikk kezelés",
+      "edit": "Cikk szerkesztése"
+    },
+    "deleteDialog": {
+      "title": "Cikk törlése",
+      "message": "Biztosan törölni szeretnéd ezt a cikket? A művelet nem vonható vissza."
+    }
+  },
+  "articles": {
+    "loading": "Cikkek betöltése...",
+    "category": "Kategória",
+    "allCategories": "Összes",
+    "empty": "Nincs találat a kiválasztott kategóriára.",
+    "choosePage": "Oldal kiválasztása",
+    "add": "Cikk hozzáadása"
+  },
+  "serie": {
+    "loading": "Széria adatok betöltése...",
+    "followUs": "Kövess velünk minden {{series}} eseményt!"
+  },
+  "standings": {
+    "loading": "Eredmények betöltése...",
+    "empty": "Nincs megjeleníthető adat. Válassz a szűrőkből.",
+    "views": {
+      "results": "Eredmények",
+      "drivers": "Egyéni",
+      "constructors": "Csapat"
+    },
+    "filters": {
+      "season": "Szezon",
+      "grandPrix": "Nagydíj",
+      "allGrandsPrix": "Összes (Szezon áttekintés)",
+      "session": "Esemény",
+      "driver": "Versenyző",
+      "team": "Csapat",
+      "overall": "Összesített"
+    },
+    "sessions": {
+      "race": "Futam",
+      "qualifying": "Időmérő",
+      "sprint": "Sprint",
+      "sprintQualifying": "Sprint Időmérő"
+    },
+    "columns": {
+      "grandPrix": "Nagydíj",
+      "winner": "Győztes",
+      "team": "Csapat",
+      "laps": "Körök",
+      "time": "Idő",
+      "pos": "Poz.",
+      "driver": "Versenyző",
+      "lap": "Kör",
+      "timeOrGap": "Idő/Kül.",
+      "points": "Pont",
+      "place": "Hely",
+      "date": "Dátum",
+      "finish": "Helyezés"
+    },
+    "circuit": {
+      "round": "{{number}}. forduló",
+      "length": "Hossz",
+      "laps": "Körök",
+      "raceDistance": "Versenytáv",
+      "fastestLap": "Leggyorsabb kör",
+      "type": "Típus",
+      "dates": "Időszak"
+    },
+    "admin": {
+      "tooltip": "Szerkesztés",
+      "results": "Eredmények",
+      "addResult": "Eredmény felvitel",
+      "championship": "Bajnokság",
+      "manageChampionships": "Bajnokság kezelés",
+      "contracts": "Szerződések",
+      "participants": "Résztvevők",
+      "masterData": "Törzsadatok",
+      "drivers": "Versenyzők",
+      "constructors": "Konstruktőrök"
     }
   }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ContractListDto } from '../../../../api/models/contract-list-dto';
 import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
@@ -52,15 +52,13 @@ import { AdminFabComponent } from '../../../../components/common/admin-fab/admin
   styleUrl: './contracts.component.scss',
 })
 export class ContractsComponent implements OnInit {
+  private readonly dialog = inject(MatDialog);
+  private readonly contractsService = inject(ContractsService);
+
   contracts = signal<ContractListDto[]>([]);
   isLoading = signal(false);
 
   columns = ['driver', 'team', 'actions'];
-
-  constructor(
-    private dialog: MatDialog,
-    private contractsService: ContractsService,
-  ) {}
 
   ngOnInit() {
     this.loadContracts();

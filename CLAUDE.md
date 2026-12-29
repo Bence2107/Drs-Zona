@@ -41,6 +41,7 @@ Entities never leave the server; services map them to DTO records (`server/DTOs`
 | `server-tests.md` | `server/Tests/**` | xUnit, Moq, in-memory database |
 | `client-architecture.md` | `client/**` | Data flow, components, UI, locale, dependencies, client debt |
 | `client-api.md` | Generated client and API services | ng-openapi-gen, regeneration, relative URLs |
+| `client-injection.md` | `client/src/app/**/*.ts` | `inject()`: where it works, field order, what not to change |
 | `client-tests.md` | `client/**/*.spec.ts` | Vitest |
 
 ## Local commands

@@ -79,15 +79,15 @@ import { SessionPickerComponent } from '../components/session-picker/session-pic
   styleUrl: './entry-create.component.scss',
 })
 export class EntryCreateComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly fb = inject(FormBuilder);
+  private readonly championshipService = inject(ChampionshipService);
+  private readonly standingsService = inject(StandingsService);
+
   private readonly notification = inject(NotificationService);
 
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private fb: FormBuilder,
-    private championshipService: ChampionshipService,
-    private standingsService: StandingsService,
-  ) {
+  constructor() {
     effect(() => {
       const session = this.selectedSession();
       this.updateValidators(session);

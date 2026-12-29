@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration } from '../../api/api-configuration';
 import {
@@ -19,10 +19,8 @@ import { PollCreateDto } from '../../api/models/poll-create-dto';
   providedIn: 'root',
 })
 export class PollService {
-  constructor(
-    private http: HttpClient,
-    private apiConfig: ApiConfiguration,
-  ) {}
+  private readonly http = inject(HttpClient);
+  private readonly apiConfig = inject(ApiConfiguration);
 
   getPollById(id: string): Observable<PollDto> {
     return apiPollGetIdGet$Json(this.http, this.apiConfig.rootUrl, { id: id }).pipe(

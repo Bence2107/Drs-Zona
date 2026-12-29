@@ -11,8 +11,8 @@
   </mat-button-toggle-group>
 </div>
 
-<mat-form-field appearance="outline" class="series-select">
-  <mat-label>Széria</mat-label>
+<mat-form-field appearance="outline" class="series-select" *transloco="let t">
+  <mat-label>{{ t('common.series') }}</mat-label>
   <mat-select [ngModel]="selectedId()" (ngModelChange)="selectedIdChange.emit($event)">
     @for (series of series(); track series.id) {
       <mat-option [value]="series.id">{{ series.name }}</mat-option>
