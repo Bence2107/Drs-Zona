@@ -150,5 +150,65 @@
   "serie": {
     "loading": "Széria adatok betöltése...",
     "followUs": "Kövess velünk minden {{series}} eseményt!"
+  },
+  "standings": {
+    "loading": "Eredmények betöltése...",
+    "empty": "Nincs megjeleníthető adat. Válassz a szűrőkből.",
+    "views": {
+      "results": "Eredmények",
+      "drivers": "Egyéni",
+      "constructors": "Csapat"
+    },
+    "filters": {
+      "season": "Szezon",
+      "grandPrix": "Nagydíj",
+      "allGrandsPrix": "Összes (Szezon áttekintés)",
+      "session": "Esemény",
+      "driver": "Versenyző",
+      "team": "Csapat",
+      "overall": "Összesített"
+    },
+    "sessions": {
+      "race": "Futam",
+      "qualifying": "Időmérő",
+      "sprint": "Sprint",
+      "sprintQualifying": "Sprint Időmérő"
+    },
+    "columns": {
+      "grandPrix": "Nagydíj",
+      "winner": "Győztes",
+      "team": "Csapat",
+      "laps": "Körök",
+      "time": "Idő",
+      "pos": "Poz.",
+      "driver": "Versenyző",
+      "lap": "Kör",
+      "timeOrGap": "Idő/Kül.",
+      "points": "Pont",
+      "place": "Hely",
+      "date": "Dátum",
+      "finish": "Helyezés"
+    },
+    "circuit": {
+      "round": "{{number}}. forduló",
+      "length": "Hossz",
+      "laps": "Körök",
+      "raceDistance": "Versenytáv",
+      "fastestLap": "Leggyorsabb kör",
+      "type": "Típus",
+      "dates": "Időszak"
+    },
+    "admin": {
+      "tooltip": "Szerkesztés",
+      "results": "Eredmények",
+      "addResult": "Eredmény felvitel",
+      "championship": "Bajnokság",
+      "manageChampionships": "Bajnokság kezelés",
+      "contracts": "Szerződések",
+      "participants": "Résztvevők",
+      "masterData": "Törzsadatok",
+      "drivers": "Versenyzők",
+      "constructors": "Konstruktőrök"
+    }
   }
 }

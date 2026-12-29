@@ -150,5 +150,65 @@
   "serie": {
     "loading": "Loading series data...",
     "followUs": "Follow every {{series}} event with us!"
+  },
+  "standings": {
+    "loading": "Loading results...",
+    "empty": "There is no data to show. Choose from the filters.",
+    "views": {
+      "results": "Results",
+      "drivers": "Drivers",
+      "constructors": "Teams"
+    },
+    "filters": {
+      "season": "Season",
+      "grandPrix": "Grand Prix",
+      "allGrandsPrix": "All (Season Overview)",
+      "session": "Session",
+      "driver": "Driver",
+      "team": "Team",
+      "overall": "Overall"
+    },
+    "sessions": {
+      "race": "Race",
+      "qualifying": "Qualifying",
+      "sprint": "Sprint",
+      "sprintQualifying": "Sprint Qualifying"
+    },
+    "columns": {
+      "grandPrix": "Grand Prix",
+      "winner": "Winner",
+      "team": "Team",
+      "laps": "Laps",
+      "time": "Time",
+      "pos": "Pos.",
+      "driver": "Driver",
+      "lap": "Laps",
+      "timeOrGap": "Time/Gap",
+      "points": "Points",
+      "place": "Pos.",
+      "date": "Date",
+      "finish": "Finish"
+    },
+    "circuit": {
+      "round": "Round {{number}}",
+      "length": "Length",
+      "laps": "Laps",
+      "raceDistance": "Race distance",
+      "fastestLap": "Fastest lap",
+      "type": "Type",
+      "dates": "Dates"
+    },
+    "admin": {
+      "tooltip": "Edit",
+      "results": "Results",
+      "addResult": "Add result",
+      "championship": "Championship",
+      "manageChampionships": "Manage championships",
+      "contracts": "Contracts",
+      "participants": "Participants",
+      "masterData": "Master data",
+      "drivers": "Drivers",
+      "constructors": "Constructors"
+    }
   }
 }

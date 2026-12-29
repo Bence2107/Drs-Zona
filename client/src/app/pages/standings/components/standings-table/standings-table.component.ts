@@ -12,6 +12,7 @@ import {
   MatRowDef,
   MatTable,
 } from '@angular/material/table';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
 import { CountryFlagPipe } from '../../../../pipes/country-flag.pipe';
 import { LocalDatePipe } from '../../../../pipes/local-date.pipe';
@@ -34,6 +35,7 @@ import { CircuitInfoComponent } from '../circuit-info/circuit-info.component';
     MatHeaderCellDef,
     CountryFlagPipe,
     CircuitInfoComponent,
+    TranslocoDirective,
   ],
   templateUrl: './standings-table.component.html',
   styleUrl: './standings-table.component.scss',

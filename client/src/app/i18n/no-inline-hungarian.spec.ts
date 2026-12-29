@@ -15,7 +15,6 @@ const ALLOWED = [
   'components/dialogs/poll/poll-add-dialog',
   'pages/admin',
   'pages/auth',
-  'pages/standings',
 ];
 
 function isAllowed(file: string): boolean {
