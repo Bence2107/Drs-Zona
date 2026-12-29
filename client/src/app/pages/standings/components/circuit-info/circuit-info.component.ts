@@ -1,4 +1,4 @@
-import { Component, input, OnChanges } from '@angular/core';
+import { Component, input, OnChanges, inject } from '@angular/core';
 import { GrandPrixDetailDto } from '../../../../api/models/grand-prix-detail-dto';
 import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
 import { signal } from '@angular/core';
@@ -15,12 +15,10 @@ import { LocalDatePipe } from '../../../../pipes/local-date.pipe';
   styleUrl: './circuit-info.component.scss',
 })
 export class CircuitInfoComponent implements OnChanges {
-  grandPrixId = input.required<string>();
+  private readonly grandPrixService = inject(GrandsPrixService);
+  private readonly imagePreload = inject(ImagePreloadService);
 
-  constructor(
-    private grandPrixService: GrandsPrixService,
-    private imagePreload: ImagePreloadService,
-  ) {}
+  grandPrixId = input.required<string>();
 
   detail = signal<GrandPrixDetailDto | null>(null);
   isLoading = signal(false);

@@ -31,7 +31,13 @@ import { FieldErrorsComponent } from '../../../ui/field-errors/field-errors.comp
   styleUrl: './championship-create-dialog.component.scss',
 })
 export class ChampionshipCreateDialogComponent implements OnInit {
-  data = inject(MAT_DIALOG_DATA) as { seriesList: SeriesLookupDto[] };
+  private readonly fb = inject(FormBuilder);
+  private readonly dialogRef =
+    inject<MatDialogRef<ChampionshipCreateDialogComponent>>(MatDialogRef);
+  private readonly formErrorService = inject(FormErrorService);
+  private readonly championshipService = inject(ChampionshipService);
+
+  readonly data = inject(MAT_DIALOG_DATA) as { seriesList: SeriesLookupDto[] };
   isSubmitting = false;
   form: FormGroup;
 
@@ -42,12 +48,7 @@ export class ChampionshipCreateDialogComponent implements OnInit {
     constructorsname: 'constructorsName',
   };
 
-  constructor(
-    private fb: FormBuilder,
-    private dialogRef: MatDialogRef<ChampionshipCreateDialogComponent>,
-    private formErrorService: FormErrorService,
-    private championshipService: ChampionshipService,
-  ) {
+  constructor() {
     this.form = this.fb.group({
       seriesId: ['', Validators.required],
       season: ['', [Validators.required, Validators.pattern(/^\d{4}$/)]],

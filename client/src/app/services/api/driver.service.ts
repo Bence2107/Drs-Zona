@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration } from '../../api/api-configuration';
 import { Observable } from 'rxjs';
@@ -18,10 +18,8 @@ import { DriverUpdateDto } from '../../api/models/driver-update-dto';
   providedIn: 'root',
 })
 export class DriverService {
-  constructor(
-    protected http: HttpClient,
-    protected apiConfig: ApiConfiguration,
-  ) {}
+  protected readonly http = inject(HttpClient);
+  protected readonly apiConfig = inject(ApiConfiguration);
 
   getDriverById(id: string): Observable<DriverDetailDto> {
     return apiDriversGetIdGet$Json(this.http, this.apiConfig.rootUrl, { id: id }).pipe(

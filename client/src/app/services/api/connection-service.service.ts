@@ -1,13 +1,13 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
 @Injectable({ providedIn: 'root' })
 export class ConnectionService {
-  private apiUrl = '/api/healthcheck/ping';
+  private readonly http = inject(HttpClient);
 
-  constructor(private http: HttpClient) {}
+  private apiUrl = '/api/healthcheck/ping';
 
   checkConnection(): Observable<any> {
     return this.http

@@ -18,15 +18,13 @@ import { DEFAULT_AVATAR } from '../../../../shared/avatar';
   styleUrl: './profile-header.component.scss',
 })
 export class ProfileHeaderComponent {
+  private readonly authService = inject(AuthService);
+  private readonly dialog = inject(MatDialog);
+
   @Input() userData: UserProfileResponse | null = null;
   @Input() avatarUrl: string | null = null;
 
   private readonly notification = inject(NotificationService);
-
-  constructor(
-    private authService: AuthService,
-    private dialog: MatDialog,
-  ) {}
 
   get hasAvatar(): boolean {
     return this.avatarUrl !== DEFAULT_AVATAR;

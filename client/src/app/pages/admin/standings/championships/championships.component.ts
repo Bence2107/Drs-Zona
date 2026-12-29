@@ -1,6 +1,6 @@
 import { ChampionshipRowDto, SeriesLookupDto } from '../../../../api/models';
 import { ChampionshipCreateDialogComponent } from '../../../../components/dialogs/championship/championshipcreatedialog/championship-create-dialog.component';
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { StandingsService } from '../../../../services/api/standings.service';
 import { LoadingStateComponent } from '../../../../components/ui/loading-state/loading-state.component';
@@ -48,17 +48,15 @@ import { SeriesFilterComponent } from '../../../../components/common/series-filt
   styleUrl: './championships.component.scss',
 })
 export class ChampionshipsComponent implements OnInit {
+  private readonly dialog = inject(MatDialog);
+  private readonly championshipService = inject(ChampionshipService);
+  private readonly standingsService = inject(StandingsService);
+
   seriesList = signal<SeriesLookupDto[]>([]);
   selectedSeriesId = signal<string | null>(null);
   championships = signal<ChampionshipRowDto[]>([]);
   // Starts true: the list is loaded after the series lookup, the empty state must not flash before it
   isLoading = signal(true);
-
-  constructor(
-    private dialog: MatDialog,
-    private championshipService: ChampionshipService,
-    private standingsService: StandingsService,
-  ) {}
 
   ngOnInit() {
     this.standingsService.getAllSeries().subscribe({

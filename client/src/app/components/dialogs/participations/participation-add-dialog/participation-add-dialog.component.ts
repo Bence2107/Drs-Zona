@@ -35,19 +35,17 @@ import { DialogActionsComponent } from '../../../ui/dialog-actions/dialog-action
   styleUrl: './participation-add-dialog.component.scss',
 })
 export class ParticipationAddDialogComponent implements OnInit {
-  data = inject(MAT_DIALOG_DATA) as { lookup: YearLookupDto };
+  private readonly dialogRef = inject<MatDialogRef<ParticipationAddDialogComponent>>(MatDialogRef);
+  private readonly fb = inject(FormBuilder);
+  private readonly constructorService = inject(ConstructorsService);
+  private readonly championshipService = inject(ChampionshipService);
+  private readonly driverService = inject(DriverService);
+
+  readonly data = inject(MAT_DIALOG_DATA) as { lookup: YearLookupDto };
   allDrivers = signal<DriverListDto[]>([]);
   allConstructors = signal<ConstructorListDto[]>([]);
   isSubmitting = false;
   form!: FormGroup;
-
-  constructor(
-    private dialogRef: MatDialogRef<ParticipationAddDialogComponent>,
-    private fb: FormBuilder,
-    private constructorService: ConstructorsService,
-    private championshipService: ChampionshipService,
-    private driverService: DriverService,
-  ) {}
 
   get driverRows(): FormArray {
     return this.form.get('drivers') as FormArray;

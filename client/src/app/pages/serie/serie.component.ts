@@ -30,6 +30,12 @@ import { FeedOverviewComponent } from '../../components/common/feed-overview/fee
   styleUrl: './serie.component.scss',
 })
 export class SerieComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  private readonly seriesService = inject(SeriesService);
+  private readonly articleService = inject(ArticleService);
+  private readonly pollService = inject(PollService);
+  private readonly imagePreload = inject(ImagePreloadService);
+
   seriesName!: string;
   seriesDetail?: SeriesDetailDto;
   articles: ArticleListDto[] = [];
@@ -42,14 +48,6 @@ export class SerieComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   // Every (re)load goes through this stream, switchMap drops responses of outdated requests
   private readonly load$ = new Subject<string>();
-
-  constructor(
-    private route: ActivatedRoute,
-    private seriesService: SeriesService,
-    private articleService: ArticleService,
-    private pollService: PollService,
-    private imagePreload: ImagePreloadService,
-  ) {}
 
   ngOnInit() {
     this.load$

@@ -41,6 +41,11 @@ import { FieldErrorsComponent } from '../../../components/ui/field-errors/field-
   styleUrl: './auth.component.scss',
 })
 export class AuthComponent implements OnInit {
+  private readonly fb = inject(FormBuilder);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly connectionService = inject(ConnectionService);
+
   loginForm!: FormGroup;
   registerForm!: FormGroup;
 
@@ -48,13 +53,6 @@ export class AuthComponent implements OnInit {
   isServerDown = false;
 
   private readonly notification = inject(NotificationService);
-
-  constructor(
-    private fb: FormBuilder,
-    private authService: AuthService,
-    private router: Router,
-    private connectionService: ConnectionService,
-  ) {}
 
   ngOnInit(): void {
     this.initForms();

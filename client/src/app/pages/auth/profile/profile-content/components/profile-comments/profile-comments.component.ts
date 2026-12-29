@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, inject } from '@angular/core';
 import { UIComment } from '../../../../../../models/ui-comment';
 import { CommentService } from '../../../../../../services/api/comment.service';
 import { UserProfileResponse } from '../../../../../../api/models/user-profile-response';
@@ -13,12 +13,12 @@ import { MatIcon } from '@angular/material/icon';
   styleUrl: './profile-comments.component.scss',
 })
 export class ProfileCommentsComponent implements OnInit {
+  private readonly commentService = inject(CommentService);
+
   @Input() userData: UserProfileResponse | null = null;
 
   comments: UIComment[] = [];
   isLoading = true;
-
-  constructor(private commentService: CommentService) {}
 
   ngOnInit(): void {
     this.loadUserComments();

@@ -20,15 +20,13 @@ import { NotificationService } from '../../../../../../services/notification.ser
   styleUrl: './profile-delete.component.scss',
 })
 export class ProfileDeleteComponent {
+  private readonly dialog = inject(MatDialog);
+  private readonly authService = inject(AuthService);
+
   @Input() userData: UserProfileResponse | null = null;
   isConfirmed = false;
 
   private readonly notification = inject(NotificationService);
-
-  constructor(
-    private dialog: MatDialog,
-    private authService: AuthService,
-  ) {}
 
   onDeleteAccount(): void {
     const dialogData: ConfirmDialogData = {

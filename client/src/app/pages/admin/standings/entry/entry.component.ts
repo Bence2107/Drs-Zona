@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatLabel } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
@@ -56,6 +56,11 @@ import { SeriesFilterComponent } from '../../../../components/common/series-filt
   styleUrl: './entry.component.scss',
 })
 export class EntryComponent implements OnInit {
+  private readonly dialog = inject(MatDialog);
+  private readonly route = inject(ActivatedRoute);
+  private readonly championshipService = inject(ChampionshipService);
+  private readonly standingsService = inject(StandingsService);
+
   seriesList = signal<SeriesLookupDto[]>([]);
   selectedSeriesId = signal<string | null>(null);
   yearLookups = signal<YearLookupDto[]>([]);
@@ -65,13 +70,6 @@ export class EntryComponent implements OnInit {
   grandsPrix = signal<GrandPrixLookupDto[]>([]);
   // Starts true: the list is loaded after the series lookup, the empty state must not flash before it
   isLoading = signal(true);
-
-  constructor(
-    private dialog: MatDialog,
-    private route: ActivatedRoute,
-    private championshipService: ChampionshipService,
-    private standingsService: StandingsService,
-  ) {}
 
   ngOnInit() {
     const champIdFromQuery = this.route.snapshot.queryParamMap.get('champId');

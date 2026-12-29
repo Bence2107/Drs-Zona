@@ -73,6 +73,16 @@ interface ArticleForm {
   styleUrl: './article-manage.component.scss',
 })
 export class ArticleManageComponent implements OnInit, OnDestroy {
+  private readonly fb = inject(FormBuilder);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly dialog = inject(MatDialog);
+  private readonly imageService = inject(ArticleImageService);
+  private readonly authService = inject(AuthService);
+  private readonly articleService = inject(ArticleService);
+  private readonly seriesService = inject(SeriesService);
+  private readonly formErrorService = inject(FormErrorService);
+
   articleToEdit?: ArticleDetailDto | null = null;
   articleForm!: FormGroup<ArticleForm>;
   draftId = uuidv4();
@@ -83,18 +93,6 @@ export class ArticleManageComponent implements OnInit, OnDestroy {
   series: SeriesListDto[] = [];
 
   private readonly notification = inject(NotificationService);
-
-  constructor(
-    private fb: FormBuilder,
-    private router: Router,
-    private route: ActivatedRoute,
-    private dialog: MatDialog,
-    private imageService: ArticleImageService,
-    private authService: AuthService,
-    private articleService: ArticleService,
-    private seriesService: SeriesService,
-    private formErrorService: FormErrorService,
-  ) {}
 
   private readonly articleFieldMap: Record<string, string> = {
     title: 'title',

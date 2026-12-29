@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, inject } from '@angular/core';
 import { PollListComponent } from '../../../../../../components/common/polls-list/polls-list.component';
 import { PollListDto } from '../../../../../../api/models/poll-list-dto';
 import { PollService } from '../../../../../../services/api/poll.service';
@@ -11,10 +11,10 @@ import { UserProfileResponse } from '../../../../../../api/models/user-profile-r
   styleUrl: './profile-polls.component.scss',
 })
 export class ProfilePollsComponent implements OnInit {
+  private readonly pollService = inject(PollService);
+
   polls: PollListDto[] = [];
   @Input() userData: UserProfileResponse | null = null;
-
-  constructor(private pollService: PollService) {}
 
   ngOnInit(): void {
     if (this.userData?.userId) {

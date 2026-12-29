@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { apiBrandsGetAllGet$Json } from '../../api/functions';
 import { map } from 'rxjs/operators';
 import { BrandListDto } from '../../api/models/brand-list-dto';
@@ -10,10 +10,8 @@ import { ApiConfiguration } from '../../api/api-configuration';
   providedIn: 'root',
 })
 export class BrandsService {
-  constructor(
-    protected http: HttpClient,
-    protected apiConfig: ApiConfiguration,
-  ) {}
+  protected readonly http = inject(HttpClient);
+  protected readonly apiConfig = inject(ApiConfiguration);
 
   getAllBrands(): Observable<BrandListDto[]> {
     return apiBrandsGetAllGet$Json(this.http, this.apiConfig.rootUrl).pipe(

@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatDialogModule, MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -17,10 +17,8 @@ export interface ConfirmDialogData {
   templateUrl: './confirm-dialog.component.html',
 })
 export class ConfirmDialogComponent {
-  constructor(
-    public dialogRef: MatDialogRef<ConfirmDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: ConfirmDialogData,
-  ) {}
+  readonly dialogRef = inject<MatDialogRef<ConfirmDialogComponent>>(MatDialogRef);
+  readonly data = inject<ConfirmDialogData>(MAT_DIALOG_DATA);
 
   onNoClick(): void {
     this.dialogRef.close(false);

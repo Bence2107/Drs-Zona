@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration } from '../../api/api-configuration';
 import { Observable } from 'rxjs';
@@ -21,10 +21,8 @@ import { CommentUpdateVoteDto } from '../../api/models/comment-update-vote-dto';
   providedIn: 'root',
 })
 export class CommentService {
-  constructor(
-    private http: HttpClient,
-    private apiConfig: ApiConfiguration,
-  ) {}
+  private readonly http = inject(HttpClient);
+  private readonly apiConfig = inject(ApiConfiguration);
 
   getCommentsWithoutReplies(id: string): Observable<CommentDetailDto[]> {
     return apiCommentsGetCommentsWithoutRepliesArticleIdGet$Json(

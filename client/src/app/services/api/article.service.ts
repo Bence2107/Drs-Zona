@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration } from '../../api/api-configuration';
 import { Observable } from 'rxjs';
@@ -22,10 +22,8 @@ import { ArticleListDtoPagedResult } from '../../api/models/article-list-dto-pag
   providedIn: 'root',
 })
 export class ArticleService {
-  constructor(
-    private http: HttpClient,
-    private apiConfig: ApiConfiguration,
-  ) {}
+  private readonly http = inject(HttpClient);
+  private readonly apiConfig = inject(ApiConfiguration);
 
   getBySlug(slug: string): Observable<ArticleDetailDto> {
     return apiArticleGetSlugGet$Json(this.http, this.apiConfig.rootUrl, { slug: slug }).pipe(

@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { StandingsService } from '../../../../services/api/standings.service';
 import { SeriesLookupDto } from '../../../../api/models/series-lookup-dto';
@@ -44,6 +44,11 @@ import { SeriesFilterComponent } from '../../../../components/common/series-filt
   styleUrl: './participations.component.scss',
 })
 export class ParticipationsComponent implements OnInit {
+  readonly dialog = inject(MatDialog);
+  private readonly route = inject(ActivatedRoute);
+  private readonly championshipService = inject(ChampionshipService);
+  private readonly standingsService = inject(StandingsService);
+
   seriesList = signal<SeriesLookupDto[]>([]);
   selectedSeriesId = signal<string | null>(null);
   yearLookups = signal<YearLookupDto[]>([]);
@@ -53,13 +58,6 @@ export class ParticipationsComponent implements OnInit {
   participations = signal<ParticipationListDto | null>(null);
   // Starts true: the list is loaded after the series lookup, the empty state must not flash before it
   isLoading = signal(true);
-
-  constructor(
-    public dialog: MatDialog,
-    private route: ActivatedRoute,
-    private championshipService: ChampionshipService,
-    private standingsService: StandingsService,
-  ) {}
 
   ngOnInit() {
     const champIdFromRoute = this.route.snapshot.paramMap.get('champId');

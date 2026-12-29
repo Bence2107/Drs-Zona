@@ -47,6 +47,10 @@ import { TranslocoDirective } from '@jsverse/transloco';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit {
+  private readonly breakpointObserver = inject(BreakpointObserver);
+  private readonly authService = inject(AuthService);
+  private readonly connectionService = inject(ConnectionService);
+
   // A copy: under the unit-test build the shared array assigned as is reads back as undefined.
   protected readonly navLinks = [...NAV_LINKS];
   private readonly themeService = inject(ThemeService);
@@ -76,11 +80,7 @@ export class HeaderComponent implements OnInit {
   isServerAlive = false;
   isAvatarLoading = true;
 
-  constructor(
-    private breakpointObserver: BreakpointObserver,
-    private authService: AuthService,
-    private connectionService: ConnectionService,
-  ) {
+  constructor() {
     this.breakpointObserver.observe(['(max-width: 990px)']).subscribe((result) => {
       this.isScreenSmall = result.matches;
     });

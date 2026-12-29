@@ -43,20 +43,18 @@ import { avatarOrDefault } from '../../shared/avatar';
   styleUrl: './article.component.scss',
 })
 export class ArticleComponent implements OnInit {
+  private readonly articleService = inject(ArticleService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly authService = inject(AuthService);
+  private readonly dialog = inject(MatDialog);
+  private readonly imagePreload = inject(ImagePreloadService);
+
   private readonly transloco = inject(TranslocoService);
 
   @Input() article: ArticleDetailDto | any;
   isLoading = false;
   errorOccurred = false;
-
-  constructor(
-    private articleService: ArticleService,
-    private route: ActivatedRoute,
-    private router: Router,
-    private authService: AuthService,
-    private dialog: MatDialog,
-    private imagePreload: ImagePreloadService,
-  ) {}
 
   ngOnInit() {
     this.fetchArticle();

@@ -1,4 +1,4 @@
-import { Component, inject, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -32,18 +32,20 @@ export interface PollDialogData {
   styleUrl: './poll-vote-dialog.component.scss',
 })
 export class PollVoteDialogComponent {
+  readonly dialogRef = inject<MatDialogRef<PollVoteDialogComponent>>(MatDialogRef);
+  readonly data = inject<PollDialogData>(MAT_DIALOG_DATA);
+  private readonly pollService = inject(PollService);
+  private readonly authService = inject(AuthService);
+
   poll: PollDto;
   userId: string | null;
 
   private readonly notification = inject(NotificationService);
   private readonly transloco = inject(TranslocoService);
 
-  constructor(
-    public dialogRef: MatDialogRef<PollVoteDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: PollDialogData,
-    private pollService: PollService,
-    private authService: AuthService,
-  ) {
+  constructor() {
+    const data = this.data;
+
     this.poll = data.poll;
     this.userId = data.userId;
   }

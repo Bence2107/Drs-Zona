@@ -44,6 +44,9 @@ import { LocalDatePipe } from '../../../../pipes/local-date.pipe';
   styleUrl: './comment-item.component.scss',
 })
 export class CommentItemComponent {
+  private readonly commentService = inject(CommentService);
+  private readonly authService = inject(AuthService);
+
   private readonly transloco = inject(TranslocoService);
 
   @Input() comment!: UIComment;
@@ -65,11 +68,6 @@ export class CommentItemComponent {
   replyText = '';
   editError = '';
   replyError = '';
-
-  constructor(
-    private commentService: CommentService,
-    private authService: AuthService,
-  ) {}
 
   isMyComment(commentUsername: string | null | undefined): boolean {
     return this.authService.currentProfile()?.username === commentUsername;

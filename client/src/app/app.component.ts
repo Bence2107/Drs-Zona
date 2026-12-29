@@ -1,4 +1,4 @@
-import { Component, OnInit, viewChild } from '@angular/core';
+import { Component, OnInit, viewChild, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './components/common/header/header.component';
 import { MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
@@ -27,16 +27,16 @@ import { AccountMenuComponent } from './components/common/account-menu/account-m
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnInit {
+  private readonly breakpointObserver = inject(BreakpointObserver);
+  private readonly authService = inject(AuthService);
+
   title = 'drs-zona';
   isSmallScreen = false;
   isMobileOverlay = false;
 
   private readonly accountDrawer = viewChild<MatSidenav>('accountDrawer');
 
-  constructor(
-    private breakpointObserver: BreakpointObserver,
-    private authService: AuthService,
-  ) {
+  constructor() {
     this.authService.loadProfile();
   }
 

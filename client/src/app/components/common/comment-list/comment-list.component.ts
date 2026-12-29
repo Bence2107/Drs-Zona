@@ -31,6 +31,10 @@ import { CommentComposerComponent } from '../comment-composer/comment-composer.c
   styleUrl: './comment-list.component.scss',
 })
 export class CommentListComponent implements OnInit {
+  private readonly commentService = inject(CommentService);
+  private readonly authService = inject(AuthService);
+  private readonly imagePreload = inject(ImagePreloadService);
+
   private readonly transloco = inject(TranslocoService);
 
   @Input() articleId!: string;
@@ -78,12 +82,6 @@ export class CommentListComponent implements OnInit {
   get avatarUrl(): string {
     return profileAvatar(this.authService.currentProfile());
   }
-
-  constructor(
-    private commentService: CommentService,
-    private authService: AuthService,
-    private imagePreload: ImagePreloadService,
-  ) {}
 
   ngOnInit() {
     this.loadMainComments();

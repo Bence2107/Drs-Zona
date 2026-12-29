@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import {
   MatCard,
   MatCardContent,
@@ -34,6 +34,10 @@ import { FeedOverviewComponent } from '../../components/common/feed-overview/fee
   styleUrl: './home.component.scss',
 })
 export class HomeComponent implements OnInit {
+  private readonly articleService = inject(ArticleService);
+  private readonly pollService = inject(PollService);
+  private readonly imagePreload = inject(ImagePreloadService);
+
   articles: ArticleListDto[] = [];
   polls: PollListDto[] = [];
   isLoading = true;
@@ -41,12 +45,6 @@ export class HomeComponent implements OnInit {
   errorOccurred = false;
 
   readonly welcomeImages = ['img/home/1.jpg', 'img/home/2.jpg', 'img/home/3.jpg', 'img/home/4.jpg'];
-
-  constructor(
-    private articleService: ArticleService,
-    private pollService: PollService,
-    private imagePreload: ImagePreloadService,
-  ) {}
 
   ngOnInit() {
     this.fetchAllData();

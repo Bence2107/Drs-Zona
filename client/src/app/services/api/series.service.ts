@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration } from '../../api/api-configuration';
 import { Observable } from 'rxjs';
@@ -11,10 +11,8 @@ import { SeriesDetailDto } from '../../api/models/series-detail-dto';
   providedIn: 'root',
 })
 export class SeriesService {
-  constructor(
-    protected http: HttpClient,
-    protected apiConfig: ApiConfiguration,
-  ) {}
+  protected readonly http = inject(HttpClient);
+  protected readonly apiConfig = inject(ApiConfiguration);
 
   getByName(name: string): Observable<SeriesDetailDto> {
     return apiSeriesNameNameGet$Json(this.http, this.apiConfig.rootUrl, { name: name }).pipe(
