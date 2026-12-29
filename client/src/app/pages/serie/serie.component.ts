@@ -11,6 +11,7 @@ import { catchError, forkJoin, from, map, of, Subject, switchMap } from 'rxjs';
 import { LoadingStateComponent } from '../../components/ui/loading-state/loading-state.component';
 import { ErrorDisplayComponent } from '../../components/ui/error-display/error-display.component';
 import { MatCard, MatCardContent, MatCardImage } from '@angular/material/card';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { ImagePreloadService } from '../../services/image-preload.service';
 import { FeedOverviewComponent } from '../../components/common/feed-overview/feed-overview.component';
 
@@ -23,6 +24,7 @@ import { FeedOverviewComponent } from '../../components/common/feed-overview/fee
     MatCard,
     MatCardContent,
     MatCardImage,
+    TranslocoDirective,
   ],
   templateUrl: './serie.component.html',
   styleUrl: './serie.component.scss',

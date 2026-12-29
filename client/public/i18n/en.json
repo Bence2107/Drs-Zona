@@ -100,5 +100,55 @@
     "news": "Latest news:",
     "seriesNews": "Latest news ({{series}}):",
     "noNews": "No news found."
+  },
+  "home": {
+    "loading": "Loading content...",
+    "welcome": {
+      "title": "Welcome to DRS Zone!",
+      "text": "This site is the biggest meeting point in the world of motorsport, where you can find out everything from WEC to F1, F2 and F3. Whether you are a seasoned petrolhead, an expert or just getting to know the sport, there is something here for everyone. This is the place for you if you want to be part of a community and live every moment of the season.",
+      "imageAlt": "2024 Miami Grand Prix - Start"
+    },
+    "news": {
+      "title": "News and key information",
+      "text": "The home page has the latest news, so you can be the first to hear about new developments. If you only follow one category, you can also filter on the home page, which makes searching and reading easier.",
+      "imageAlt": "2024 Monaco Grand Prix"
+    },
+    "reviews": {
+      "title": "Reviews and discussions",
+      "text": "Alongside our short articles you will find our event reviews, so if you miss something, don't worry: you can catch up here. You can even write yourself! On this site you are not just a reader but a creator too: you can start and join discussions, get involved in current events and comment on articles. Every opinion matters, and we want to hear yours!",
+      "imageAlt": "2025 Ferrari - Fiorano test"
+    },
+    "community": {
+      "title": "Community",
+      "text": "Our goal is to create a digital community space where every fan finds a topic that interests them, and where we can freely share our opinions with each other in a respectful way.",
+      "imageAlt": "2023 Australian Grand Prix - Restart",
+      "joinUs": "Buckle up and join us!"
+    }
+  },
+  "article": {
+    "loading": "Loading article...",
+    "comments": "Comments",
+    "backToNews": "Back to the news",
+    "admin": {
+      "tooltip": "Administration",
+      "title": "Manage article",
+      "edit": "Edit article"
+    },
+    "deleteDialog": {
+      "title": "Delete article",
+      "message": "Are you sure you want to delete this article? This cannot be undone."
+    }
+  },
+  "articles": {
+    "loading": "Loading articles...",
+    "category": "Category",
+    "allCategories": "All",
+    "empty": "No results for the selected category.",
+    "choosePage": "Choose a page",
+    "add": "Add article"
+  },
+  "serie": {
+    "loading": "Loading series data...",
+    "followUs": "Follow every {{series}} event with us!"
   }
 }

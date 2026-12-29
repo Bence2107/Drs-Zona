@@ -14,11 +14,7 @@ const ALLOWED = [
   'components/dialogs/participations',
   'components/dialogs/poll/poll-add-dialog',
   'pages/admin',
-  'pages/article',
-  'pages/articles',
   'pages/auth',
-  'pages/home',
-  'pages/serie',
   'pages/standings',
 ];
 

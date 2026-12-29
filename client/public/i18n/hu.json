@@ -100,5 +100,55 @@
     "news": "Friss hírek:",
     "seriesNews": "Friss hírek ({{series}}):",
     "noNews": "Nem találtunk híreket."
+  },
+  "home": {
+    "loading": "Tartalom betöltése...",
+    "welcome": {
+      "title": "Üdvözlünk a DRS Zónában!",
+      "text": "Ez az oldal az autósport világának legnagyobb gyűjtőhelye, ahol megtudhatsz mindent a WEC-től kezdve az egész F1, F2, F3 kategóriákig. Legyen szó öreg motorosról, szakértőről, vagy a sporttal most ismerkedőről, itt mindenki megtalálja, ami érdekli őt. Itt a helyed, ha Te is szeretnél egy közösség része lenni, és átéléssel követni a szezont.",
+      "imageAlt": "2024-es Miami Nagydíj - Rajt"
+    },
+    "news": {
+      "title": "Hírek és fontos információk",
+      "text": "A kezdőoldalon megtalálod a legfrissebb híreket, így elsőként értesülhetsz a legújabb fejleményekről. Amennyiben csak egy kategóriát követsz, a kezdőoldalon lehetőséged van szűrni is, ezáltal megkönnyítve a keresést és az olvasás élményét.",
+      "imageAlt": "2024-es Monaco Nagydíj"
+    },
+    "reviews": {
+      "title": "Összefoglalók, beszélgetések",
+      "text": "Rövid cikkeink mellett megtalálhatod hírösszefoglalóinkat az eseményekről így, ha lemaradnál, nincs ok aggodalomra, nálunk visszaolvashatod. Sőt, Te magad is írhatsz! Ezen az oldalon nem csak olvasó, de alkotó is lehetsz: beszélgetést kezdeményezhetsz és folytathatsz, bekapcsolódhatsz az aktuális eseményekbe, továbbá hozzászólhatsz a cikkekhez. Mindenki véleménye fontos, kíváncsiak vagyunk Rátok!",
+      "imageAlt": "2025-es Ferrari - Filoranoi teszt"
+    },
+    "community": {
+      "title": "Közösség",
+      "text": "Célunk egy olyan digitális közösségi tér létrehozása, amelyben minden rajongó megtalálja a számára érdekes témát, és szabadon megoszthatjuk egymással a véleményeinket kulturált keretek között.",
+      "imageAlt": "2023-as Ausztrál Nagydíj - Újraindítás",
+      "joinUs": "Öveket becsatolni és csatlakozz hozzánk!"
+    }
+  },
+  "article": {
+    "loading": "Információ betöltése...",
+    "comments": "Hozzászólások",
+    "backToNews": "Vissza a hírekhez",
+    "admin": {
+      "tooltip": "Adminisztráció",
+      "title": "Cikk kezelés",
+      "edit": "Cikk szerkesztése"
+    },
+    "deleteDialog": {
+      "title": "Cikk törlése",
+      "message": "Biztosan törölni szeretnéd ezt a cikket? A művelet nem vonható vissza."
+    }
+  },
+  "articles": {
+    "loading": "Cikkek betöltése...",
+    "category": "Kategória",
+    "allCategories": "Összes",
+    "empty": "Nincs találat a kiválasztott kategóriára.",
+    "choosePage": "Oldal kiválasztása",
+    "add": "Cikk hozzáadása"
+  },
+  "serie": {
+    "loading": "Széria adatok betöltése...",
+    "followUs": "Kövess velünk minden {{series}} eseményt!"
   }
 }

@@ -6,6 +6,7 @@ import {
   MatCardImage,
   MatCardTitle,
 } from '@angular/material/card';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { ArticleService } from '../../services/api/article.service';
 import { PollService } from '../../services/api/poll.service';
 import { forkJoin } from 'rxjs';
@@ -27,6 +28,7 @@ import { FeedOverviewComponent } from '../../components/common/feed-overview/fee
     MatCardContent,
     ErrorDisplayComponent,
     LoadingStateComponent,
+    TranslocoDirective,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
