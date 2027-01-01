@@ -210,5 +210,39 @@
       "drivers": "Drivers",
       "constructors": "Constructors"
     }
+  },
+  "auth": {
+    "connecting": "Connecting to the server...",
+    "imageAlt": "Login page",
+    "emailPlaceholder": "example@email.com",
+    "fields": {
+      "username": "Username",
+      "fullName": "Full name",
+      "email": "Email address",
+      "password": "Password"
+    },
+    "validation": {
+      "usernameRequired": "Username is required",
+      "fullNameRequired": "Full name is required",
+      "emailRequired": "Email address is required",
+      "emailFormat": "Invalid email format",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "The password must be at least {{min}} characters long",
+      "maxLength": "Must be {{max}} characters or fewer"
+    },
+    "login": {
+      "tab": "Log in",
+      "title": "Welcome back!",
+      "intro": "Enter your details to log in.",
+      "submit": "Log in",
+      "success": "Logged in successfully"
+    },
+    "register": {
+      "tab": "Register",
+      "title": "Create an account",
+      "intro": "Join us in a few steps.",
+      "submit": "Register",
+      "success": "Registered successfully"
+    }
   }
 }

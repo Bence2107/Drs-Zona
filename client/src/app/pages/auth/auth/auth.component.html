@@ -1,131 +1,122 @@
-<main class="form-main-container">
+<main class="form-main-container" *transloco="let t">
   <mat-card class="auth-card">
     <div class="auth-split-container">
       <div class="form-side">
         <div class="form-centering-wrapper">
           @if (isServerDown) {
-            <app-error-display
-              message="A szerver nem elérhető. Kérjük, ellenőrizze a kapcsolatot!"
-              (retry)="checkConnection()"
-            >
-            </app-error-display>
+            <app-error-display (retry)="checkConnection()"></app-error-display>
           } @else if (isServerLoading) {
-            <app-loading-state
-              variant="bar"
-              label="Kapcsolódás a szerverhez..."
-            ></app-loading-state>
+            <app-loading-state variant="bar" [label]="t('auth.connecting')"></app-loading-state>
           } @else {
             <mat-tab-group dynamicHeight>
-              <!-- BEJELENTKEZÉS -->
-              <mat-tab label="Bejelentkezés">
+              <mat-tab [label]="t('auth.login.tab')">
                 <div class="auth-content">
                   <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="login()">
                     <div class="form-header">
-                      <h1>Üdvözöljük újra!</h1>
-                      <p>Kérjük, adja meg adatait a belépéshez.</p>
+                      <h1>{{ t('auth.login.title') }}</h1>
+                      <p>{{ t('auth.login.intro') }}</p>
                     </div>
 
                     <mat-form-field appearance="fill" class="form-field">
-                      <mat-label>Email</mat-label>
+                      <mat-label>{{ t('auth.fields.email') }}</mat-label>
                       <input
                         matInput
                         type="email"
                         [formControl]="loginEmail"
-                        placeholder="pelda@email.com"
+                        [placeholder]="t('auth.emailPlaceholder')"
                       />
                       <app-field-errors
                         matError
                         [control]="loginEmail"
                         [messages]="{
-                          required: 'Az email cím megadása kötelező',
-                          email: 'Hibás email formátum',
+                          required: t('auth.validation.emailRequired'),
+                          email: t('auth.validation.emailFormat'),
                         }"
                       />
                     </mat-form-field>
 
                     <mat-form-field appearance="fill" class="form-field">
-                      <mat-label>Jelszó</mat-label>
+                      <mat-label>{{ t('auth.fields.password') }}</mat-label>
                       <input matInput type="password" [formControl]="loginPassword" />
                       <app-field-errors
                         matError
                         [control]="loginPassword"
                         [messages]="{
-                          required: 'A jelszó megadása kötelező',
-                          minlength: 'A jelszónak legalább 8 karakternek kell lennie',
+                          required: t('auth.validation.passwordRequired'),
+                          minlength: t('auth.validation.passwordMinLength', { min: 8 }),
                         }"
                       />
                     </mat-form-field>
 
                     <button mat-flat-button class="submit-button" [disabled]="loginForm.invalid">
-                      Belépés
+                      {{ t('auth.login.submit') }}
                     </button>
                   </form>
                 </div>
               </mat-tab>
 
-              <!-- REGISZTRÁCIÓ -->
-              <mat-tab label="Regisztráció">
+              <mat-tab [label]="t('auth.register.tab')">
                 <div class="auth-content">
                   <form class="auth-form" [formGroup]="registerForm" (ngSubmit)="signup()">
                     <div class="form-header">
-                      <h1>Fiók létrehozása</h1>
-                      <p>Csatlakozzon hozzánk néhány lépésben.</p>
+                      <h1>{{ t('auth.register.title') }}</h1>
+                      <p>{{ t('auth.register.intro') }}</p>
                     </div>
 
                     <mat-form-field appearance="fill">
-                      <mat-label>Felhasználónév</mat-label>
+                      <mat-label>{{ t('auth.fields.username') }}</mat-label>
                       <input matInput formControlName="username" />
                       <app-field-errors
                         matError
                         [control]="regUsername"
                         [messages]="{
-                          required: 'A felhasználónév megadása kötelező',
-                          maxlength: 'Maximum 50 karakter lehet',
+                          required: t('auth.validation.usernameRequired'),
+                          maxlength: t('auth.validation.maxLength', { max: 50 }),
                         }"
                       />
                     </mat-form-field>
 
                     <mat-form-field appearance="fill">
-                      <mat-label>Teljes név</mat-label>
+                      <mat-label>{{ t('auth.fields.fullName') }}</mat-label>
                       <input matInput formControlName="fullName" />
                       <app-field-errors
                         matError
                         [control]="regFullName"
                         [messages]="{
-                          required: 'A teljes név megadása kötelező',
-                          maxlength: 'Maximum 100 karakter lehet',
+                          required: t('auth.validation.fullNameRequired'),
+                          maxlength: t('auth.validation.maxLength', { max: 100 }),
                         }"
                       />
                     </mat-form-field>
 
                     <mat-form-field appearance="fill">
-                      <mat-label>Email Cím</mat-label>
+                      <mat-label>{{ t('auth.fields.email') }}</mat-label>
                       <input matInput formControlName="email" />
                       <app-field-errors
                         matError
                         [control]="regEmail"
                         [messages]="{
-                          required: 'Az email cím megadása kötelező',
-                          email: 'Hibás email formátum',
+                          required: t('auth.validation.emailRequired'),
+                          email: t('auth.validation.emailFormat'),
                         }"
                       />
                     </mat-form-field>
 
                     <mat-form-field appearance="fill">
-                      <mat-label>Jelszó</mat-label>
+                      <mat-label>{{ t('auth.fields.password') }}</mat-label>
                       <input matInput type="password" formControlName="password" />
                       <app-field-errors
                         matError
                         [control]="regPassword"
                         [messages]="{
-                          required: 'A jelszó megadása kötelező',
-                          minlength: 'A jelszónak legalább 8 karakternek kell lennie',
+                          required: t('auth.validation.passwordRequired'),
+                          minlength: t('auth.validation.passwordMinLength', { min: 8 }),
                         }"
                       />
                     </mat-form-field>
 
                     <button mat-flat-button class="submit-button" [disabled]="registerForm.invalid">
-                      Regisztráció
+                      {{ t('auth.register.submit') }}
                     </button>
                   </form>
                 </div>
@@ -136,7 +127,7 @@
       </div>
 
       <div class="visual-side">
-        <img [src]="'img/login/login_page.jpg'" alt="Login page" class="side-image" />
+        <img [src]="'img/login/login_page.jpg'" [alt]="t('auth.imageAlt')" class="side-image" />
       </div>
     </div>
   </mat-card>
