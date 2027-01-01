@@ -8,5 +8,5 @@
     </div>
   </main>
 } @else {
-  <app-loading-state label="Profil betöltése..."></app-loading-state>
+  <app-loading-state *transloco="let t" [label]="t('profile.loading')"></app-loading-state>
 }

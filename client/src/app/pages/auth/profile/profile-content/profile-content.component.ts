@@ -12,6 +12,7 @@ import { MatFormField } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { ProfileDeleteComponent } from './components/profile-delete/profile-delete.component';
 import { ProfilePollsComponent } from './components/profile-polls/profile-polls.component';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-profile-content',
@@ -27,6 +28,7 @@ import { ProfilePollsComponent } from './components/profile-polls/profile-polls.
     MatOption,
     ProfileDeleteComponent,
     ProfilePollsComponent,
+    TranslocoDirective,
   ],
   templateUrl: './profile-content.component.html',
   styleUrl: './profile-content.component.scss',

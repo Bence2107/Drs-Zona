@@ -1,4 +1,4 @@
-<div class="comments-wrapper">
+<div class="comments-wrapper" *transloco="let t">
   <div class="comment-list">
     @for (comment of comments; track comment) {
       <mat-card class="comment-card shadow-none">
@@ -12,7 +12,7 @@
     } @empty {
       <div class="no-comments">
         <mat-icon>history</mat-icon>
-        <p>Önnek nincsen hozzászólása.</p>
+        <p>{{ t('profile.comments.empty') }}</p>
       </div>
     }
   </div>

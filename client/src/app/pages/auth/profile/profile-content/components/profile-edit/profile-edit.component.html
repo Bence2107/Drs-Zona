@@ -1,53 +1,52 @@
-<div class="edit-container">
+<div class="edit-container" *transloco="let t">
   <mat-card class="edit-card">
     <mat-tab-group dynamicHeight class="inner-tabs">
-      <!-- ADATOK MÓDOSÍTÁSA -->
-      <mat-tab label="Adatok módosítása">
+      <mat-tab [label]="t('profile.edit.details.tab')">
         <div class="tab-body">
           <div class="section-header">
-            <h2>Személyes adatok</h2>
-            <p>Itt módosíthatja a profiljához tartozó alapvető információkat.</p>
+            <h2>{{ t('profile.edit.details.title') }}</h2>
+            <p>{{ t('profile.edit.details.intro') }}</p>
           </div>
 
           <form class="edit-form" [formGroup]="profileForm" (ngSubmit)="onUpdateProfile()">
             <mat-form-field appearance="fill">
-              <mat-label>Teljes név</mat-label>
+              <mat-label>{{ t('auth.fields.fullName') }}</mat-label>
               <input matInput formControlName="fullName" />
               <mat-icon matSuffix>badge</mat-icon>
               <app-field-errors
                 matError
                 [control]="profFullName"
                 [messages]="{
-                  required: 'A teljes név megadása kötelező',
-                  maxlength: 'Maximum 100 karakter lehet',
+                  required: t('auth.validation.fullNameRequired'),
+                  maxlength: t('auth.validation.maxLength', { max: 100 }),
                 }"
               />
             </mat-form-field>
 
             <mat-form-field appearance="fill">
-              <mat-label>Felhasználónév</mat-label>
+              <mat-label>{{ t('auth.fields.username') }}</mat-label>
               <input matInput formControlName="username" />
               <mat-icon matSuffix>alternate_email</mat-icon>
               <app-field-errors
                 matError
                 [control]="profUsername"
                 [messages]="{
-                  required: 'A felhasználónév megadása kötelező',
-                  maxlength: 'Maximum 50 karakter lehet',
+                  required: t('auth.validation.usernameRequired'),
+                  maxlength: t('auth.validation.maxLength', { max: 50 }),
                 }"
               />
             </mat-form-field>
 
             <mat-form-field appearance="fill">
-              <mat-label>Email cím</mat-label>
+              <mat-label>{{ t('auth.fields.email') }}</mat-label>
               <input matInput type="email" formControlName="email" />
               <mat-icon matSuffix>mail</mat-icon>
               <app-field-errors
                 matError
                 [control]="profEmail"
                 [messages]="{
-                  required: 'Az email cím megadása kötelező',
-                  email: 'Hibás email formátum',
+                  required: t('auth.validation.emailRequired'),
+                  email: t('auth.validation.emailFormat'),
                 }"
               />
             </mat-form-field>
@@ -59,55 +58,54 @@
                 class="save-btn"
                 [disabled]="profileForm.invalid || profileForm.pristine"
               >
-                Változtatások mentése
+                {{ t('profile.edit.details.submit') }}
               </button>
             </div>
           </form>
         </div>
       </mat-tab>
 
-      <!-- JELSZÓ MÓDOSÍTÁSA -->
-      <mat-tab label="Jelszó módosítása">
+      <mat-tab [label]="t('profile.edit.password.tab')">
         <div class="tab-body">
           <div class="section-header">
-            <h2>Biztonsági beállítások</h2>
-            <p>A fiókja biztonsága érdekében használjon erős jelszót.</p>
+            <h2>{{ t('profile.edit.password.title') }}</h2>
+            <p>{{ t('profile.edit.password.intro') }}</p>
           </div>
 
           <form class="edit-form" [formGroup]="passwordForm" (ngSubmit)="onUpdatePassword()">
             <mat-form-field appearance="fill">
-              <mat-label>Jelenlegi jelszó</mat-label>
+              <mat-label>{{ t('profile.edit.password.current') }}</mat-label>
               <input matInput type="password" formControlName="currentPassword" />
               <app-field-errors
                 matError
                 [control]="passCurrentPassword"
-                [messages]="{ required: 'A jelenlegi jelszó megadása kötelező' }"
+                [messages]="{ required: t('profile.edit.password.currentRequired') }"
               />
             </mat-form-field>
 
             <div class="password-grid">
               <mat-form-field appearance="fill">
-                <mat-label>Új jelszó</mat-label>
+                <mat-label>{{ t('profile.edit.password.new') }}</mat-label>
                 <input matInput type="password" formControlName="newPassword" />
                 <app-field-errors
                   matError
                   [control]="passNewPassword"
                   [messages]="{
-                    required: 'Az új jelszó megadása kötelező',
-                    minlength: 'A jelszónak legalább 8 karakternek kell lennie',
+                    required: t('profile.edit.password.newRequired'),
+                    minlength: t('auth.validation.passwordMinLength', { min: 8 }),
                   }"
                 />
               </mat-form-field>
 
               <mat-form-field appearance="fill">
-                <mat-label>Új jelszó megerősítése</mat-label>
+                <mat-label>{{ t('profile.edit.password.confirm') }}</mat-label>
                 <input matInput type="password" formControlName="confirmPassword" />
                 <app-field-errors
                   matError
                   [control]="passConfirmPassword"
                   [messages]="{
-                    required: 'A jelszó megerősítése kötelező',
-                    minlength: 'A jelszónak legalább 8 karakternek kell lennie',
+                    required: t('profile.edit.password.confirmRequired'),
+                    minlength: t('auth.validation.passwordMinLength', { min: 8 }),
                   }"
                 />
               </mat-form-field>
@@ -120,7 +118,7 @@
                 class="save-btn"
                 [disabled]="passwordForm.invalid"
               >
-                Jelszó frissítése
+                {{ t('profile.edit.password.submit') }}
               </button>
             </div>
           </form>

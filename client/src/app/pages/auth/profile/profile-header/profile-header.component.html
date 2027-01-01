@@ -1,6 +1,10 @@
-<mat-card class="profile-card">
+<mat-card class="profile-card" *transloco="let t">
   <div class="banner-container">
-    <img [src]="'img/user/profile/background.jpg'" alt="Background" class="banner-img" />
+    <img
+      [src]="'img/user/profile/background.jpg'"
+      [alt]="t('profile.header.backgroundAlt')"
+      class="banner-img"
+    />
   </div>
 
   <div class="profile-content">
@@ -10,7 +14,7 @@
       <button
         class="edit-avatar-btn"
         [matMenuTriggerFor]="avatarMenu"
-        matTooltip="Profilkép kezelése"
+        [matTooltip]="t('profile.header.manageAvatar')"
         matTooltipPosition="above"
       >
         <mat-icon>photo_camera</mat-icon>
@@ -19,13 +23,13 @@
       <mat-menu #avatarMenu="matMenu">
         <button mat-menu-item (click)="fileInput.click()" class="mat-menu-item">
           <mat-icon>upload</mat-icon>
-          <span>Új kép feltöltése</span>
+          <span>{{ t('profile.header.uploadAvatar') }}</span>
         </button>
 
         @if (hasAvatar) {
           <button mat-menu-item (click)="deleteAvatar()" class="mat-menu-item">
             <mat-icon color="warn">delete</mat-icon>
-            <span>Profilkép törlése</span>
+            <span>{{ t('profile.header.deleteAvatar') }}</span>
           </button>
         }
       </mat-menu>

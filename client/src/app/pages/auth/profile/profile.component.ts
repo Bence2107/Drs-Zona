@@ -6,10 +6,16 @@ import { AuthService } from '../../../services/api/auth.service';
 import { ImagePreloadService } from '../../../services/image-preload.service';
 import { LoadingStateComponent } from '../../../components/ui/loading-state/loading-state.component';
 import { profileAvatar } from '../../../shared/avatar';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-profile',
-  imports: [ProfileHeaderComponent, ProfileContentComponent, LoadingStateComponent],
+  imports: [
+    ProfileHeaderComponent,
+    ProfileContentComponent,
+    LoadingStateComponent,
+    TranslocoDirective,
+  ],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss',
 })

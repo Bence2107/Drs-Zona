@@ -244,5 +244,72 @@
       "submit": "Regisztráció",
       "success": "Sikeres regisztráció"
     }
+  },
+  "profile": {
+    "loading": "Profil betöltése...",
+    "tabs": {
+      "general": "Adataim",
+      "edit": "Profil módosítása",
+      "comments": "Kommentjeim",
+      "polls": "Szavazásaim",
+      "delete": "Profil törlése"
+    },
+    "header": {
+      "backgroundAlt": "Háttérkép",
+      "manageAvatar": "Profilkép kezelése",
+      "uploadAvatar": "Új kép feltöltése",
+      "deleteAvatar": "Profilkép törlése",
+      "uploaded": "Profilkép sikeresen feltöltve",
+      "uploadFailed": "Nem sikerült feltölteni a profilképet.",
+      "deleted": "Profilkép sikeresen törölve",
+      "deleteFailed": "Nem sikerült törölni a profilképet.",
+      "deleteDialog": {
+        "title": "Profilkép törlése",
+        "message": "Biztosan törölni szeretnéd a jelenlegi profilképedet?",
+        "confirm": "Igen",
+        "cancel": "Nem"
+      }
+    },
+    "general": {
+      "createdAt": "Létrehozva"
+    },
+    "edit": {
+      "details": {
+        "tab": "Adatok módosítása",
+        "title": "Személyes adatok",
+        "intro": "Itt módosíthatod a profilodhoz tartozó alapvető információkat.",
+        "submit": "Változtatások mentése",
+        "success": "Profil sikeresen módosítva"
+      },
+      "password": {
+        "tab": "Jelszó módosítása",
+        "title": "Biztonsági beállítások",
+        "intro": "A fiókod biztonsága érdekében használj erős jelszót.",
+        "current": "Jelenlegi jelszó",
+        "new": "Új jelszó",
+        "confirm": "Új jelszó megerősítése",
+        "currentRequired": "A jelenlegi jelszó megadása kötelező",
+        "newRequired": "Az új jelszó megadása kötelező",
+        "confirmRequired": "A jelszó megerősítése kötelező",
+        "mismatch": "A két jelszó nem egyezik",
+        "submit": "Jelszó frissítése",
+        "success": "Jelszó sikeresen módosítva"
+      }
+    },
+    "comments": {
+      "empty": "Még nincs hozzászólásod."
+    },
+    "delete": {
+      "title": "Veszélyes zóna",
+      "subtitle": "Végleges fióktörlés",
+      "warning": "Ha törlöd a profilodat, az összes beállításod, mentett adatod és előzményed azonnal és helyreállíthatatlanul törlődik.",
+      "understood": "Megértettem a következményeket, és véglegesen törölni szeretném a profilomat.",
+      "submit": "Profil végleges törlése",
+      "success": "Profil sikeresen törölve",
+      "dialog": {
+        "title": "Profil törlése",
+        "message": "Biztosan törölni szeretnéd a profilodat? Ez a folyamat végleges és nem vonható vissza."
+      }
+    }
   }
 }

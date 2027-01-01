@@ -5,10 +5,11 @@ import { UserProfileResponse } from '../../../../../../api/models/user-profile-r
 import { MatCard } from '@angular/material/card';
 import { CommentItemComponent } from '../../../../../../components/common/comment-list/comment-item/comment-item.component';
 import { MatIcon } from '@angular/material/icon';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-profile-comments',
-  imports: [MatCard, CommentItemComponent, MatIcon],
+  imports: [MatCard, CommentItemComponent, MatIcon, TranslocoDirective],
   templateUrl: './profile-comments.component.html',
   styleUrl: './profile-comments.component.scss',
 })

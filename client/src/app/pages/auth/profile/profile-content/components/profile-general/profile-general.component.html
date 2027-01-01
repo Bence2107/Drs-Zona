@@ -1,10 +1,10 @@
-<mat-card class="profile-card">
+<mat-card class="profile-card" *transloco="let t">
   <mat-list>
-    @for (field of profileFields; track field.label) {
+    @for (field of profileFields; track field.labelKey) {
       <mat-list-item>
         <mat-icon matListItemIcon color="primary">{{ field.icon }}</mat-icon>
         <div class="list-content">
-          <span class="field-label">{{ field.label }}</span>
+          <span class="field-label">{{ t(field.labelKey) }}:</span>
           <span class="field-value">{{ field.value }}</span>
         </div>
       </mat-list-item>
