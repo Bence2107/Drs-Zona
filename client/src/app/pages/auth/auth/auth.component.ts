@@ -13,6 +13,7 @@ import { MatCard } from '@angular/material/card';
 import { AuthService } from '../../../services/api/auth.service';
 import { LoginRequest } from '../../../api/models/login-request';
 import { Router } from '@angular/router';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { RegisterRequest } from '../../../api/models/register-request';
 import { NotificationService } from '../../../services/notification.service';
 import { ConnectionService } from '../../../services/api/connection-service.service';
@@ -36,6 +37,7 @@ import { FieldErrorsComponent } from '../../../components/ui/field-errors/field-
     ErrorDisplayComponent,
     MatCard,
     LoadingStateComponent,
+    TranslocoDirective,
   ],
   templateUrl: './auth.component.html',
   styleUrl: './auth.component.scss',
@@ -45,6 +47,7 @@ export class AuthComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly connectionService = inject(ConnectionService);
+  private readonly transloco = inject(TranslocoService);
 
   loginForm!: FormGroup;
   registerForm!: FormGroup;
@@ -104,7 +107,7 @@ export class AuthComponent implements OnInit {
     this.authService.login(request).subscribe({
       next: () => {
         this.router.navigate(['/home']);
-        this.notification.show('Sikeres Bejelentkezés');
+        this.notification.show(this.transloco.translate('auth.login.success'));
       },
       error: (err: HttpValidationError) => {
         this.applyServerErrors(this.loginForm, err);
@@ -125,7 +128,7 @@ export class AuthComponent implements OnInit {
     this.authService.register(request).subscribe({
       next: () => {
         this.router.navigate(['/home']);
-        this.notification.show('Sikeres Regisztráció');
+        this.notification.show(this.transloco.translate('auth.register.success'));
       },
       error: (err: HttpValidationError) => this.applyServerErrors(this.registerForm, err),
     });

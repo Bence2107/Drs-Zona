@@ -210,5 +210,106 @@
       "drivers": "Drivers",
       "constructors": "Constructors"
     }
+  },
+  "auth": {
+    "connecting": "Connecting to the server...",
+    "imageAlt": "Login page",
+    "emailPlaceholder": "example@email.com",
+    "fields": {
+      "username": "Username",
+      "fullName": "Full name",
+      "email": "Email address",
+      "password": "Password"
+    },
+    "validation": {
+      "usernameRequired": "Username is required",
+      "fullNameRequired": "Full name is required",
+      "emailRequired": "Email address is required",
+      "emailFormat": "Invalid email format",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "The password must be at least {{min}} characters long",
+      "maxLength": "Must be {{max}} characters or fewer"
+    },
+    "login": {
+      "tab": "Log in",
+      "title": "Welcome back!",
+      "intro": "Enter your details to log in.",
+      "submit": "Log in",
+      "success": "Logged in successfully"
+    },
+    "register": {
+      "tab": "Register",
+      "title": "Create an account",
+      "intro": "Join us in a few steps.",
+      "submit": "Register",
+      "success": "Registered successfully"
+    }
+  },
+  "profile": {
+    "loading": "Loading profile...",
+    "tabs": {
+      "general": "My details",
+      "edit": "Edit profile",
+      "comments": "My comments",
+      "polls": "My polls",
+      "delete": "Delete profile"
+    },
+    "header": {
+      "backgroundAlt": "Background",
+      "manageAvatar": "Manage profile picture",
+      "uploadAvatar": "Upload new picture",
+      "deleteAvatar": "Delete profile picture",
+      "uploaded": "Profile picture uploaded successfully",
+      "uploadFailed": "Your profile picture could not be uploaded.",
+      "deleted": "Profile picture deleted successfully",
+      "deleteFailed": "Your profile picture could not be deleted.",
+      "deleteDialog": {
+        "title": "Delete profile picture",
+        "message": "Are you sure you want to delete your current profile picture?",
+        "confirm": "Yes",
+        "cancel": "No"
+      }
+    },
+    "general": {
+      "createdAt": "Created"
+    },
+    "edit": {
+      "details": {
+        "tab": "Edit details",
+        "title": "Personal details",
+        "intro": "Here you can change the basic information on your profile.",
+        "submit": "Save changes",
+        "success": "Profile updated successfully"
+      },
+      "password": {
+        "tab": "Change password",
+        "title": "Security settings",
+        "intro": "Use a strong password to keep your account safe.",
+        "current": "Current password",
+        "new": "New password",
+        "confirm": "Confirm new password",
+        "currentRequired": "Current password is required",
+        "newRequired": "New password is required",
+        "confirmRequired": "Password confirmation is required",
+        "mismatch": "The two passwords do not match",
+        "submit": "Update password",
+        "success": "Password changed successfully"
+      }
+    },
+    "comments": {
+      "empty": "You have no comments yet."
+    },
+    "delete": {
+      "title": "Danger zone",
+      "subtitle": "Permanent account deletion",
+      "warning": "If you delete your profile, all your settings, saved data and history will be deleted immediately and cannot be recovered.",
+      "understood": "I understand the consequences and want to permanently delete my profile.",
+      "submit": "Permanently delete profile",
+      "success": "Profile deleted successfully",
+      "dialog": {
+        "title": "Delete profile",
+        "message": "Are you sure you want to delete your profile? This is permanent and cannot be undone."
+      }
+    }
   }
 }

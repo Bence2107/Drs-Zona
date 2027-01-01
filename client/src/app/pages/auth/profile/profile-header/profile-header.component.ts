@@ -9,17 +9,19 @@ import { ConfirmDialogComponent } from '../../../../components/dialogs/confirmdi
 import { MatDialog } from '@angular/material/dialog';
 import { NotificationService } from '../../../../services/notification.service';
 import { DEFAULT_AVATAR } from '../../../../shared/avatar';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-profile-header',
   standalone: true,
-  imports: [MatCard, MatIcon, MatTooltip, MatMenuTrigger, MatMenu, MatMenuItem],
+  imports: [MatCard, MatIcon, MatTooltip, MatMenuTrigger, MatMenu, MatMenuItem, TranslocoDirective],
   templateUrl: './profile-header.component.html',
   styleUrl: './profile-header.component.scss',
 })
 export class ProfileHeaderComponent {
   private readonly authService = inject(AuthService);
   private readonly dialog = inject(MatDialog);
+  private readonly transloco = inject(TranslocoService);
 
   @Input() userData: UserProfileResponse | null = null;
   @Input() avatarUrl: string | null = null;
@@ -37,10 +39,10 @@ export class ProfileHeaderComponent {
 
       this.authService.updateProfilePicture(file).subscribe({
         next: () => {
-          this.notification.show('Profilkép sikeresen feltöltve');
+          this.notification.show(this.transloco.translate('profile.header.uploaded'));
         },
         error: () => {
-          this.notification.show('Hiba a feltöltésnél.');
+          this.notification.show(this.transloco.translate('profile.header.uploadFailed'));
         },
       });
     }
@@ -50,10 +52,10 @@ export class ProfileHeaderComponent {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       width: '400px',
       data: {
-        title: 'Profilkép törlése',
-        message: 'Biztosan törölni szeretnéd a jelenlegi profilképedet?',
-        confirmText: 'Igen',
-        cancelText: 'Nem',
+        title: this.transloco.translate('profile.header.deleteDialog.title'),
+        message: this.transloco.translate('profile.header.deleteDialog.message'),
+        confirmText: this.transloco.translate('profile.header.deleteDialog.confirm'),
+        cancelText: this.transloco.translate('profile.header.deleteDialog.cancel'),
       },
     });
 
@@ -61,10 +63,10 @@ export class ProfileHeaderComponent {
       if (result) {
         this.authService.deleteProfilePicture().subscribe({
           next: () => {
-            this.notification.show('Profilkép sikeresen törölve');
+            this.notification.show(this.transloco.translate('profile.header.deleted'));
           },
-          error: (err) => {
-            this.notification.show('Profilkép törlése sikertelen:' + err);
+          error: () => {
+            this.notification.show(this.transloco.translate('profile.header.deleteFailed'));
           },
         });
       }

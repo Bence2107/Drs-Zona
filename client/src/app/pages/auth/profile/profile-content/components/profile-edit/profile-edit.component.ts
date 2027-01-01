@@ -18,6 +18,7 @@ import { ChangePasswordRequest } from '../../../../../../api/models/change-passw
 import { Router } from '@angular/router';
 import { HttpValidationError } from '../../../../../../services/error-interceptor.service';
 import { FieldErrorsComponent } from '../../../../../../components/ui/field-errors/field-errors.component';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-profile-edit',
@@ -34,6 +35,7 @@ import { FieldErrorsComponent } from '../../../../../../components/ui/field-erro
     MatButton,
     MatError,
     MatSuffix,
+    TranslocoDirective,
   ],
   templateUrl: './profile-edit.component.html',
   styleUrl: './profile-edit.component.scss',
@@ -42,6 +44,7 @@ export class ProfileEditComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly transloco = inject(TranslocoService);
 
   @Input() userData: UserProfileResponse | null = null;
 
@@ -108,7 +111,7 @@ export class ProfileEditComponent implements OnInit {
     this.authService.updateProfile(this.profileForm.value).subscribe({
       next: () => {
         this.forceRefresh();
-        this.notification.show('Profil sikeresen módosítva');
+        this.notification.show(this.transloco.translate('profile.edit.details.success'));
         this.isLoading = false;
       },
       error: (err: HttpValidationError) => {
@@ -123,7 +126,9 @@ export class ProfileEditComponent implements OnInit {
 
     const { newPassword, confirmPassword } = this.passwordForm.value;
     if (newPassword !== confirmPassword) {
-      this.passConfirmPassword.setErrors({ serverError: 'A két jelszó nem egyezik' });
+      this.passConfirmPassword.setErrors({
+        serverError: this.transloco.translate('profile.edit.password.mismatch'),
+      });
       return;
     }
 
@@ -136,7 +141,7 @@ export class ProfileEditComponent implements OnInit {
 
     this.authService.changePassword(request).subscribe({
       next: () => {
-        this.notification.show('Jelszó sikeresen módosítva');
+        this.notification.show(this.transloco.translate('profile.edit.password.success'));
         this.passwordForm.reset();
         this.isLoading = false;
       },
@@ -161,7 +166,9 @@ export class ProfileEditComponent implements OnInit {
 
   private applyServerErrors(form: FormGroup, error: HttpValidationError): void {
     if (!error?.fieldErrors) {
-      form.get('email')?.setErrors({ serverError: error?.title ?? 'Ismeretlen hiba' });
+      form.get('email')?.setErrors({
+        serverError: error?.title ?? this.transloco.translate('common.errors.unknown'),
+      });
       return;
     }
 

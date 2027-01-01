@@ -12,16 +12,18 @@ import { MatCheckbox } from '@angular/material/checkbox';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../../../../services/api/auth.service';
 import { NotificationService } from '../../../../../../services/notification.service';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-profile-delete',
-  imports: [MatCard, MatButton, MatIcon, MatCheckbox, FormsModule],
+  imports: [MatCard, MatButton, MatIcon, MatCheckbox, FormsModule, TranslocoDirective],
   templateUrl: './profile-delete.component.html',
   styleUrl: './profile-delete.component.scss',
 })
 export class ProfileDeleteComponent {
   private readonly dialog = inject(MatDialog);
   private readonly authService = inject(AuthService);
+  private readonly transloco = inject(TranslocoService);
 
   @Input() userData: UserProfileResponse | null = null;
   isConfirmed = false;
@@ -30,11 +32,10 @@ export class ProfileDeleteComponent {
 
   onDeleteAccount(): void {
     const dialogData: ConfirmDialogData = {
-      title: 'Profil törlése',
-      message:
-        'Biztosan törölni szeretnéd a profilodat? Ez a folyamat végleges és nem vonható vissza.',
-      confirmText: 'Profil végleges törlése',
-      cancelText: 'Mégse',
+      title: this.transloco.translate('profile.delete.dialog.title'),
+      message: this.transloco.translate('profile.delete.dialog.message'),
+      confirmText: this.transloco.translate('profile.delete.submit'),
+      cancelText: this.transloco.translate('common.cancel'),
     };
 
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
@@ -46,7 +47,7 @@ export class ProfileDeleteComponent {
       if (result) {
         this.authService.deleteProfile().subscribe({
           next: () => {
-            this.notification.show('Profil sikeresen törölve');
+            this.notification.show(this.transloco.translate('profile.delete.success'));
           },
           error: (err) => {
             console.error(err);
